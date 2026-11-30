@@ -217,7 +217,7 @@ fn tabs(ui: &mut Ui, area: Rect, editor: &Editor, ui_state: &mut UiState, select
     let strip_response = ui.interact(strip, ui.id().with("graph-tab-strip"), Sense::click());
     crate::ui::widgets::context_menu(&strip_response, |ui| {
         menu_style(ui);
-        if menu_item(ui, Some("square-rounded-plus-2"), Some(theme::ACCENT_BLUE), "New Tab", "").clicked() {
+        if menu_item(ui, Some("square-rounded-plus-2"), Some(theme::ACCENT_BLUE), "新建标签页", "").clicked() {
             commands.push(Command::NewGraphTab);
         }
     });
@@ -243,7 +243,7 @@ fn tabs(ui: &mut Ui, area: Rect, editor: &Editor, ui_state: &mut UiState, select
         // `CreateContextMenuForTab`: Tab to group, Rename, Delete, the colours.
         crate::ui::widgets::context_menu(&response, |ui| {
             menu_style(ui);
-            submenu(ui, Some("stack-push"), None, "Tab to group", |ui| {
+            submenu(ui, Some("stack-push"), None, "标签页转为组", |ui| {
                 if let Some(target) = menus::tab_targets(ui, editor, tab.index) {
                     let command = GraphCommand::TabToGroup { from: tab.index, target };
                     commands.push(Command::Graph(command));
@@ -350,14 +350,14 @@ fn confirm_tab_delete(ui: &mut Ui, tabs: &[GraphTabInfo], ui_state: &mut UiState
         return;
     };
     let name = tabs.iter().find(|tab| tab.index == index).map(|tab| tab.name.clone()).unwrap_or_default();
-    let heading = format!("Delete Group \"{name}\" ?");
+    let heading = format!("删除组 \\"{name}\\"？");
     let modal = TaskDialog::new(ui.ctx(), egui::Id::new("confirm-delete-tab"), 350.0);
     let response = modal.show(ui.ctx(), |ui, task| {
         task.body(ui, &heading, false, |ui| {
-            ui.add(egui::Label::new(format!("Are you sure you want to delete this Graph \"{name}\" ")).wrap());
+            ui.add(egui::Label::new(format!("确定要删除此图表 \\"{name}\\" 吗？")).wrap());
         });
         task.buttons(ui, |ui| {
-            match task_actions(ui, &["Yes", "No"]) {
+            match task_actions(ui, &["是", "否"]) {
                 Some(0) => {
                     commands.push(Command::DeleteGraphTab(index));
                     ui_state.graph.confirm_delete_tab = None;
@@ -547,18 +547,18 @@ fn graph_toolbar(ui: &mut Ui, toolbar_rect: Rect, data_shown: bool, editor: &Edi
     vertical_toolbar(ui, "graph-toolbar", inner, toolbar_rect, |column, dock| {
         // `btnExpandToggle`.
         let chevron = if data_shown { "chevron-right" } else { "chevron-left" };
-        if icon_button(column, chevron, "Data View", None).clicked() {
+        if icon_button(column, chevron, "数据视图", None).clicked() {
             ui_state.data_view.toggle();
         }
         toolbar_separator(column, 8.0, 8.0);
-        icon_menu(column, "bookmarks", "Node Bookmarks", None, |ui| {
+        icon_menu(column, "bookmarks", "节点书签", None, |ui| {
             menus::bookmarks_menu(ui, editor, ui_state, commands);
         });
-        icon_menu(column, "tournament", "Node Commands", None, |ui| {
-            if menu_item(ui, Some("arrow-left-rhombus"), Some(theme::ACCENT_MUTED_PURPLE), "Select upstream", "").clicked() {
+        icon_menu(column, "tournament", "节点命令", None, |ui| {
+            if menu_item(ui, Some("arrow-left-rhombus"), Some(theme::ACCENT_MUTED_PURPLE), "选择上游", "").clicked() {
                 commands.push(Command::SelectUpstream);
             }
-            if menu_item(ui, Some("arrow-right-rhombus"), Some(theme::ACCENT_MUTED_PURPLE), "Select downstream", "").clicked() {
+            if menu_item(ui, Some("arrow-right-rhombus"), Some(theme::ACCENT_MUTED_PURPLE), "选择下游", "").clicked() {
                 commands.push(Command::SelectDownstream);
             }
             menu_separator(ui);
@@ -596,7 +596,7 @@ fn graph_toolbar(ui: &mut Ui, toolbar_rect: Rect, data_shown: bool, editor: &Edi
         }
         crate::ui::widgets::context_menu(&refresh, |ui| {
             menu_style(ui);
-            if menu_item(ui, Some("rotate-360"), None, "Refresh all nodes", "").clicked() {
+            if menu_item(ui, Some("rotate-360"), None, "刷新所有节点", "").clicked() {
                 commands.push(Command::RefreshAll);
             }
         });
@@ -606,17 +606,17 @@ fn graph_toolbar(ui: &mut Ui, toolbar_rect: Rect, data_shown: bool, editor: &Edi
         }
         crate::ui::widgets::context_menu(&mutate, |ui| {
             menu_style(ui);
-            if menu_item(ui, Some("potion"), None, "Mutate all nodes", "").clicked() {
+            if menu_item(ui, Some("potion"), None, "变异所有节点", "").clicked() {
                 commands.push(Command::Graph(GraphCommand::MutateAll));
             }
         });
         toolbar_separator(column, 8.0, 8.0);
-        let engine_tip = if editor.engine_active { "Suspend Engine (Currently running)" } else { "Resume Engine (Currently suspended)" };
+        let engine_tip = if editor.engine_active { "暂停引擎（当前运行中）" } else { "恢复引擎（当前已暂停）" };
         if engine_toggle(column, !editor.engine_active).tooltip(engine_tip).clicked() {
             commands.push(Command::ToggleEngine);
         }
         toolbar_separator(column, 8.0, 8.0);
-        icon_menu(column, "menu-deep", "Graph Commands", None, |ui| {
+        icon_menu(column, "menu-deep", "图表命令", None, |ui| {
             menus::graph_commands(ui, editor, ui_state, commands);
         });
     });
@@ -930,8 +930,8 @@ mod tests {
         let grid = Rect::from_min_size(Pos2::new(10.0, 10.0), Vec2::new(900.0, 200.0));
         grid_frame(&context, grid, &mut editor, &mut ui_state, Vec::new());
         let (shapes, _) = grid_frame(&context, grid, &mut editor, &mut ui_state, Vec::new());
-        assert!(toolbox_text(&shapes, "Primitive").is_some());
-        assert!(toolbox_text(&shapes, "Macro").is_none(), "Macro shows without scrolling");
+        assert!(toolbox_text(&shapes, "基础").is_some());
+        assert!(toolbox_text(&shapes, "宏").is_none(), "Macro shows without scrolling");
         // The wheel over the toolbox scrolls it, not the graph.
         let toolbox = ui_state.graph.toolbox_rect;
         let zoom = ui_state.graph.view().zoom;
@@ -943,8 +943,8 @@ mod tests {
         }
         let (shapes, _) = grid_frame(&context, grid, &mut editor, &mut ui_state, Vec::new());
         assert_eq!(ui_state.graph.view().zoom, zoom);
-        assert!(toolbox_text(&shapes, "Primitive").is_none(), "the toolbox did not scroll");
-        let name = toolbox_text(&shapes, "Macro").expect("Macro in sight at the end");
+        assert!(toolbox_text(&shapes, "基础").is_none(), "the toolbox did not scroll");
+        let name = toolbox_text(&shapes, "宏").expect("Macro in sight at the end");
         assert!(toolbox.contains_rect(name), "Macro at {name:?} outside the toolbox {toolbox:?}");
         // Its menu opens from there.
         assert!(!egui::Popup::is_any_open(&context));
@@ -977,7 +977,7 @@ mod tests {
             let grid = Rect::from_min_size(Pos2::new(10.0, 10.0), Vec2::new(1200.0, 700.0));
             grid_frame(&context, grid, &mut editor, &mut ui_state, Vec::new());
             let (shapes, _) = grid_frame(&context, grid, &mut editor, &mut ui_state, Vec::new());
-            let primitive = toolbox_text(&shapes, "Primitive").expect("Primitive in sight");
+            let primitive = toolbox_text(&shapes, "基础").expect("Primitive in sight");
             click(&context, grid, &mut editor, &mut ui_state, primitive.center());
             if nested {
                 let (shapes, _) = grid_frame(&context, grid, &mut editor, &mut ui_state, Vec::new());
@@ -987,7 +987,7 @@ mod tests {
                 }
             }
             let (shapes, _) = grid_frame(&context, grid, &mut editor, &mut ui_state, Vec::new());
-            let constant = toolbox_text(&shapes, "Constant").expect("Constant in the menu").center();
+            let constant = toolbox_text(&shapes, "常量").expect("Constant in the menu").center();
             // Pressed on Constant and dragged out over the empty graph: the
             // menu closes and the node's name follows the pointer.
             let button = |pos, pressed| egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE };
@@ -999,7 +999,7 @@ mod tests {
             let (shapes, _) = grid_frame(&context, grid, &mut editor, &mut ui_state, vec![egui::Event::PointerMoved(drop)]);
             assert_eq!(ui_state.graph.toolbox_drag.as_deref(), Some("Constant"), "nested: {nested}");
             assert!(!egui::Popup::is_any_open(&context), "nested: {nested}: the menu stayed open");
-            let preview = toolbox_text(&shapes, "Constant").expect("the dragged node's name");
+            let preview = toolbox_text(&shapes, "常量").expect("the dragged node's name");
             assert!(preview.left() > drop.x && preview.top() > drop.y, "nested: {nested}: the name at {preview:?}, the pointer at {drop:?}");
             // Let go there, it is added there.
             let (_, commands) = grid_frame(&context, grid, &mut editor, &mut ui_state, vec![button(drop, false)]);

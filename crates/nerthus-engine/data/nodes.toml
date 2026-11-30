@@ -4,7 +4,7 @@
 [AO]
 type = "AO"
 name = "AO"
-display_name = "AO"
+display_name = "环境光遮蔽"
 family = "Render"
 toolbox = "Output"
 classification = "Mask"
@@ -48,7 +48,7 @@ isexporting = true
 [Accumulator]
 type = "Accumulator"
 name = "Accumulator"
-display_name = "Accumulator"
+display_name = "累积器"
 family = "Utilities"
 toolbox = "Utility"
 classification = "Generator"
@@ -108,7 +108,7 @@ isexporting = true
 [Adjust]
 type = "Adjust"
 name = "Adjust"
-display_name = "Adjust"
+display_name = "调整"
 family = "Adjust"
 toolbox = "Modify"
 classification = "Processor"
@@ -216,7 +216,7 @@ isexporting = true
 [Anastomosis]
 type = "Anastomosis"
 name = "Anastomosis"
-display_name = "Anastomosis"
+display_name = "水系连通"
 family = "Erosion"
 toolbox = "Simulate"
 classification = "Processor"
@@ -310,7 +310,7 @@ isexporting = true
 [Angle]
 type = "Angle"
 name = "Angle"
-display_name = "Angle"
+display_name = "朝向角"
 family = "Aspect"
 toolbox = "Derive"
 classification = "Mask"
@@ -362,7 +362,7 @@ isexporting = true
 [Aperture]
 type = "Aperture"
 name = "Aperture"
-display_name = "Aperture"
+display_name = "光圈"
 family = "Transform"
 toolbox = "Modify"
 classification = "Processor"
@@ -469,7 +469,7 @@ isexporting = true
 [Autolevel]
 type = "Autolevel"
 name = "Autolevel"
-display_name = "Autolevel"
+display_name = "自动色阶"
 family = "Adjust"
 toolbox = "Modify"
 classification = "Processor"
@@ -495,7 +495,7 @@ isexporting = true
 [BlobRemover]
 type = "BlobRemover"
 name = "BlobRemover"
-display_name = "BlobRemover"
+display_name = "斑块清除"
 family = "Utilities"
 toolbox = "Modify"
 classification = "Processor"
@@ -555,7 +555,7 @@ isexporting = true
 [Blur]
 type = "Blur"
 name = "Blur"
-display_name = "Blur"
+display_name = "模糊"
 family = "Blur"
 toolbox = "Modify"
 classification = "Processor"
@@ -593,7 +593,7 @@ isexporting = true
 [Bomber]
 type = "Bomber"
 name = "Bomber"
-display_name = "Bomber"
+display_name = "散布烙印"
 family = "Scatter"
 toolbox = "Surface"
 classification = "Processor"
@@ -781,7 +781,7 @@ isexporting = true
 [Bulbous]
 type = "Bulbous"
 name = "Bulbous"
-display_name = "Bulbous"
+display_name = "鼓胀"
 family = "Structure"
 toolbox = "Surface"
 classification = "Processor"
@@ -823,7 +823,7 @@ isexporting = true
 [CLUTer]
 type = "CLUTer"
 name = "CLUTer"
-display_name = "CLUTer"
+display_name = "CLUT 调色"
 family = "Color"
 toolbox = "Colorize"
 classification = "Colorizer"
@@ -901,7 +901,7 @@ isexporting = true
 [Canyon]
 type = "Canyon"
 name = "Canyon"
-display_name = "Canyon"
+display_name = "峡谷"
 family = "Landscape"
 toolbox = "Terrain"
 classification = "Generator"
@@ -1043,7 +1043,7 @@ isexporting = true
 [Cartography]
 type = "Cartography"
 name = "Cartography"
-display_name = "Cartography"
+display_name = "地形制图"
 family = "Render"
 toolbox = "Output"
 classification = "Colorizer"
@@ -1339,7 +1339,7 @@ isexporting = true
 [Cellular]
 type = "Cellular"
 name = "Cellular"
-display_name = "Cellular"
+display_name = "细胞噪声"
 family = "Extended"
 toolbox = "Primitive"
 classification = "Generator"
@@ -1466,7 +1466,7 @@ isexporting = true
 [Cellular3D]
 type = "Cellular3D"
 name = "Cellular3D"
-display_name = "Cellular3D"
+display_name = "三维细胞噪声"
 family = "Extended"
 toolbox = "Primitive"
 classification = "Generator"
@@ -1604,7 +1604,7 @@ isexporting = true
 [Chokepoint]
 type = "Chokepoint"
 name = "Chokepoint"
-display_name = "Chokepoint"
+display_name = "汇聚点"
 family = "Routing"
 toolbox = "Utility"
 classification = "Processor"
@@ -1629,7 +1629,7 @@ isexporting = true
 [Clamp]
 type = "Clamp"
 name = "Clamp"
-display_name = "Clamp"
+display_name = "限制"
 family = "Adjust"
 toolbox = "Modify"
 classification = "Processor"
@@ -1681,7 +1681,7 @@ isexporting = true
 [Clip]
 type = "Clip"
 name = "Clip"
-display_name = "Clip"
+display_name = "裁剪"
 family = "Adjust"
 toolbox = "Modify"
 classification = "Processor"
@@ -1734,7 +1734,7 @@ isexporting = true
 [ColorThreshold]
 type = "ColorThreshold"
 name = "ColorThreshold"
-display_name = "ColorThreshold"
+display_name = "色彩阈值"
 family = "Aspect"
 toolbox = "Derive"
 classification = "Mask"
@@ -1776,7 +1776,7 @@ isexporting = true
 [Combine]
 type = "Combine"
 name = "Combine"
-display_name = "Combine"
+display_name = "合并"
 family = "Routing"
 toolbox = "Utility"
 classification = "Processor"
@@ -1894,7 +1894,7 @@ isexporting = true
 [Compare]
 type = "Compare"
 name = "Compare"
-display_name = "Compare"
+display_name = "比较"
 family = "Routing"
 toolbox = "Utility"
 classification = "Processor"
@@ -1966,7 +1966,7 @@ isexporting = true
 [Cone]
 type = "Cone"
 name = "Cone"
-display_name = "Cone"
+display_name = "圆锥"
 family = "Gradient"
 toolbox = "Primitive"
 classification = "Generator"
@@ -2030,7 +2030,7 @@ isexporting = true
 [Constant]
 type = "Constant"
 name = "Constant"
-display_name = "Constant"
+display_name = "常量"
 family = "Basic"
 toolbox = "Primitive"
 classification = "Generator"
@@ -2088,7 +2088,7 @@ isexporting = true
 [Construction]
 type = "Construction"
 name = "Construction"
-display_name = "Construction"
+display_name = "构造"
 family = "Routing"
 toolbox = "Utility"
 classification = "Processor"
@@ -2145,7 +2145,7 @@ isexporting = true
 [Contours]
 type = "Contours"
 name = "Contours"
-display_name = "Contours"
+display_name = "等高线"
 family = "Cartography"
 toolbox = "Surface"
 classification = "Mask"
@@ -2235,7 +2235,7 @@ isexporting = true
 [Cracks]
 type = "Cracks"
 name = "Cracks"
-display_name = "Cracks"
+display_name = "裂缝"
 family = "Basic"
 toolbox = "Primitive"
 classification = "Generator"
@@ -2373,7 +2373,7 @@ isexporting = true
 [Craggy]
 type = "Craggy"
 name = "Craggy"
-display_name = "Craggy"
+display_name = "崎岖"
 family = "Rocky"
 toolbox = "Surface"
 classification = "Generator"
@@ -2434,7 +2434,7 @@ isexporting = true
 [Crater]
 type = "Crater"
 name = "Crater"
-display_name = "Crater"
+display_name = "陨石坑"
 family = "Primitive"
 toolbox = "Terrain"
 classification = "Generator"
@@ -2541,7 +2541,7 @@ isexporting = true
 [CraterField]
 type = "CraterField"
 name = "CraterField"
-display_name = "CraterField"
+display_name = "陨石坑群"
 family = "Landscape"
 toolbox = "Terrain"
 classification = "Generator"
@@ -2629,7 +2629,7 @@ isexporting = true
 [Crumble]
 type = "Crumble"
 name = "Crumble"
-display_name = "Crumble"
+display_name = "崩解"
 family = "Erosion"
 toolbox = "Simulate"
 classification = "Processor"
@@ -2768,7 +2768,7 @@ isexporting = true
 [Curvature]
 type = "Curvature"
 name = "Curvature"
-display_name = "Curvature"
+display_name = "曲率"
 family = "Aspect"
 toolbox = "Derive"
 classification = "Mask"
@@ -2821,7 +2821,7 @@ isexporting = true
 [Curve]
 type = "Curve"
 name = "Curve"
-display_name = "Curve"
+display_name = "曲线"
 family = "Profile"
 toolbox = "Modify"
 classification = "Processor"
@@ -2872,7 +2872,7 @@ isexporting = true
 [CutNoise]
 type = "CutNoise"
 name = "CutNoise"
-display_name = "CutNoise"
+display_name = "切割噪声"
 family = "Basic"
 toolbox = "Primitive"
 classification = "Generator"
@@ -2911,7 +2911,7 @@ isexporting = true
 [DataExtractor]
 type = "DataExtractor"
 name = "DataExtractor"
-display_name = "DataExtractor"
+display_name = "数据提取"
 family = "Utilities"
 toolbox = "Utility"
 classification = "Mask"
@@ -2961,7 +2961,7 @@ isexporting = true
 [Debris]
 type = "Debris"
 name = "Debris"
-display_name = "Debris"
+display_name = "碎石"
 family = "Scatter"
 toolbox = "Simulate"
 classification = "Processor"
@@ -3138,7 +3138,7 @@ isexporting = true
 [Deflate]
 type = "Deflate"
 name = "Deflate"
-display_name = "Deflate"
+display_name = "收缩"
 family = "Profile"
 toolbox = "Modify"
 classification = "Processor"
@@ -3173,7 +3173,7 @@ isexporting = true
 [Denoise]
 type = "Denoise"
 name = "Denoise"
-display_name = "Denoise"
+display_name = "降噪"
 family = "Adjust"
 toolbox = "Modify"
 classification = "Processor"
@@ -3227,7 +3227,7 @@ isexporting = true
 [Dilate]
 type = "Dilate"
 name = "Dilate"
-display_name = "Dilate"
+display_name = "膨胀"
 family = "Transform"
 toolbox = "Modify"
 classification = "Processor"
@@ -3297,7 +3297,7 @@ isexporting = true
 [DirectionalWarp]
 type = "DirectionalWarp"
 name = "DirectionalWarp"
-display_name = "DirectionalWarp"
+display_name = "定向扭曲"
 family = "Warp"
 toolbox = "Modify"
 classification = "Processor"
@@ -3355,7 +3355,7 @@ isexporting = true
 [Distance]
 type = "Distance"
 name = "Distance"
-display_name = "Distance"
+display_name = "距离场"
 family = "Transform"
 toolbox = "Modify"
 classification = "Processor"
@@ -3509,7 +3509,7 @@ isexporting = true
 [Distress]
 type = "Distress"
 name = "Distress"
-display_name = "Distress"
+display_name = "磨损"
 family = "Superficial"
 toolbox = "Surface"
 classification = "Processor"
@@ -3597,7 +3597,7 @@ isexporting = true
 [DotNoise]
 type = "DotNoise"
 name = "DotNoise"
-display_name = "DotNoise"
+display_name = "点状噪声"
 family = "Extended"
 toolbox = "Primitive"
 classification = "Generator"
@@ -3686,7 +3686,7 @@ isexporting = true
 [Draw]
 type = "Draw"
 name = "Draw"
-display_name = "Draw"
+display_name = "绘制"
 family = "Basic"
 toolbox = "Primitive"
 classification = "Generator"
@@ -3744,7 +3744,7 @@ isexporting = true
 [DriftNoise]
 type = "DriftNoise"
 name = "DriftNoise"
-display_name = "DriftNoise"
+display_name = "漂移噪声"
 family = "Extended"
 toolbox = "Primitive"
 classification = "Generator"
@@ -3860,7 +3860,7 @@ isexporting = true
 [DuneSea]
 type = "DuneSea"
 name = "DuneSea"
-display_name = "DuneSea"
+display_name = "沙丘海"
 family = "Landscape"
 toolbox = "Terrain"
 classification = "Generator"
@@ -3968,7 +3968,7 @@ isexporting = true
 [Dusting]
 type = "Dusting"
 name = "Dusting"
-display_name = "Dusting"
+display_name = "薄雪覆盖"
 family = "Snow"
 toolbox = "Simulate"
 classification = "Processor"
@@ -4151,7 +4151,7 @@ isexporting = true
 [EasyErosion]
 type = "EasyErosion"
 name = "EasyErosion"
-display_name = "EasyErosion"
+display_name = "简易侵蚀"
 family = "Erosion"
 toolbox = "Simulate"
 classification = "Processor"
@@ -4258,7 +4258,7 @@ isexporting = true
 [Edge]
 type = "Edge"
 name = "Edge"
-display_name = "Edge"
+display_name = "边缘"
 family = "Structure"
 toolbox = "Utility"
 classification = "Processor"
@@ -4322,7 +4322,7 @@ isexporting = true
 [Equalize]
 type = "Equalize"
 name = "Equalize"
-display_name = "Equalize"
+display_name = "均衡"
 family = "Adjust"
 toolbox = "Modify"
 classification = "Processor"
@@ -4357,7 +4357,7 @@ isexporting = true
 [Erosion]
 type = "Erosion"
 name = "Erosion"
-display_name = "Erosion"
+display_name = "侵蚀"
 family = "Erosion"
 toolbox = "Simulate"
 classification = "Processor"
@@ -4642,7 +4642,7 @@ isexporting = true
 [ErosionPro]
 type = "ErosionPro"
 name = "ErosionPro"
-display_name = "ErosionPro"
+display_name = "专业侵蚀"
 family = "Erosion"
 toolbox = "Simulate"
 classification = "Processor"
@@ -4937,7 +4937,7 @@ isexporting = true
 [Export]
 type = "Export"
 name = "Export"
-display_name = "Export"
+display_name = "导出"
 family = "Assets"
 toolbox = "Output"
 classification = "Export"
@@ -5051,7 +5051,7 @@ isexporting = true
 [Extend]
 type = "Extend"
 name = "Extend"
-display_name = "Extend"
+display_name = "扩展"
 family = "Adjust"
 toolbox = "Modify"
 classification = "Processor"
@@ -5088,7 +5088,7 @@ isexporting = true
 [File]
 type = "File"
 name = "File"
-display_name = "File"
+display_name = "文件"
 family = "Assets"
 toolbox = "Primitive"
 classification = "Generator"
@@ -5202,7 +5202,7 @@ isexporting = true
 [FileSequence]
 type = "FileSequence"
 name = "FileSequence"
-display_name = "FileSequence"
+display_name = "文件序列"
 family = "Assets"
 toolbox = "Primitive"
 classification = "Generator"
@@ -5254,7 +5254,7 @@ isexporting = true
 [Filter]
 type = "Filter"
 name = "Filter"
-display_name = "Filter"
+display_name = "滤镜"
 family = "Profile"
 toolbox = "Modify"
 classification = "Processor"
@@ -5324,7 +5324,7 @@ isexporting = true
 [Flip]
 type = "Flip"
 name = "Flip"
-display_name = "Flip"
+display_name = "翻转"
 family = "Adjust"
 toolbox = "Modify"
 classification = "Processor"
@@ -5360,7 +5360,7 @@ isexporting = true
 [FlowMap]
 type = "FlowMap"
 name = "Flow"
-display_name = "Flow"
+display_name = "流图"
 family = "Generative"
 toolbox = "Derive"
 classification = "Mask"
@@ -5419,7 +5419,7 @@ isexporting = true
 [FlowMapClassic]
 type = "FlowMapClassic"
 name = "FlowClassic"
-display_name = "FlowClassic"
+display_name = "经典流图"
 family = "Generative"
 toolbox = "Derive"
 classification = "Mask"
@@ -5508,7 +5508,7 @@ isexporting = true
 [Fold]
 type = "Fold"
 name = "Fold"
-display_name = "Fold"
+display_name = "折叠"
 family = "Profile"
 toolbox = "Modify"
 classification = "Processor"
@@ -5567,7 +5567,7 @@ isexporting = true
 [FractalTerraces]
 type = "FractalTerraces"
 name = "FractalTerraces"
-display_name = "FractalTerraces"
+display_name = "分形阶地"
 family = "Terrace"
 toolbox = "Surface"
 classification = "Processor"
@@ -5834,7 +5834,7 @@ isexporting = true
 [Gabor]
 type = "Gabor"
 name = "Gabor"
-display_name = "Gabor"
+display_name = "Gabor 噪声"
 family = "Basic"
 toolbox = "Primitive"
 classification = "Generator"
@@ -5928,7 +5928,7 @@ isexporting = true
 [Gamma]
 type = "Gamma"
 name = "Gamma"
-display_name = "Gamma"
+display_name = "伽马"
 family = "Adjust"
 toolbox = "Colorize"
 classification = "Colorizer"
@@ -5970,7 +5970,7 @@ isexporting = true
 [Gate]
 type = "Gate"
 name = "Gate"
-display_name = "Gate"
+display_name = "门控"
 family = "Routing"
 toolbox = "Utility"
 classification = "Processor"
@@ -5995,7 +5995,7 @@ isexporting = true
 [Glacier]
 type = "Glacier"
 name = "Glacier"
-display_name = "Glacier"
+display_name = "冰川"
 family = "Snow"
 toolbox = "Simulate"
 classification = "Processor"
@@ -6216,7 +6216,7 @@ isexporting = true
 [GraphicEQ]
 type = "GraphicEQ"
 name = "GraphicEQ"
-display_name = "GraphicEQ"
+display_name = "图形均衡"
 family = "Profile"
 toolbox = "Modify"
 classification = "Processor"
@@ -6299,7 +6299,7 @@ isexporting = true
 [Grid]
 type = "Grid"
 name = "Grid"
-display_name = "Grid"
+display_name = "网格"
 family = "Cartography"
 toolbox = "Surface"
 classification = "Generator"
@@ -6362,7 +6362,7 @@ isexporting = true
 [GroundTexture]
 type = "GroundTexture"
 name = "GroundTexture"
-display_name = "GroundTexture"
+display_name = "地面纹理"
 family = "Superficial"
 toolbox = "Surface"
 classification = "Processor"
@@ -6425,7 +6425,7 @@ isexporting = true
 [HSL]
 type = "HSL"
 name = "HSL"
-display_name = "HSL"
+display_name = "HSL 调色"
 family = "Adjust"
 toolbox = "Colorize"
 classification = "Colorizer"
@@ -6478,7 +6478,7 @@ isexporting = true
 [Halftone]
 type = "Halftone"
 name = "Halftone"
-display_name = "Halftone"
+display_name = "半调"
 family = "Render"
 toolbox = "Output"
 classification = "Mask"
@@ -6545,7 +6545,7 @@ isexporting = true
 [Heal]
 type = "Heal"
 name = "Heal"
-display_name = "Heal"
+display_name = "修复"
 family = "Utilities"
 toolbox = "Modify"
 classification = "Processor"
@@ -6590,7 +6590,7 @@ isexporting = true
 [Height]
 type = "Height"
 name = "Height"
-display_name = "Height"
+display_name = "高度"
 family = "Aspect"
 toolbox = "Derive"
 classification = "Mask"
@@ -6634,7 +6634,7 @@ isexporting = true
 [Hemisphere]
 type = "Hemisphere"
 name = "Hemisphere"
-display_name = "Hemisphere"
+display_name = "半球"
 family = "Gradient"
 toolbox = "Primitive"
 classification = "Generator"
@@ -6706,7 +6706,7 @@ isexporting = true
 [Hillify]
 type = "Hillify"
 name = "Hillify"
-display_name = "Hillify"
+display_name = "丘陵化"
 family = "Erosion"
 toolbox = "Simulate"
 classification = "Processor"
@@ -6768,7 +6768,7 @@ isexporting = true
 [HoudiniOut]
 type = "Nodes.Export.HoudiniOut"
 name = "HoudiniOut"
-display_name = "HoudiniOut"
+display_name = "Houdini 输出"
 family = "Assets"
 toolbox = "Output"
 classification = "Export"
@@ -6804,7 +6804,7 @@ isexporting = true
 [HueErosion]
 type = "HueErosion"
 name = "HueErosion"
-display_name = "HueErosion"
+display_name = "色彩侵蚀"
 family = "Erosion"
 toolbox = "Colorize"
 classification = "Processor"
@@ -6912,7 +6912,7 @@ isexporting = true
 [HydroFix]
 type = "HydroFix"
 name = "HydroFix"
-display_name = "HydroFix"
+display_name = "水文修正"
 family = "Erosion"
 toolbox = "Simulate"
 classification = "Processor"
@@ -6950,7 +6950,7 @@ isexporting = true
 [IceFloe]
 type = "IceFloe"
 name = "IceFloe"
-display_name = "IceFloe"
+display_name = "浮冰"
 family = "Snow"
 toolbox = "Simulate"
 classification = "Processor"
@@ -7085,7 +7085,7 @@ isexporting = true
 [Invert]
 type = "Invert"
 name = "Invert"
-display_name = "Invert"
+display_name = "反转"
 family = "Adjust"
 toolbox = "Modify"
 classification = "Processor"
@@ -7108,7 +7108,7 @@ isexporting = true
 [Island]
 type = "Island"
 name = "Island"
-display_name = "Island"
+display_name = "岛屿"
 family = "Primitive"
 toolbox = "Terrain"
 classification = "Generator"
@@ -7158,7 +7158,7 @@ isexporting = true
 [Lake]
 type = "Lake"
 name = "Lake"
-display_name = "Lake"
+display_name = "湖泊"
 family = "Water"
 toolbox = "Simulate"
 classification = "Processor"
@@ -7348,7 +7348,7 @@ isexporting = true
 [Layers]
 type = "Layers"
 name = "Layers"
-display_name = "Layers"
+display_name = "图层"
 family = "Routing"
 toolbox = "Utility"
 classification = "Processor"
@@ -7450,7 +7450,7 @@ isexporting = true
 [Lichtenberg]
 type = "Lichtenberg"
 name = "Lichtenberg"
-display_name = "Lichtenberg"
+display_name = "闪电纹理"
 family = "Erosion"
 toolbox = "Simulate"
 classification = "Processor"
@@ -7537,7 +7537,7 @@ isexporting = true
 [LightX]
 type = "LightX"
 name = "LightX"
-display_name = "LightX"
+display_name = "光照渲染"
 family = "Render"
 toolbox = "Output"
 classification = "Colorizer"
@@ -7819,7 +7819,7 @@ isexporting = true
 [LineNoise]
 type = "LineNoise"
 name = "LineNoise"
-display_name = "LineNoise"
+display_name = "线状噪声"
 family = "Basic"
 toolbox = "Primitive"
 classification = "Generator"
@@ -7886,7 +7886,7 @@ isexporting = true
 [LinearGradient]
 type = "LinearGradient"
 name = "LinearGradient"
-display_name = "LinearGradient"
+display_name = "线性渐变"
 family = "Gradient"
 toolbox = "Primitive"
 classification = "Generator"
@@ -7939,7 +7939,7 @@ isexporting = true
 [LoopBegin]
 type = "LoopBegin"
 name = "LoopBegin"
-display_name = "LoopBegin"
+display_name = "循环开始"
 family = "Routing"
 toolbox = "Utility"
 classification = "Processor"
@@ -7979,7 +7979,7 @@ isexporting = true
 [LoopEnd]
 type = "LoopEnd"
 name = "LoopEnd"
-display_name = "LoopEnd"
+display_name = "循环结束"
 family = "Routing"
 toolbox = "Utility"
 classification = "Processor"
@@ -8063,7 +8063,7 @@ isexporting = true
 [Macro]
 type = "Macro"
 name = "Macro"
-display_name = "Macro"
+display_name = "宏"
 family = "Routing"
 toolbox = "Utility"
 classification = "Processor"
@@ -8098,7 +8098,7 @@ isexporting = true
 [MacroDefinition]
 type = "MacroDefinition"
 name = "MacroDefinition"
-display_name = "Macro"
+display_name = "宏定义"
 family = "Routing"
 toolbox = "Utility"
 classification = "Processor"
@@ -8153,7 +8153,7 @@ isexporting = true
 [MacroPort]
 type = "MacroPort"
 name = "MacroPort"
-display_name = "MacroPort"
+display_name = "宏端口"
 family = "Routing"
 toolbox = "Utility"
 classification = "Complex"
@@ -8211,7 +8211,7 @@ isexporting = true
 [Mask]
 type = "Mask"
 name = "Mask"
-display_name = "Mask"
+display_name = "遮罩"
 family = "Utilities"
 toolbox = "Utility"
 classification = "Processor"
@@ -8247,7 +8247,7 @@ isexporting = true
 [Match]
 type = "Match"
 name = "Match"
-display_name = "Match"
+display_name = "匹配"
 family = "Adjust"
 toolbox = "Modify"
 classification = "Processor"
@@ -8287,7 +8287,7 @@ isexporting = true
 [MathX]
 type = "MathX"
 name = "Math"
-display_name = "Math"
+display_name = "数学表达式"
 family = "Utilities"
 toolbox = "Utility"
 classification = "Generator"
@@ -8347,7 +8347,7 @@ isexporting = true
 [Median]
 type = "Median"
 name = "Median"
-display_name = "Median"
+display_name = "中值"
 family = "Blur"
 toolbox = "Modify"
 classification = "Processor"
@@ -8421,7 +8421,7 @@ isexporting = true
 [MeshWarp]
 type = "MeshWarp"
 name = "MeshWarp"
-display_name = "MeshWarp"
+display_name = "网格扭曲"
 family = "Utilities"
 toolbox = "Output"
 classification = "Processor"
@@ -8481,7 +8481,7 @@ isexporting = true
 [Mesher]
 type = "Mesher"
 name = "Mesher"
-display_name = "Mesher"
+display_name = "网格导出"
 family = "Assets"
 toolbox = "Output"
 classification = "Export"
@@ -8638,7 +8638,7 @@ isexporting = true
 [Meshify]
 type = "Meshify"
 name = "Meshify"
-display_name = "Meshify"
+display_name = "网格化"
 family = "Shape"
 toolbox = "Modify"
 classification = "Processor"
@@ -8714,7 +8714,7 @@ isexporting = true
 [Mixer]
 type = "Mixer"
 name = "Mixer"
-display_name = "Mixer"
+display_name = "混合器"
 family = "Routing"
 toolbox = "Utility"
 classification = "Colorizer"
@@ -9026,7 +9026,7 @@ isexporting = true
 [Mountain]
 type = "Mountain"
 name = "Mountain"
-display_name = "Mountain"
+display_name = "山脉"
 family = "Primitive"
 toolbox = "Terrain"
 classification = "Generator"
@@ -9124,7 +9124,7 @@ isexporting = true
 [MountainRange]
 type = "MountainRange"
 name = "MountainRange"
-display_name = "MountainRange"
+display_name = "山脉群"
 family = "Landscape"
 toolbox = "Terrain"
 classification = "Generator"
@@ -9196,7 +9196,7 @@ isexporting = true
 [MountainSide]
 type = "MountainSide"
 name = "MountainSide"
-display_name = "MountainSide"
+display_name = "山坡"
 family = "Primitive"
 toolbox = "Terrain"
 classification = "Generator"
@@ -9276,7 +9276,7 @@ isexporting = true
 [MultiFractal]
 type = "MultiFractal"
 name = "MultiFractal"
-display_name = "MultiFractal"
+display_name = "多重分形"
 family = "Extended"
 toolbox = "Primitive"
 classification = "Generator"
@@ -9597,7 +9597,7 @@ isexporting = true
 [Noise]
 type = "Noise"
 name = "Noise"
-display_name = "Noise"
+display_name = "噪声"
 family = "Basic"
 toolbox = "Primitive"
 classification = "Generator"
@@ -9676,7 +9676,7 @@ isexporting = true
 [Normals]
 type = "Normals"
 name = "Normals"
-display_name = "Normals"
+display_name = "法线"
 family = "Aspect"
 toolbox = "Derive"
 classification = "Colorizer"
@@ -9764,7 +9764,7 @@ isexporting = true
 [Object]
 type = "Object"
 name = "Object"
-display_name = "Object"
+display_name = "对象"
 family = "Assets"
 toolbox = "Primitive"
 classification = "Generator"
@@ -9913,7 +9913,7 @@ isexporting = true
 [Occlusion]
 type = "Occlusion"
 name = "Occlusion"
-display_name = "Occlusion"
+display_name = "遮蔽"
 family = "Generative"
 toolbox = "Derive"
 classification = "Processor"
@@ -9959,7 +9959,7 @@ isexporting = true
 [Origami]
 type = "Origami"
 name = "Origami"
-display_name = "Origami"
+display_name = "折纸"
 family = "Effect"
 toolbox = "Modify"
 classification = "Processor"
@@ -10001,7 +10001,7 @@ isexporting = true
 [Outcrops]
 type = "Outcrops"
 name = "Outcrops"
-display_name = "Outcrops"
+display_name = "岩露"
 family = "Rocky"
 toolbox = "Surface"
 classification = "Processor"
@@ -10125,7 +10125,7 @@ isexporting = true
 [Pattern]
 type = "Nodes.Processor.Pattern"
 name = "Pattern"
-display_name = "Pattern"
+display_name = "图案"
 family = "Basic"
 toolbox = "Primitive"
 classification = "Generator"
@@ -10215,7 +10215,7 @@ isexporting = true
 [Peaks]
 type = "Peaks"
 name = "Peaks"
-display_name = "Peaks"
+display_name = "山峰"
 family = "Aspect"
 toolbox = "Derive"
 classification = "Mask"
@@ -10257,7 +10257,7 @@ isexporting = true
 [Perlin]
 type = "Perlin"
 name = "Perlin"
-display_name = "Perlin"
+display_name = "柏林噪声"
 family = "Basic"
 toolbox = "Primitive"
 classification = "Generator"
@@ -10442,7 +10442,7 @@ isexporting = true
 [Pixelate]
 type = "Pixelate"
 name = "Pixelate"
-display_name = "Pixelate"
+display_name = "像素化"
 family = "Effect"
 toolbox = "Modify"
 classification = "Processor"
@@ -10489,7 +10489,7 @@ isexporting = true
 [Plates]
 type = "Plates"
 name = "Plates"
-display_name = "Plates"
+display_name = "板块"
 family = "Landscape"
 toolbox = "Terrain"
 classification = "Generator"
@@ -10569,7 +10569,7 @@ isexporting = true
 [Pockmarks]
 type = "Pockmarks"
 name = "Pockmarks"
-display_name = "Pockmarks"
+display_name = "凹坑"
 family = "Scatter"
 toolbox = "Surface"
 classification = "Processor"
@@ -10662,7 +10662,7 @@ isexporting = true
 [PointCloud]
 type = "PointCloud"
 name = "PointCloud"
-display_name = "PointCloud"
+display_name = "点云"
 family = "Assets"
 toolbox = "Output"
 classification = "Export"
@@ -10724,7 +10724,7 @@ isexporting = true
 [Pond]
 type = "Pond"
 name = "Pond"
-display_name = "Pond"
+display_name = "池塘"
 family = "Water"
 toolbox = "Simulate"
 classification = "Processor"
@@ -10836,7 +10836,7 @@ isexporting = true
 [RGBMerge]
 type = "RGBMerge"
 name = "RGBMerge"
-display_name = "RGBMerge"
+display_name = "RGB 合并"
 family = "Utilities"
 toolbox = "Colorize"
 classification = "Colorizer"
@@ -10902,7 +10902,7 @@ isexporting = true
 [RGBSplit]
 type = "RGBSplit"
 name = "RGBSplit"
-display_name = "RGBSplit"
+display_name = "RGB 分离"
 family = "Utilities"
 toolbox = "Colorize"
 classification = "Colorizer"
@@ -10963,7 +10963,7 @@ isexporting = true
 [RadialGradient]
 type = "RadialGradient"
 name = "RadialGradient"
-display_name = "RadialGradient"
+display_name = "径向渐变"
 family = "Gradient"
 toolbox = "Primitive"
 classification = "Generator"
@@ -11028,7 +11028,7 @@ isexporting = true
 [Recurve]
 type = "Recurve"
 name = "Recurve"
-display_name = "Recurve"
+display_name = "曲率重塑"
 family = "Profile"
 toolbox = "Modify"
 classification = "Processor"
@@ -11089,7 +11089,7 @@ isexporting = true
 [Repeat]
 type = "Repeat"
 name = "Repeat"
-display_name = "Repeat"
+display_name = "重复"
 family = "Structure"
 toolbox = "Utility"
 classification = "Processor"
@@ -11156,7 +11156,7 @@ isexporting = true
 [Reseed]
 type = "Reseed"
 name = "Reseed"
-display_name = "Reseed"
+display_name = "重设种子"
 family = "Routing"
 toolbox = "Utility"
 classification = "Processor"
@@ -11187,7 +11187,7 @@ isexporting = true
 [Ridge]
 type = "Ridge"
 name = "Ridge"
-display_name = "Ridge"
+display_name = "山脊"
 family = "Landscape"
 toolbox = "Terrain"
 classification = "Generator"
@@ -11270,7 +11270,7 @@ isexporting = true
 [Rivers]
 type = "Rivers"
 name = "Rivers"
-display_name = "Rivers"
+display_name = "河流"
 family = "Water"
 toolbox = "Simulate"
 classification = "Processor"
@@ -11404,7 +11404,7 @@ isexporting = true
 [RockMap]
 type = "RockMap"
 name = "RockMap"
-display_name = "RockMap"
+display_name = "岩石图"
 family = "Generative"
 toolbox = "Derive"
 classification = "Mask"
@@ -11448,7 +11448,7 @@ isexporting = true
 [RockNoise]
 type = "RockNoise"
 name = "RockNoise"
-display_name = "RockNoise"
+display_name = "岩石噪声"
 family = "Rocky"
 toolbox = "Surface"
 classification = "Generator"
@@ -11516,7 +11516,7 @@ isexporting = true
 [Rockscape]
 type = "Rockscape"
 name = "Rockscape"
-display_name = "Rockscape"
+display_name = "岩石地貌"
 family = "Rocky"
 toolbox = "Surface"
 classification = "Generator"
@@ -11613,7 +11613,7 @@ isexporting = true
 [Roughen]
 type = "Roughen"
 name = "Roughen"
-display_name = "Roughen"
+display_name = "粗糙化"
 family = "Superficial"
 toolbox = "Surface"
 classification = "Processor"
@@ -11669,7 +11669,7 @@ isexporting = true
 [Route]
 type = "Route"
 name = "Route"
-display_name = "Route"
+display_name = "路由"
 family = "Routing"
 toolbox = "Utility"
 classification = "Processor"
@@ -11759,7 +11759,7 @@ isexporting = true
 [Rugged]
 type = "Rugged"
 name = "Rugged"
-display_name = "Rugged"
+display_name = "崎岖地形"
 family = "Landscape"
 toolbox = "Terrain"
 classification = "Generator"
@@ -11810,7 +11810,7 @@ isexporting = true
 [SBomber]
 type = "SBomber"
 name = "SBomber"
-display_name = "SBomber"
+display_name = "表面烙印"
 family = "Scatter"
 toolbox = "Surface"
 classification = "Processor"
@@ -11961,7 +11961,7 @@ isexporting = true
 [Sand]
 type = "Sand"
 name = "Sand"
-display_name = "Sand"
+display_name = "沙地"
 family = "Superficial"
 toolbox = "Surface"
 classification = "Generator"
@@ -12044,7 +12044,7 @@ isexporting = true
 [Sandstone]
 type = "Sandstone"
 name = "Sandstone"
-display_name = "Sandstone"
+display_name = "砂岩"
 family = "Terrace"
 toolbox = "Surface"
 classification = "Processor"
@@ -12183,7 +12183,7 @@ isexporting = true
 [SatelliteMap]
 type = "SatelliteMap"
 name = "SatelliteMap"
-display_name = "SatelliteMap"
+display_name = "卫星图"
 family = "Color"
 toolbox = "Colorize"
 classification = "Colorizer"
@@ -12314,7 +12314,7 @@ isexporting = true
 [Scree]
 type = "Scree"
 name = "Scree"
-display_name = "Scree"
+display_name = "碎石坡"
 family = "Scatter"
 toolbox = "Simulate"
 classification = "Processor"
@@ -12410,7 +12410,7 @@ isexporting = true
 [Sea]
 type = "Sea"
 name = "Sea"
-display_name = "Sea"
+display_name = "海洋"
 family = "Water"
 toolbox = "Simulate"
 classification = "Processor"
@@ -12551,7 +12551,7 @@ isexporting = true
 [Seamless]
 type = "Seamless"
 name = "Seamless"
-display_name = "Seamless"
+display_name = "无缝"
 family = "Structure"
 toolbox = "Utility"
 classification = "Processor"
@@ -12629,7 +12629,7 @@ isexporting = true
 [Sediments]
 type = "Sediments"
 name = "Sediments"
-display_name = "Sediments"
+display_name = "沉积物"
 family = "Erosion"
 toolbox = "Simulate"
 classification = "Processor"
@@ -12713,7 +12713,7 @@ isexporting = true
 [Shade]
 type = "Shade"
 name = "Shade"
-display_name = "Shade"
+display_name = "明暗渲染"
 family = "Render"
 toolbox = "Output"
 classification = "Colorizer"
@@ -12821,7 +12821,7 @@ isexporting = true
 [Shape]
 type = "Shape"
 name = "Shape"
-display_name = "Shape"
+display_name = "形状"
 family = "Basic"
 toolbox = "Primitive"
 classification = "Generator"
@@ -12950,7 +12950,7 @@ isexporting = true
 [Shaper]
 type = "Shaper"
 name = "Shaper"
-display_name = "Shaper"
+display_name = "造型器"
 family = "Profile"
 toolbox = "Modify"
 classification = "Processor"
@@ -13018,7 +13018,7 @@ isexporting = true
 [Sharpen]
 type = "Sharpen"
 name = "Sharpen"
-display_name = "Sharpen"
+display_name = "锐化"
 family = "Adjust"
 toolbox = "Modify"
 classification = "Processor"
@@ -13063,7 +13063,7 @@ isexporting = true
 [Shatter]
 type = "Shatter"
 name = "Shatter"
-display_name = "Shatter"
+display_name = "碎裂"
 family = "Structure"
 toolbox = "Surface"
 classification = "Processor"
@@ -13120,7 +13120,7 @@ isexporting = true
 [Shear]
 type = "Shear"
 name = "Shear"
-display_name = "Shear"
+display_name = "剪切"
 family = "Structure"
 toolbox = "Surface"
 classification = "Processor"
@@ -13162,7 +13162,7 @@ isexporting = true
 [Shrubs]
 type = "Shrubs"
 name = "Shrubs"
-display_name = "Shrubs"
+display_name = "灌木"
 family = "Vegetation"
 toolbox = "Simulate"
 classification = "Processor"
@@ -13451,7 +13451,7 @@ isexporting = true
 [Slope]
 type = "Slope"
 name = "Slope"
-display_name = "Slope"
+display_name = "坡度"
 family = "Aspect"
 toolbox = "Derive"
 classification = "Mask"
@@ -13513,7 +13513,7 @@ isexporting = true
 [SlopeBlur]
 type = "SlopeBlur"
 name = "SlopeBlur"
-display_name = "SlopeBlur"
+display_name = "坡度模糊"
 family = "Blur"
 toolbox = "Modify"
 classification = "Processor"
@@ -13628,7 +13628,7 @@ isexporting = true
 [SlopeWarp]
 type = "SlopeWarp"
 name = "SlopeWarp"
-display_name = "SlopeWarp"
+display_name = "坡度扭曲"
 family = "Warp"
 toolbox = "Modify"
 classification = "Processor"
@@ -13716,7 +13716,7 @@ isexporting = true
 [Slump]
 type = "Slump"
 name = "Slump"
-display_name = "Slump"
+display_name = "滑塌"
 family = "Landscape"
 toolbox = "Terrain"
 classification = "Generator"
@@ -13767,7 +13767,7 @@ isexporting = true
 [Snow]
 type = "Snow"
 name = "Snow"
-display_name = "Snow"
+display_name = "积雪"
 family = "Snow"
 toolbox = "Simulate"
 classification = "Processor"
@@ -13998,7 +13998,7 @@ isexporting = true
 [Snowfield]
 type = "Snowfield"
 name = "Snowfield"
-display_name = "Snowfield"
+display_name = "雪原"
 family = "Snow"
 toolbox = "Simulate"
 classification = "Processor"
@@ -14211,7 +14211,7 @@ isexporting = true
 [SoftClip]
 type = "SoftClip"
 name = "SoftClip"
-display_name = "SoftClip"
+display_name = "柔和裁剪"
 family = "Profile"
 toolbox = "Modify"
 classification = "Processor"
@@ -14280,7 +14280,7 @@ isexporting = true
 [Soil]
 type = "Soil"
 name = "Soil"
-display_name = "Soil"
+display_name = "土壤"
 family = "Texture"
 toolbox = "Derive"
 classification = "Mask"
@@ -14322,7 +14322,7 @@ isexporting = true
 [Splat]
 type = "Splat"
 name = "Splat"
-display_name = "Splat"
+display_name = "通道拼合"
 family = "Utilities"
 toolbox = "Colorize"
 classification = "Processor"
@@ -14416,7 +14416,7 @@ isexporting = true
 [Steps]
 type = "Steps"
 name = "Steps"
-display_name = "Steps"
+display_name = "台阶"
 family = "Terrace"
 toolbox = "Surface"
 classification = "Processor"
@@ -14471,7 +14471,7 @@ isexporting = true
 [Stones]
 type = "Stones"
 name = "Stones"
-display_name = "Stones"
+display_name = "石块"
 family = "Scatter"
 toolbox = "Surface"
 classification = "Processor"
@@ -14543,7 +14543,7 @@ isexporting = true
 [Stratify]
 type = "Stratify"
 name = "Stratify"
-display_name = "Stratify"
+display_name = "地层"
 family = "Terrace"
 toolbox = "Surface"
 classification = "Processor"
@@ -14638,7 +14638,7 @@ isexporting = true
 [Sunlight]
 type = "Sunlight"
 name = "Sunlight"
-display_name = "Sunlight"
+display_name = "日照"
 family = "Render"
 toolbox = "Output"
 classification = "Mask"
@@ -14691,7 +14691,7 @@ isexporting = true
 [SuperColor]
 type = "SuperColor"
 name = "SuperColor"
-display_name = "SuperColor"
+display_name = "超级着色"
 family = "Color"
 toolbox = "Colorize"
 classification = "Colorizer"
@@ -14842,7 +14842,7 @@ isexporting = true
 [Swirl]
 type = "Swirl"
 name = "Swirl"
-display_name = "Swirl"
+display_name = "漩涡"
 family = "Effect"
 toolbox = "Modify"
 classification = "Processor"
@@ -14895,7 +14895,7 @@ isexporting = true
 [Switch]
 type = "Switch"
 name = "Switch"
-display_name = "Switch"
+display_name = "切换"
 family = "Routing"
 toolbox = "Utility"
 classification = "Processor"
@@ -14942,7 +14942,7 @@ isexporting = true
 [Synth]
 type = "Synth"
 name = "Synth"
-display_name = "Synth"
+display_name = "合成调色"
 family = "Color"
 toolbox = "Colorize"
 classification = "Colorizer"
@@ -15038,7 +15038,7 @@ isexporting = true
 [Terraces]
 type = "Terraces"
 name = "Terraces"
-display_name = "Terraces"
+display_name = "阶地"
 family = "Terrace"
 toolbox = "Surface"
 classification = "Processor"
@@ -15108,7 +15108,7 @@ isexporting = true
 [TextureBaker]
 type = "TextureBaker"
 name = "TextureBaker"
-display_name = "TextureBaker"
+display_name = "纹理烘焙"
 family = "Utilities"
 toolbox = "Output"
 classification = "Processor"
@@ -15166,7 +15166,7 @@ isexporting = true
 [TextureBase]
 type = "TextureBase"
 name = "TextureBase"
-display_name = "TextureBase"
+display_name = "纹理基底"
 family = "Texture"
 toolbox = "Derive"
 classification = "Mask"
@@ -15308,7 +15308,7 @@ isexporting = true
 [Texturizer]
 type = "Texturizer"
 name = "Texturizer"
-display_name = "Texturizer"
+display_name = "纹理生成"
 family = "Texture"
 toolbox = "Derive"
 classification = "Mask"
@@ -15401,7 +15401,7 @@ isexporting = true
 [Thermal]
 type = "Thermal"
 name = "Thermal"
-display_name = "Thermal"
+display_name = "热侵蚀"
 family = "Erosion"
 toolbox = "Simulate"
 classification = "Processor"
@@ -15572,7 +15572,7 @@ isexporting = true
 [Thermal2]
 type = "Thermal2"
 name = "Thermal2"
-display_name = "Thermal2"
+display_name = "热侵蚀 2"
 family = "Erosion"
 toolbox = "Simulate"
 classification = "Processor"
@@ -15686,7 +15686,7 @@ isexporting = true
 [ThermalShaper]
 type = "ThermalShaper"
 name = "ThermalShaper"
-display_name = "ThermalShaper"
+display_name = "热侵蚀塑形"
 family = "Profile"
 toolbox = "Modify"
 classification = "Processor"
@@ -15758,7 +15758,7 @@ isexporting = true
 [Threshold]
 type = "Threshold"
 name = "Threshold"
-display_name = "Threshold"
+display_name = "阈值"
 family = "Adjust"
 toolbox = "Modify"
 classification = "Processor"
@@ -15794,7 +15794,7 @@ isexporting = true
 [TileInput]
 type = "TileInput"
 name = "TileInput"
-display_name = "TileInput"
+display_name = "瓦片输入"
 family = "Assets"
 toolbox = "Primitive"
 classification = "Generator"
@@ -15862,7 +15862,7 @@ isexporting = true
 [Tint]
 type = "Tint"
 name = "Tint"
-display_name = "Tint"
+display_name = "着色"
 family = "Color"
 toolbox = "Colorize"
 classification = "Colorizer"
@@ -15949,7 +15949,7 @@ isexporting = true
 [Transform]
 type = "Transform"
 name = "Transform"
-display_name = "Transform"
+display_name = "变换"
 family = "Transform"
 toolbox = "Modify"
 classification = "Processor"
@@ -16109,7 +16109,7 @@ isexporting = true
 [Transform3D]
 type = "Transform3D"
 name = "Transform3D"
-display_name = "Transform3D"
+display_name = "三维变换"
 family = "Transform"
 toolbox = "Modify"
 classification = "Processor"
@@ -16242,7 +16242,7 @@ isexporting = true
 [Transpose]
 type = "Transpose"
 name = "Transpose"
-display_name = "Transpose"
+display_name = "转置"
 family = "Adjust"
 toolbox = "Modify"
 classification = "Processor"
@@ -16328,7 +16328,7 @@ isexporting = true
 [Trees]
 type = "Trees"
 name = "Trees"
-display_name = "Trees"
+display_name = "树木"
 family = "Vegetation"
 toolbox = "Simulate"
 classification = "Processor"
@@ -16706,7 +16706,7 @@ isexporting = true
 [TriplanarDisplacement]
 type = "TriplanarDisplacement"
 name = "TriplanarDisplacement"
-display_name = "TriplanarDisplacement"
+display_name = "三平面置换"
 family = "Warp"
 toolbox = "Modify"
 classification = "Processor"
@@ -16787,7 +16787,7 @@ isexporting = true
 [Unity]
 type = "Unity"
 name = "Unity"
-display_name = "Unity"
+display_name = "Unity 输出"
 family = "Assets"
 toolbox = "Output"
 classification = "Export"
@@ -16834,7 +16834,7 @@ isexporting = true
 [Unreal]
 type = "Unreal"
 name = "Unreal"
-display_name = "Unreal"
+display_name = "Unreal 输出"
 family = "Assets"
 toolbox = "Output"
 classification = "Export"
@@ -17053,7 +17053,7 @@ isexporting = true
 [Uplift]
 type = "Uplift"
 name = "Uplift"
-display_name = "Uplift"
+display_name = "抬升"
 family = "Landscape"
 toolbox = "Terrain"
 classification = "Generator"
@@ -17133,7 +17133,7 @@ isexporting = true
 [Var]
 type = "Var"
 name = "Var"
-display_name = "Var"
+display_name = "变量"
 family = "Utilities"
 toolbox = "Utility"
 classification = "Generator"
@@ -17189,7 +17189,7 @@ isexporting = true
 [VariableBlur]
 type = "VariableBlur"
 name = "VariableBlur"
-display_name = "VariableBlur"
+display_name = "变量模糊"
 family = "Blur"
 toolbox = "Modify"
 classification = "Processor"
@@ -17232,7 +17232,7 @@ isexporting = true
 [Volcano]
 type = "Volcano"
 name = "Volcano"
-display_name = "Volcano"
+display_name = "火山"
 family = "Primitive"
 toolbox = "Terrain"
 classification = "Generator"
@@ -17329,7 +17329,7 @@ isexporting = true
 [Voronoi]
 type = "Voronoi"
 name = "Voronoi"
-display_name = "Voronoi"
+display_name = "泰森多边形"
 family = "Basic"
 toolbox = "Primitive"
 classification = "Generator"
@@ -17524,7 +17524,7 @@ isexporting = true
 [Warp]
 type = "Warp"
 name = "Warp"
-display_name = "Warp"
+display_name = "扭曲"
 family = "Warp"
 toolbox = "Modify"
 classification = "Processor"
@@ -17713,7 +17713,7 @@ isexporting = true
 [WaterColor]
 type = "WaterColor"
 name = "WaterColor"
-display_name = "WaterColor"
+display_name = "水体着色"
 family = "Color"
 toolbox = "Colorize"
 classification = "Colorizer"
@@ -17912,7 +17912,7 @@ isexporting = true
 [WaveShine]
 type = "WaveShine"
 name = "WaveShine"
-display_name = "WaveShine"
+display_name = "波纹光泽"
 family = "Extended"
 toolbox = "Primitive"
 classification = "Generator"
@@ -18109,7 +18109,7 @@ isexporting = true
 [Weathering]
 type = "Weathering"
 name = "Weathering"
-display_name = "Weathering"
+display_name = "风化"
 family = "Surface"
 toolbox = "Colorize"
 classification = "Mask"
@@ -18249,7 +18249,7 @@ isexporting = true
 [Whorl]
 type = "Whorl"
 name = "Whorl"
-display_name = "Whorl"
+display_name = "涡旋"
 family = "Effect"
 toolbox = "Modify"
 classification = "Processor"
@@ -18308,7 +18308,7 @@ isexporting = true
 [Wizard]
 type = "Wizard"
 name = "Wizard"
-display_name = "Wizard"
+display_name = "侵蚀向导"
 family = "Erosion"
 toolbox = "Simulate"
 classification = "Processor"
@@ -18451,7 +18451,7 @@ isexporting = true
 [Wizard2]
 type = "Wizard2"
 name = "Wizard2"
-display_name = "Wizard2"
+display_name = "侵蚀向导 2"
 family = "Erosion"
 toolbox = "Simulate"
 classification = "Processor"

@@ -615,13 +615,13 @@ fn port_label(port: &PortData) -> String {
 }
 
 /// `PortElement` uses its display name even when the node's size hides
-/// the visible label. Collapsed sides stand in for "All Ports".
+/// the visible label. Collapsed sides stand in for "所有端口".
 fn port_tooltip(editor: &Editor, node: i32, port: &PortLayout) -> String {
     if port.collapsed {
-        return "All Ports".to_string();
+        return "所有端口".to_string();
     }
     let required = editor.document.node(node).and_then(|node| node.port(&port.name)).is_some_and(PortData::is_required);
-    if required { format!("{} (Required)", port.label) } else { port.label.clone() }
+    if required { format!("{}（必需）", port.label) } else { port.label.clone() }
 }
 
 /// The port rows a side takes: a compact or small node shows two at most
@@ -1492,7 +1492,7 @@ fn draw_node(ui: &Ui, painter: &egui::Painter, editor: &Editor, layout: &NodeLay
 const BUILD_TIME_COLOR: Color32 = Color32::from_rgb(0x49, 0x50, 0x57);
 
 /// The node's tooltip (`PART_MainGrid.ToolTip`, at the pointer): its name
-/// in semibold; "Build time:" and its time (`MillisecondsToTimeSpan`, the
+/// in semibold; "构建用时：" and its time (`MillisecondsToTimeSpan`, the
 /// run's own space and the one between the runs before it); "Status:",
 /// its state in semibold (`EnumToString`, title case) and its error in
 /// `Accent-Orange`.
@@ -1502,7 +1502,7 @@ fn node_tooltip(editor: &Editor, id: i32) -> egui::text::LayoutJob {
     let name = node.map(|node| node.name.clone()).unwrap_or_default();
     let bypassed = node.is_some_and(|node| node.base.get("StateOverride").and_then(Value::as_str) == Some("Bypassed"));
     let state = if status.building {
-        "Is Building"
+        "正在构建"
     } else if bypassed {
         "Bypassed"
     } else {
@@ -1521,9 +1521,9 @@ fn node_tooltip(editor: &Editor, id: i32) -> egui::text::LayoutJob {
     let warning = egui::TextFormat::simple(theme::interface(12.0), theme::ACCENT_ORANGE);
     let mut job = egui::text::LayoutJob::default();
     job.append(&name, 0.0, bold.clone());
-    job.append("\nBuild time:  ", 0.0, plain.clone());
+    job.append("\n构建用时： ", 0.0, plain.clone());
     job.append(&time, 0.0, plain.clone());
-    job.append("\nStatus: ", 0.0, plain.clone());
+    job.append("\n状态： ", 0.0, plain.clone());
     job.append(state, 0.0, bold);
     job.append(" ", 0.0, plain);
     job.append(&error, 0.0, warning);
@@ -2362,15 +2362,15 @@ pub fn node_context_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Comman
             commands.push(Command::ToggleBookmark);
         }
         let locked = editor.preview_locked && editor.preview_node == active;
-        if checked_icon_item(ui, locked, None, None, "Lock Preview", "F") {
+        if checked_icon_item(ui, locked, None, None, "锁定预览", "F") {
             commands.push(Command::LockPreview);
         }
         let underlay = active.is_some() && editor.document.underlay_node() == id;
-        if checked_icon_item(ui, underlay, None, None, "Use as Underlay", "G") {
+        if checked_icon_item(ui, underlay, None, None, "用作底图", "G") {
             commands.push(Command::ToggleUnderlay);
         }
         let ignored = node.and_then(|node| node.base.get("IgnoreUnderlay")).and_then(Value::as_bool).unwrap_or(false);
-        if checked_icon_item(ui, ignored, None, None, "Exclude from Underlay", "") {
+        if checked_icon_item(ui, ignored, None, None, "从底图中排除", "") {
             commands.push(Command::ToggleIgnoreUnderlay);
         }
     }
@@ -2380,7 +2380,7 @@ pub fn node_context_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Comman
     } else {
         node.and_then(ExportSettings::of).is_some_and(|settings| settings.enabled)
     };
-    if checked_icon_item(ui, exporting, Some("device-floppy"), Some(theme::ACCENT_BLUE), "Mark for Export", "F3") {
+    if checked_icon_item(ui, exporting, Some("device-floppy"), Some(theme::ACCENT_BLUE), "标记为导出", "F3") {
         commands.push(Command::MarkForExport);
     }
     menu_separator(ui);
@@ -2389,20 +2389,20 @@ pub fn node_context_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Comman
         if menu_item(ui, Some("replace"), Some(theme::ACCENT_MUTED_GREEN), "Replace", "Ctrl Q").clicked() {
             commands.push(Command::Graph(GraphCommand::ReplaceSearch));
         }
-        if menu_item(ui, None, None, "Insert chokepoint", "").clicked()
+        if menu_item(ui, None, None, "插入汇聚点", "").clicked()
             && let Some(id) = active
         {
             commands.push(Command::Graph(GraphCommand::ChokepointMenu(id)));
         }
-        if menu_item(ui, None, None, "Manage Portals", "P").clicked() {
+        if menu_item(ui, None, None, "管理门户", "P").clicked() {
             commands.push(Command::Graph(GraphCommand::ManagePortals));
         }
     } else {
-        submenu(ui, None, None, "Combine into", |ui| {
+        submenu(ui, None, None, "合并到", |ui| {
             let entries = [
-                ("x-combine", "Combine as Inputs", "F8", crate::document::CombineKind::Inputs),
-                ("x-mixer", "Mixer as Color Layers", "Ctrl F8", crate::document::CombineKind::Mixer),
-                ("x-layers", "Layers as Normal Layers", "Ctrl Shift F8", crate::document::CombineKind::Layers),
+                ("x-combine", "合并为输入", "F8", crate::document::CombineKind::Inputs),
+                ("x-mixer", "混合器作为颜色层", "Ctrl F8", crate::document::CombineKind::Mixer),
+                ("x-layers", "图层作为普通层", "Ctrl Shift F8", crate::document::CombineKind::Layers),
             ];
             for (icon, text, shortcut, kind) in entries {
                 if menu_item(ui, Some(icon), None, text, shortcut).clicked() {
@@ -2418,17 +2418,17 @@ pub fn node_context_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Comman
         return;
     }
     menu_separator(ui);
-    if menu_item(ui, None, None, "Copy Properties", "").clicked() {
+    if menu_item(ui, None, None, "复制属性", "").clicked() {
         commands.push(Command::CopyProperties);
     }
     // Only onto a node of the copied node's type.
     let copied_type = editor.copied_node.as_ref().map(|copied| copied.type_name.as_str());
     let can_paste = node.is_some_and(|node| copied_type == Some(node.type_name.as_str()));
-    if menu_item_enabled(ui, None, None, "Paste Properties", "", can_paste).clicked() {
+    if menu_item_enabled(ui, None, None, "粘贴属性", "", can_paste).clicked() {
         commands.push(Command::PasteProperties);
     }
     menu_separator(ui);
-    if menu_item(ui, Some("picture-in-picture"), Some(theme::ACCENT_MUTED_BLUE), "Show Locked 2D Viewport", "").clicked() {
+    if menu_item(ui, Some("picture-in-picture"), Some(theme::ACCENT_MUTED_BLUE), "显示锁定的 2D 视口", "").clicked() {
         commands.push(Command::ShowLocked2DViewport);
     }
 }
@@ -2581,10 +2581,10 @@ fn canvas_context_menu(ui: &mut Ui, editor: &Editor, state: &mut GraphState, com
     menu_style(ui);
     crate::ui::toolbox::add_node_menus(ui, editor, state, commands);
     menu_separator(ui);
-    if menu_item(ui, Some("note"), Some(theme::ACCENT_STRONG_YELLOW), "Add Note", "").clicked() {
+    if menu_item(ui, Some("note"), Some(theme::ACCENT_STRONG_YELLOW), "添加注释", "").clicked() {
         commands.push(Command::Graph(GraphCommand::AddNoteAt(state.context_position())));
     }
-    if menu_item(ui, Some("zoom-scan"), None, "Zoom to Extents", "Ctrl 0").clicked() {
+    if menu_item(ui, Some("zoom-scan"), None, "缩放到全图", "Ctrl 0").clicked() {
         commands.push(Command::ZoomExtents);
     }
 }
@@ -3718,7 +3718,7 @@ mod tests {
             assert_eq!(port_tooltip(&editor, id, input), "Terrain Input (Required)");
             assert_eq!(port_tooltip(&editor, id, output), "Out");
             if let Some(collapsed) = layout.ports().find(|port| port.collapsed) {
-                assert_eq!(port_tooltip(&editor, id, collapsed), "All Ports");
+                assert_eq!(port_tooltip(&editor, id, collapsed), "所有端口");
             }
         }
     }

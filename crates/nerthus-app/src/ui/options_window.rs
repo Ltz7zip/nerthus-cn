@@ -46,19 +46,19 @@ pub enum OptionsTab {
 /// Each page, its header, and the brush that marks it selected (its
 /// group's); groups start 24 below the one before.
 const TABS: [(OptionsTab, &str, Color32, bool); 13] = [
-    (OptionsTab::General, "General", theme::ACCENT_MUTED_PURPLE, false),
-    (OptionsTab::Paths, "Paths", theme::ACCENT_MUTED_PURPLE, false),
-    (OptionsTab::Toolbox, "Toolbox", theme::ACCENT_MUTED_PURPLE, false),
-    (OptionsTab::Graph, "Graph", theme::ACCENT_MUTED_PURPLE, false),
-    (OptionsTab::Node, "Node", theme::ACCENT_MUTED_PURPLE, false),
-    (OptionsTab::DataView, "Data View", theme::ACCENT_MUTED_PURPLE, false),
-    (OptionsTab::Build, "Build", theme::ACCENT_TRANSPARENT_GREEN, true),
-    (OptionsTab::Cache, "Cache", theme::ACCENT_TRANSPARENT_GREEN, false),
-    (OptionsTab::Viewport, "Viewport", theme::ACCENT_TRANSPARENT_BLUE, true),
-    (OptionsTab::Navigation, "Navigation", theme::ACCENT_TRANSPARENT_BLUE, false),
-    (OptionsTab::LazyMenu, "Lazy Menu", theme::ACCENT_TRANSPARENT_BLUE, false),
-    (OptionsTab::Compute, "Compute", theme::ACCENT_TRANSPARENT_TEAL, true),
-    (OptionsTab::Experimental, "Experimental", theme::ACCENT_TRANSPARENT_TEAL, false),
+    (OptionsTab::General, "常规", theme::ACCENT_MUTED_PURPLE, false),
+    (OptionsTab::Paths, "路径", theme::ACCENT_MUTED_PURPLE, false),
+    (OptionsTab::Toolbox, "工具箱", theme::ACCENT_MUTED_PURPLE, false),
+    (OptionsTab::Graph, "图表", theme::ACCENT_MUTED_PURPLE, false),
+    (OptionsTab::Node, "节点", theme::ACCENT_MUTED_PURPLE, false),
+    (OptionsTab::DataView, "数据视图", theme::ACCENT_MUTED_PURPLE, false),
+    (OptionsTab::Build, "构建", theme::ACCENT_TRANSPARENT_GREEN, true),
+    (OptionsTab::Cache, "缓存", theme::ACCENT_TRANSPARENT_GREEN, false),
+    (OptionsTab::Viewport, "视口", theme::ACCENT_TRANSPARENT_BLUE, true),
+    (OptionsTab::Navigation, "导航", theme::ACCENT_TRANSPARENT_BLUE, false),
+    (OptionsTab::LazyMenu, "快捷菜单", theme::ACCENT_TRANSPARENT_BLUE, false),
+    (OptionsTab::Compute, "计算", theme::ACCENT_TRANSPARENT_TEAL, true),
+    (OptionsTab::Experimental, "实验性", theme::ACCENT_TRANSPARENT_TEAL, false),
 ];
 
 impl OptionsTab {
@@ -66,6 +66,25 @@ impl OptionsTab {
     /// options:data-view`).
     pub fn from_name(name: &str) -> Option<OptionsTab> {
         let wanted: String = name.chars().filter(|character| character.is_alphanumeric()).collect();
+        // The command line still names the pages in English.
+        let english = [
+            ("general", OptionsTab::General),
+            ("paths", OptionsTab::Paths),
+            ("toolbox", OptionsTab::Toolbox),
+            ("graph", OptionsTab::Graph),
+            ("node", OptionsTab::Node),
+            ("dataview", OptionsTab::DataView),
+            ("build", OptionsTab::Build),
+            ("cache", OptionsTab::Cache),
+            ("viewport", OptionsTab::Viewport),
+            ("navigation", OptionsTab::Navigation),
+            ("lazymenu", OptionsTab::LazyMenu),
+            ("compute", OptionsTab::Compute),
+            ("experimental", OptionsTab::Experimental),
+        ];
+        if let Some((_, tab)) = english.iter().find(|(alias, _)| alias.eq_ignore_ascii_case(&wanted)) {
+            return Some(*tab);
+        }
         let found = TABS.iter().find(|(_, header, _, _)| header.replace(' ', "").eq_ignore_ascii_case(&wanted));
         found.map(|(tab, _, _, _)| *tab)
     }
@@ -105,7 +124,7 @@ struct ComputePage {
     benchmark: Option<Receiver<BenchmarkReport>>,
     /// A documentation page asked for.
     docs: Option<&'static str>,
-    /// "Enforce Optimal Settings" making the NVIDIA profile.
+    /// "强制使用最优设置" making the NVIDIA profile.
     enforcing: Option<Receiver<Result<Vec<String>, ProfileError>>>,
 }
 
@@ -137,7 +156,7 @@ impl ComputePage {
         });
         match spawned {
             Ok(_) => self.finding = Some(receiver),
-            Err(error) => self.console = format!("Failed to get CPU and/or GPU devices: {error}"),
+            Err(error) => self.console = format!("无法获取 CPU 和/或 GPU 设备：{error}"),
         }
     }
 
@@ -171,7 +190,7 @@ impl ComputePage {
         }
         if finished {
             self.benchmark = None;
-            self.console.push_str("Benchmark completed.");
+            self.console.push_str("基准测试完成。");
             self.load();
         }
     }
@@ -184,7 +203,7 @@ impl ComputePage {
         });
         match spawned {
             Ok(_) => self.enforcing = Some(receiver),
-            Err(error) => log::error!("Cannot make the NVIDIA profile: {error}"),
+            Err(error) => log::error!("无法创建 NVIDIA 配置文件：{error}"),
         }
     }
 
@@ -199,11 +218,11 @@ impl ComputePage {
         self.enforcing = None;
         let notice = match result {
             Ok(_) => {
-                let text = "An optimal settings profile has been created for Nerthus and NVidia devices. You may need to restart Nerthus for it to take effect.";
-                Notice { title: "Optimal Settings Enforced", text: text.to_string() }
+                let text = "已为 Nerthus 和 NVIDIA 设备创建最优设置配置文件。你可能需要重启 Nerthus 才能生效。";
+                Notice { title: "最优设置已应用", text: text.to_string() }
             }
             Err(_) => {
-                let text = "Optimal settings could not set. Please try again later, or contact Tech Support.";
+                let text = "无法应用最优设置。请稍后重试，或联系技术支持。";
                 Notice { title: "Nerthus", text: text.to_string() }
             }
         };
@@ -213,7 +232,7 @@ impl ComputePage {
     /// `BtnBenchmark_OnClick`: scores every device on a worker and saves
     /// them.
     fn start_benchmark(&mut self) {
-        self.console = "Starting benchmark...\n".to_string();
+        self.console = "正在开始基准测试…\n".to_string();
         let (sender, receiver) = crossbeam_channel::unbounded();
         let spawned = std::thread::Builder::new().name("benchmark".to_string()).spawn(move || {
             let report = |line: String| {
@@ -223,13 +242,13 @@ impl ComputePage {
             if let Some(folder) = user::data_folder()
                 && let Err(error) = nerthus_compute::write_scores(&folder, &scores)
             {
-                let _ = sender.send(BenchmarkReport::Line(format!("Cannot save the scores: {error}")));
+                let _ = sender.send(BenchmarkReport::Line(format!("无法保存分数：{error}")));
             }
             let _ = sender.send(BenchmarkReport::Finished);
         });
         match spawned {
             Ok(_) => self.benchmark = Some(receiver),
-            Err(error) => self.console.push_str(&format!("Cannot start the benchmark: {error}")),
+            Err(error) => self.console.push_str(&format!("无法开始基准测试：{error}")),
         }
     }
 }
@@ -469,12 +488,12 @@ fn device_group(ui: &mut Ui, group: &[&DeviceInfo], page: &mut ComputePage, edit
             };
             ui.ctx().set_cursor_icon(egui::CursorIcon::Wait);
             if wanted {
-                log::info!("Activating: {}", device.id);
+                log::info!("正在启用：{}", device.id);
                 if !nerthus_compute::try_activate(&device.id) {
-                    page.console = format!("{} ({}) could not be activated.", device.device_name, device.backend_name);
+                    page.console = format!("{}（{}）无法启用。", device.device_name, device.backend_name);
                 }
             } else {
-                log::info!("Deactivating: {}", device.id);
+                log::info!("正在停用：{}", device.id);
                 nerthus_compute::try_deactivate(&device.id);
             }
             editor.compute.check_fastest();
@@ -483,7 +502,7 @@ fn device_group(ui: &mut Ui, group: &[&DeviceInfo], page: &mut ComputePage, edit
             ui.horizontal(|ui| {
                 ui.add_space(4.0);
                 // `B_Click`: the documentation on GPU drivers.
-                if alert_button(ui, "Requires driver update").clicked() {
+                if alert_button(ui, "需要更新驱动").clicked() {
                     page.docs = Some(crate::docs::DRIVER_UPDATE);
                 }
             });
@@ -544,23 +563,23 @@ fn compute_console(ui: &mut Ui, page: &ComputePage) {
 
 /// The page's title and its devices (or, in CPU-only mode, the way out).
 fn compute_devices(ui: &mut Ui, editor: &mut Editor, page: &mut ComputePage, notice: &mut Option<Notice>) {
-    section(ui, "Available Devices");
+    section(ui, "可用设备");
     if editor.compute.cpu_only {
         let text = "Nerthus is in CPU-only mode to provide maximum stability. You can turn it off to use additional devices such as GPU for faster processing.\n\nIf you face any issues, you can go back to CPU-only mode here, or by starting Nerthus with --cpu-only.";
         ui.add(egui::Label::new(RichText::new(text).font(theme::interface(12.0)).color(theme::LABEL_DEFAULT)).wrap());
         ui.add_space(8.0);
-        if alert_button(ui, "Restart Nerthus with all devices enabled!").clicked() {
+        if alert_button(ui, "重启 Nerthus 以启用所有设备！").clicked() {
             if let Some(folder) = user::data_folder() {
                 let _ = std::fs::remove_file(folder.join(nerthus_compute::CPU_ONLY_FILE));
             }
-            *notice = Some(Notice { title: "Restart Nerthus", text: "Restart Nerthus for all devices to be loaded.".to_string() });
+            *notice = Some(Notice { title: "重启 Nerthus", text: "重启 Nerthus 以加载所有设备。".to_string() });
         }
         return;
     }
 
     match &page.devices {
         None => {
-            ui.label(RichText::new("Finding devices...").font(theme::interface(12.0)).color(theme::LABEL_DEFAULT));
+            ui.label(RichText::new("正在查找设备…").font(theme::interface(12.0)).color(theme::LABEL_DEFAULT));
         }
         Some(devices) => {
             // `UniformGrid` with two columns: the groups two to a row.
@@ -590,27 +609,27 @@ fn compute_devices(ui: &mut Ui, editor: &mut Editor, page: &mut ComputePage, not
 fn compute_buttons(ui: &mut Ui, editor: &Editor, page: &mut ComputePage, notice: &mut Option<Notice>) {
     if !editor.compute.cpu_only {
         let idle = page.benchmark.is_none();
-        if button(ui, "Scan Hardware and Determine Speeds", true, idle).clicked() {
+        if button(ui, "扫描硬件并测定速度", true, idle).clicked() {
             page.start_benchmark();
         }
     }
     // `btnEnforce`: the NVIDIA profile, which only Windows has.
     let can_enforce = cfg!(windows) && page.enforcing.is_none();
-    let enforce = button(ui, "Enforce Optimal Settings", false, can_enforce);
+    let enforce = button(ui, "强制使用最优设置", false, can_enforce);
     if enforce.clicked() {
         page.start_enforcing();
     }
     if !cfg!(windows) {
-        enforce.disabled_tooltip("NVIDIA settings profiles are made on Windows.");
+        enforce.disabled_tooltip("NVIDIA 设置配置文件仅在 Windows 上创建。");
     }
-    if !editor.compute.cpu_only && button(ui, "Use CPU-only Mode", false, true).clicked() {
+    if !editor.compute.cpu_only && button(ui, "仅使用 CPU 模式", false, true).clicked() {
         let written = user::data_folder().map(|folder| std::fs::create_dir_all(&folder).and_then(|_| std::fs::write(folder.join(nerthus_compute::CPU_ONLY_FILE), "!")));
         let text = match written {
-            Some(Ok(())) => "Restart Nerthus to compute on the CPU only.".to_string(),
-            Some(Err(error)) => format!("CPU-only mode could not be set: {error}"),
-            None => "CPU-only mode could not be set: Nerthus has no data folder.".to_string(),
+            Some(Ok(())) => "重启 Nerthus 以仅使用 CPU 计算。".to_string(),
+            Some(Err(error)) => format!("无法设置仅 CPU 模式：{error}"),
+            None => "无法设置仅 CPU 模式：Nerthus 没有数据文件夹。".to_string(),
         };
-        *notice = Some(Notice { title: "CPU-only Mode", text });
+        *notice = Some(Notice { title: "仅 CPU 模式", text });
     }
 }
 
@@ -639,7 +658,7 @@ fn show_notice(ctx: &egui::Context, notice: &mut Option<Notice>) {
             ui.add(egui::Label::new(&shown.text).wrap());
         });
         task.buttons(ui, |ui| {
-            if crate::ui::prompt::task_button(ui, "OK").clicked() {
+            if crate::ui::prompt::task_button(ui, "确定").clicked() {
                 dismissed = true;
             }
         });
@@ -658,14 +677,14 @@ fn reset_question(ctx: &egui::Context, options: &mut OptionsState) {
     let mut answer = None;
     let modal = crate::ui::prompt::TaskDialog::new(ctx, Id::new("options-reset"), 380.0);
     let response = modal.show(ctx, |ui, task| {
-        task.body(ui, "Reset Preferences", false, |ui| {
-            ui.add(egui::Label::new("Are you sure you want to reset preferences in this tab to their default values?").wrap());
+        task.body(ui, "重置偏好设置", false, |ui| {
+            ui.add(egui::Label::new("确定要将此标签页中的偏好设置恢复为默认值吗？").wrap());
         });
         task.buttons(ui, |ui| {
-            if crate::ui::prompt::task_button(ui, "No").clicked() {
+            if crate::ui::prompt::task_button(ui, "否").clicked() {
                 answer = Some(false);
             }
-            if crate::ui::prompt::task_button(ui, "Yes").clicked() {
+            if crate::ui::prompt::task_button(ui, "是").clicked() {
                 answer = Some(true);
             }
         });
@@ -727,7 +746,7 @@ pub fn show(ctx: &egui::Context, editor: &mut Editor, state: &mut Option<Options
     }
     let mut open = true;
     let mut close = false;
-    let mut window = egui::Window::new("Options");
+    let mut window = egui::Window::new("选项");
     window = window.collapsible(false);
     window = window.resizable(false);
     // egui keeps the size to the body the window is constrained to.
@@ -788,9 +807,9 @@ pub fn show(ctx: &egui::Context, editor: &mut Editor, state: &mut Option<Options
         // Changes and Cancel on the right.
         let mut footer_ui = tool_window::part(ui, "options-footer", footer, Layout::left_to_right(Align::Min));
         footer_ui.add_space(146.0);
-        if button(&mut footer_ui, "Reset this page", false, true).clicked() {
+        if button(&mut footer_ui, "重置此页", false, true).clicked() {
             if options.tab == OptionsTab::Compute {
-                let text = "Settings for this page cannot be reset.";
+                let text = "此页的设置无法重置。";
                 options.notice = Some(Notice { title: "Nerthus", text: text.to_string() });
             } else {
                 options.resetting = true;
@@ -798,11 +817,11 @@ pub fn show(ctx: &egui::Context, editor: &mut Editor, state: &mut Option<Options
         }
         footer_ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
             ui.add_space(8.0);
-            if button(ui, "Cancel", false, true).clicked() {
+            if button(ui, "取消", false, true).clicked() {
                 close = true;
             }
             ui.add_space(8.0);
-            if button(ui, "Accept Changes", true, true).clicked() {
+            if button(ui, "应用更改", true, true).clicked() {
                 accept(editor, options.copy.as_ref());
                 outcome.accepted = true;
                 close = true;
@@ -895,17 +914,17 @@ mod tests {
         let mut state = Some(OptionsState::new(OptionsTab::Experimental));
         settle(&context, screen, &mut editor, &mut state);
         let (_, _, shapes) = painted_frame(&context, screen, &mut editor, &mut state, Vec::new());
-        assert!(visible_text(&shapes, "Experimental").is_some(), "the initially selected header is clipped");
+        assert!(visible_text(&shapes, "实验性").is_some(), "the initially selected header is clipped");
 
         state.as_mut().unwrap().tab = OptionsTab::General;
         settle(&context, screen, &mut editor, &mut state);
         let (_, _, shapes) = painted_frame(&context, screen, &mut editor, &mut state, Vec::new());
-        assert!(visible_text(&shapes, "General").is_some(), "the externally selected header is clipped");
+        assert!(visible_text(&shapes, "常规").is_some(), "the externally selected header is clipped");
 
         state.as_mut().unwrap().tab = OptionsTab::Experimental;
         settle(&context, screen, &mut editor, &mut state);
         let (_, _, shapes) = painted_frame(&context, screen, &mut editor, &mut state, Vec::new());
-        let header = visible_text(&shapes, "Experimental").expect("the newly selected header is visible");
+        let header = visible_text(&shapes, "实验性").expect("the newly selected header is visible");
         let wheel = Event::MouseWheel {
             unit: egui::MouseWheelUnit::Point,
             delta: Vec2::new(0.0, 10_000.0),
@@ -916,8 +935,8 @@ mod tests {
         settle(&context, screen, &mut editor, &mut state);
         let (_, _, shapes) = painted_frame(&context, screen, &mut editor, &mut state, Vec::new());
         assert_eq!(state.as_ref().unwrap().tab, OptionsTab::Experimental);
-        assert!(visible_text(&shapes, "General").is_some(), "manual scrolling did not reach the first header");
-        assert!(visible_text(&shapes, "Experimental").is_none(), "the selection pinned the manually scrolled list");
+        assert!(visible_text(&shapes, "常规").is_some(), "manual scrolling did not reach the first header");
+        assert!(visible_text(&shapes, "实验性").is_none(), "the selection pinned the manually scrolled list");
     }
 
     #[test]
@@ -931,19 +950,19 @@ mod tests {
         let mut state = Some(OptionsState::new(OptionsTab::Compute));
         frame(&context, Vec2::new(1066.0, 600.0), &mut editor, &mut state, Vec::new());
         let (_, _, opening) = painted_frame(&context, Vec2::new(1066.0, 600.0), &mut editor, &mut state, Vec::new());
-        assert!(visible_text(&opening, "Compute").is_some(), "the first frame does not show every header");
+        assert!(visible_text(&opening, "计算").is_some(), "the first frame does not show every header");
         let settled = Vec2::new(533.0, 400.0);
         for _ in 0..4 {
             frame(&context, settled, &mut editor, &mut state, Vec::new());
         }
         let (_, _, shapes) = painted_frame(&context, settled, &mut editor, &mut state, Vec::new());
-        assert!(visible_text(&shapes, "Compute").is_some(), "the header fell out of the list when the screen settled");
+        assert!(visible_text(&shapes, "计算").is_some(), "the header fell out of the list when the screen settled");
     }
 
     #[test]
     fn notices_close_with_ok_escape_enter_and_an_outside_click() {
         let screen = Vec2::new(1066.0, 600.0);
-        for dismissal in ["OK", "Escape", "Enter", "outside"] {
+        for dismissal in ["确定", "Escape", "Enter", "outside"] {
             let context = context();
             let mut editor = Editor::new(Document::new());
             let mut options = OptionsState::new(OptionsTab::General);
@@ -951,9 +970,9 @@ mod tests {
             let mut state = Some(options);
             settle(&context, screen, &mut editor, &mut state);
             match dismissal {
-                "OK" => {
+                "确定" => {
                     let (_, _, shapes) = painted_frame(&context, screen, &mut editor, &mut state, Vec::new());
-                    let button = visible_text(&shapes, "OK").expect("the notice has an OK button");
+                    let button = visible_text(&shapes, "确定").expect("the notice has an OK button");
                     click(&context, screen, &mut editor, &mut state, button.center());
                 }
                 "Escape" => {
@@ -1036,7 +1055,7 @@ mod tests {
         }
         settle(&context, screen, &mut editor, &mut state);
         let (_, _, shapes) = painted_frame(&context, screen, &mut editor, &mut state, Vec::new());
-        let accept = visible_text(&shapes, "Accept Changes").expect("Accept Changes is visible");
+        let accept = visible_text(&shapes, "应用更改").expect("Accept Changes is visible");
         let outcome = click(&context, screen, &mut editor, &mut state, accept.center());
 
         assert!(state.is_none() && outcome.accepted);
@@ -1079,7 +1098,7 @@ mod tests {
             keyboard_frame(Vec::new(), false);
         }
         let (focused, shapes) = keyboard_frame(Vec::new(), false);
-        let header = visible_text(&shapes, "Graph").expect("the selected Graph header is visible");
+        let header = visible_text(&shapes, "图表").expect("the selected Graph header is visible");
         let focused = focused.expect("the selected header has keyboard focus");
         assert_eq!(focused.layer_id.id, Id::new("options"));
         assert!(focused.rect.contains_rect(header), "the initial focus is not on the selected header");
@@ -1285,12 +1304,12 @@ mod compute_layout_tests {
                     assert!(rect.right() <= right_edge + 0.5, "Compute at {width}, CPU-only {cpu_only}: {text:?} extends beyond {right_edge}: {rect:?}");
                 }
 
-                let mut visible = vec!["Available Devices", "Enforce Optimal Settings"];
+                let mut visible = vec!["可用设备", "强制使用最优设置"];
                 if cpu_only {
-                    visible.push("Restart Nerthus with all devices enabled!");
+                    visible.push("重启 Nerthus 以启用所有设备！");
                 } else {
-                    visible.push("Scan Hardware and Determine Speeds");
-                    visible.push("Use CPU-only Mode");
+                    visible.push("扫描硬件并测定速度");
+                    visible.push("仅使用 CPU 模式");
                 }
                 for wanted in visible {
                     let drawn = texts.iter().find(|(text, ..)| text == wanted);
@@ -1311,7 +1330,7 @@ mod compute_layout_tests {
             let place = Rect::from_min_size(Pos2::new(160.0, 100.0), Vec2::new(width, 220.0));
             frame(&context, &mut editor, &mut page, place);
             let texts = frame(&context, &mut editor, &mut page, place);
-            let visible = ["Available Devices", "Scan Hardware and Determine Speeds", "Enforce Optimal Settings", "Use CPU-only Mode"];
+            let visible = ["可用设备", "扫描硬件并测定速度", "强制使用最优设置", "仅使用 CPU 模式"];
             for wanted in visible {
                 let drawn = texts.iter().find(|(text, ..)| text == wanted);
                 let (_, rect, clip) = drawn.unwrap_or_else(|| panic!("Compute at {width}: {wanted:?} is not drawn"));

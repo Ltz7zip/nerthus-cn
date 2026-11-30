@@ -268,8 +268,8 @@ impl Prompt {
             dismissed: None,
             cancel: false,
             footnote: None,
-            yes_text: "Yes".to_string(),
-            no_text: "No".to_string(),
+            yes_text: "是".to_string(),
+            no_text: "否".to_string(),
             warning: false,
         }
     }
@@ -288,7 +288,7 @@ impl Prompt {
     pub fn with_button(caption: &str, text: &str, button: &str, command: Command) -> Self {
         let mut prompt = Self::new(caption, text, command);
         prompt.yes_text = button.to_string();
-        prompt.no_text = "Close".to_string();
+        prompt.no_text = "关闭".to_string();
         prompt
     }
 }
@@ -423,11 +423,11 @@ fn lower_panel(ui: &mut Ui, prompt: &Prompt, corner_radius: u8) -> Option<Answer
 fn buttons(ui: &mut Ui, prompt: &Prompt) -> Option<Answer> {
     let row = ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
         if prompt.yes.is_none() {
-            return task_actions(ui, &["OK"]).map(|_| Answer::No);
+            return task_actions(ui, &["确定"]).map(|_| Answer::No);
         }
         let mut labels = vec![prompt.yes_text.as_str(), prompt.no_text.as_str()];
         if prompt.cancel {
-            labels.push("Cancel");
+            labels.push("取消");
         }
         let answer = task_actions(ui, &labels)?;
         Some(match answer {

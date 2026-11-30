@@ -19,11 +19,11 @@ use crate::editor::Editor;
 /// The Autosave menu's intervals (`mnuSaveTime*`, minutes in their `Tag`):
 /// minutes, header and icon. Never is 999 minutes.
 pub const AUTOSAVE_CHOICES: [(i64, &str, Option<&str>); 5] = [
-    (5, "5 minutes", Some("time-duration-5")),
-    (10, "10 minutes", Some("time-duration-10")),
-    (15, "15 minutes", Some("time-duration-15")),
-    (30, "30 minutes", Some("time-duration-30")),
-    (999, "Never", None),
+    (5, "5 分钟", Some("time-duration-5")),
+    (10, "10 分钟", Some("time-duration-10")),
+    (15, "15 分钟", Some("time-duration-15")),
+    (30, "30 分钟", Some("time-duration-30")),
+    (999, "从不", None),
 ];
 
 /// `passiveTimer`'s period.

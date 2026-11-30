@@ -80,8 +80,8 @@ pub fn orphan_variables_alert(editor: &Editor) -> Option<Alert> {
         return None;
     }
     let names = orphans.join(",");
-    let message = format!("{names}. You can disable this check in Options.");
-    Some(Alert::new("Orphan Variables Detected", &message, AlertKind::Warning))
+    let message = format!("{names}。你可以在“选项”中禁用此检查。");
+    Some(Alert::new("检测到孤立变量", &message, AlertKind::Warning))
 }
 
 /// The alert's area: among the windows, without being one.

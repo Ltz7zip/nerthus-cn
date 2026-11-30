@@ -22,11 +22,11 @@ const WHATS_NEW_NOTES: &str = include_str!("../../data/whatsnew-notes.md");
 pub const ACCENT_ORANGE: Color32 = Color32::from_rgb(0xdc, 0x70, 0x4a);
 
 /// What's New's tabs: `whatsnew.md` is the only page besides the notes, so
-/// its tab reads "Change Log"; an empty tab spaces the notes off.
+/// its tab reads "更新日志"; an empty tab spaces the notes off.
 const WHATS_NEW_TABS: [SideTab; 3] = [
-    SideTab { title: "Change Log", brush: theme::ACCENT_PRIMARY },
+    SideTab { title: "更新日志", brush: theme::ACCENT_PRIMARY },
     SideTab { title: "", brush: theme::ACCENT_MUTED_TEAL },
-    SideTab { title: "Notes", brush: theme::ACCENT_MUTED_TEAL },
+    SideTab { title: "说明", brush: theme::ACCENT_MUTED_TEAL },
 ];
 
 /// The data folder's note of the version that last showed What's New by
@@ -247,7 +247,7 @@ fn shortcuts_window(ctx: &egui::Context) -> bool {
     let response = dialog_modal(ctx, "shortcut-guide", Vec2::new(680.0, 920.0), |ui| {
         ui.vertical_centered(|ui| {
             ui.add_space(16.0);
-            ui.label(RichText::new("Shortcut Guide").font(theme::interface(32.0)).color(theme::LABEL_EMPHASIS));
+            ui.label(RichText::new("快捷键指南").font(theme::interface(32.0)).color(theme::LABEL_EMPHASIS));
             ui.add_space(16.0);
         });
         // The text has what the title leaves less the Close button (its
@@ -270,7 +270,7 @@ fn shortcuts_window(ctx: &egui::Context) -> bool {
         });
         ui.add_space(8.0);
         ui.vertical_centered(|ui| {
-            if important_button(ui, "Close", 18.0, 192.0, Vec2::splat(8.0)).clicked() {
+            if important_button(ui, "关闭", 18.0, 192.0, Vec2::splat(8.0)).clicked() {
                 open = false;
             }
         });
@@ -311,7 +311,7 @@ fn whats_new_window(ctx: &egui::Context, tab: &mut usize) -> bool {
         });
         ui.add_space(16.0);
         ui.vertical_centered(|ui| {
-            if important_button(ui, "Close", 18.0, 192.0, Vec2::new(16.0, 8.0)).clicked() {
+            if important_button(ui, "关闭", 18.0, 192.0, Vec2::new(16.0, 8.0)).clicked() {
                 open = false;
             }
         });
@@ -389,7 +389,7 @@ fn about_window(ctx: &egui::Context) -> bool {
     if close_key(ctx, id) {
         return false;
     }
-    let title = concat!("About Nerthus ", env!("CARGO_PKG_VERSION"));
+    let title = concat!("关于 Nerthus ", env!("CARGO_PKG_VERSION"));
     let frame = egui::Frame::window(&ctx.global_style());
     let fit = DialogFit::new(ctx, id, &frame);
     let modal = egui::Modal::new(id).frame(frame);
@@ -401,7 +401,7 @@ fn about_window(ctx: &egui::Context) -> bool {
             let caption = RichText::new(title).font(theme::semibold(13.0)).color(theme::LABEL_EMPHASIS);
             ui.label(caption);
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                let button = widgets::icon_button_sized(ui, "x", "Close", None, Vec2::splat(20.0), 12.0);
+                let button = widgets::icon_button_sized(ui, "x", "关闭", None, Vec2::splat(20.0), 12.0);
                 if button.clicked() {
                     close = true;
                 }
@@ -414,15 +414,15 @@ fn about_window(ctx: &egui::Context) -> bool {
             ui.vertical_centered(|ui| ui.add(logo.fit_to_exact_size(Vec2::splat(180.0))));
             ui.add_space(24.0);
             let caption = |text: &str| RichText::new(text).font(theme::semibold(10.0)).color(Color32::from_gray(0x80));
-            ui.label(caption("Developed by"));
+            ui.label(caption("开发者"));
             ui.label(RichText::new(authors()).font(theme::interface(13.0)).color(theme::LABEL_DEFAULT));
             ui.add_space(12.0);
-            ui.label(caption("Built with"));
-            let built_with = "Bevy, egui, wgpu, resvg, the Roboto and Roboto Mono fonts, and palettes from Copernicus Sentinel-2 imagery";
+            ui.label(caption("技术栈"));
+            let built_with = "Bevy、egui、wgpu、resvg、Roboto 与 Roboto Mono 字体，以及来自 Copernicus Sentinel-2 影像的调色板";
             ui.add(egui::Label::new(RichText::new(built_with).font(theme::interface(12.0)).color(theme::LABEL_DEFAULT)).wrap());
             ui.label(RichText::new(nerthus_nodes::colour_library::NOTICE).font(theme::interface(10.0)).color(Color32::from_gray(0x80)));
             ui.add_space(24.0);
-            let rows = [("Version", env!("CARGO_PKG_VERSION")), ("License", env!("CARGO_PKG_LICENSE"))];
+            let rows = [("版本", env!("CARGO_PKG_VERSION")), ("许可证", env!("CARGO_PKG_LICENSE"))];
             for (name, value) in rows {
                 ui.horizontal(|ui| {
                     ui.label(RichText::new(name).font(theme::interface(12.0)).color(Color32::from_gray(0x80)));
@@ -436,14 +436,14 @@ fn about_window(ctx: &egui::Context) -> bool {
         ui.separator();
         ui.add_space(8.0);
         ui.horizontal(|ui| {
-            let link = RichText::new("Open source information").font(theme::interface(12.0)).color(theme::ACCENT_MUTED_GREEN);
+            let link = RichText::new("开源信息").font(theme::interface(12.0)).color(theme::ACCENT_MUTED_GREEN);
             let response = ui.add(egui::Label::new(link).sense(Sense::click())).on_hover_cursor(egui::CursorIcon::PointingHand);
             if response.clicked() {
                 let address = concat!(env!("CARGO_PKG_REPOSITORY"), "#license");
                 crate::export_build::open_url(address);
             }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if important_button(ui, "Close", 12.0, 128.0 + 30.0, Vec2::new(64.0, 8.0)).clicked() {
+                if important_button(ui, "关闭", 12.0, 128.0 + 30.0, Vec2::new(64.0, 8.0)).clicked() {
                     close = true;
                 }
             });
@@ -486,9 +486,9 @@ fn update_window(ctx: &egui::Context, dialog: &mut UpdateDialog) -> (bool, Optio
     let mut open = true;
     let mut download = None;
     let instruction = match &dialog.answer {
-        UpdateAnswer::Available(token) => format!("Nerthus Version {} is available", token.version),
-        UpdateAnswer::UpToDate => "You're up-to-date!".to_string(),
-        UpdateAnswer::Failed(_) => "Error loading update information.".to_string(),
+        UpdateAnswer::Available(token) => format!("Nerthus 版本 {} 可用", token.version),
+        UpdateAnswer::UpToDate => "已是最新版本！".to_string(),
+        UpdateAnswer::Failed(_) => "加载更新信息失败。".to_string(),
     };
     let id = Id::new("update-check");
     let modal = TaskDialog::new(ctx, id, 460.0);
@@ -508,7 +508,7 @@ fn update_window(ctx: &egui::Context, dialog: &mut UpdateDialog) -> (bool, Optio
         task.body(ui, &instruction, warning, |ui| {
             match &dialog.answer {
                 UpdateAnswer::UpToDate => {
-                    body(ui, "Congratulations! You're running the latest version of Nerthus with the most recent feature updates!\n\nIf you would like to re-install Nerthus, visit");
+                    body(ui, "恭喜！你正在使用最新版本的 Nerthus 和最新的功能更新！\n\n如果要重新安装 Nerthus，请访问");
                     link(ui, &releases, &releases);
                 }
                 UpdateAnswer::Failed(error) => {
@@ -517,15 +517,15 @@ fn update_window(ctx: &egui::Context, dialog: &mut UpdateDialog) -> (bool, Optio
                 UpdateAnswer::Available(token) => {
                     // Without a download for this system, the page opens
                     // instead.
-                    let question = if token.download.is_some() { "Would you like to download and install the update?" } else { "Would you like to download the update?" };
+                    let question = if token.download.is_some() { "是否要下载并安装更新？" } else { "是否要下载更新？" };
                     let mut text = format!("{question}\n\n");
                     if let Some(size) = token.size {
-                        text.push_str(&format!("Size: {}\n", byte_size(size)));
+                        text.push_str(&format!("大小：{}\n", byte_size(size)));
                     }
-                    text.push_str(&format!("Released date: {}", token.date));
+                    text.push_str(&format!("发布日期：{}", token.date));
                     body(ui, &text);
                     ui.add_space(8.0);
-                    let expander = egui::CollapsingHeader::new("Release Notes").id_salt("update-release-notes").open(Some(dialog.notes_open));
+                    let expander = egui::CollapsingHeader::new("发行说明").id_salt("update-release-notes").open(Some(dialog.notes_open));
                     let shown = expander.show(ui, |ui| {
                         let mut scroll = egui::ScrollArea::vertical();
                         scroll = scroll.max_height(240.0);
@@ -536,7 +536,7 @@ fn update_window(ctx: &egui::Context, dialog: &mut UpdateDialog) -> (bool, Optio
                             // Markdown bullet, paragraph or code block.
                             if token.notes.chars().count() > 1000 {
                                 ui.add_space(8.0);
-                                ui.label("(read more on download page)");
+                                ui.label("（在下载页面阅读更多）");
                                 // The glyph mesh can extend below its
                                 // line box; keep its descenders inside
                                 // the scroll clip at the bottom.
@@ -553,17 +553,17 @@ fn update_window(ctx: &egui::Context, dialog: &mut UpdateDialog) -> (bool, Optio
         match &dialog.answer {
             UpdateAnswer::UpToDate | UpdateAnswer::Failed(_) => {
                 task.buttons(ui, |ui| {
-                    if task_button(ui, "OK").clicked() {
+                    if task_button(ui, "确定").clicked() {
                         open = false;
                     }
                 });
             }
             UpdateAnswer::Available(token) => {
                 task.buttons(ui, |ui| {
-                    if task_button(ui, "Cancel").clicked() {
+                    if task_button(ui, "取消").clicked() {
                         open = false;
                     }
-                    if task_button(ui, "Download Update").clicked() {
+                    if task_button(ui, "下载更新").clicked() {
                         if token.download.is_some() {
                             download = Some(token.clone());
                         } else {
@@ -575,8 +575,8 @@ fn update_window(ctx: &egui::Context, dialog: &mut UpdateDialog) -> (bool, Optio
                 task.footer(ui, |ui| {
                     ui.horizontal_wrapped(|ui| {
                         ui.spacing_mut().item_spacing.x = 0.0;
-                        link(ui, "Open download page", &releases);
-                        body(ui, " to read more or download manually.");
+                        link(ui, "打开下载页面", &releases);
+                        body(ui, "以阅读更多或手动下载。");
                     });
                 });
             }
@@ -677,19 +677,19 @@ mod tests {
     #[test]
     fn about_keeps_its_title_and_close_in_small_windows() {
         let context = fit_checks::context();
-        let title = concat!("About Nerthus ", env!("CARGO_PKG_VERSION"));
+        let title = concat!("关于 Nerthus ", env!("CARGO_PKG_VERSION"));
         let id = Id::new("about-nerthus");
         for screen in fit_checks::SMALL_SCREENS {
             let words = fit_checks::settle(&context, screen, |ctx| {
                 about_window(ctx);
             });
-            fit_checks::assert_fits(&context, screen, id, &words, &[title, "Close", "Open source information"]);
+            fit_checks::assert_fits(&context, screen, id, &words, &[title, "关闭", "开源信息"]);
         }
         // Given the room back, it is 476 across and shows all it has.
         let words = fit_checks::settle(&context, Vec2::new(1333.0, 800.0), |ctx| {
             about_window(ctx);
         });
-        fit_checks::assert_fits(&context, Vec2::new(1333.0, 800.0), id, &words, &[title, "Developed by", "Version", "License", "Close"]);
+        fit_checks::assert_fits(&context, Vec2::new(1333.0, 800.0), id, &words, &[title, "开发者", "版本", "许可证", "关闭"]);
         let about = context.memory(|memory| memory.area_rect(id)).expect("About shows");
         assert!((about.width() - 476.0).abs() <= 1.0, "{about:?} is not 476 across");
     }
@@ -702,7 +702,7 @@ mod tests {
             let words = fit_checks::settle(&context, screen, |ctx| {
                 update_window(ctx, &mut dialog);
             });
-            let expected = ["Nerthus Version 9.9.9", "Download Update", "Cancel", "Open download page"];
+            let expected = ["Nerthus 版本 9.9.9 可用", "下载更新", "取消", "打开下载页面"];
             fit_checks::assert_fits(&context, screen, Id::new("update-check"), &words, &expected);
         }
     }
@@ -720,7 +720,7 @@ mod tests {
             update_window(ctx, &mut dialog);
         };
         let words = fit_checks::settle(&context, screen, &mut draw);
-        let (_, header, _) = words.iter().find(|(text, _, _)| text == "Release Notes").expect("the expander is drawn");
+        let (_, header, _) = words.iter().find(|(text, _, _)| text == "发行说明").expect("the expander is drawn");
         let pointer = header.center() + Vec2::new(40.0, 90.0);
         let wheel = egui::Event::MouseWheel {
             unit: egui::MouseWheelUnit::Point,
@@ -733,7 +733,7 @@ mod tests {
             fit_checks::frame(&context, screen, Vec::new(), &mut draw);
         }
         let words = fit_checks::settle(&context, screen, &mut draw);
-        let (_, notice, clip) = words.iter().find(|(text, _, _)| text == "(read more on download page)").expect("the notice is a separate label");
+        let (_, notice, clip) = words.iter().find(|(text, _, _)| text == "（在下载页面阅读更多）").expect("the notice is a separate label");
         let (_, bullet, _) = words.iter().find(|(text, _, _)| text.starts_with("release details")).expect("the last bullet is drawn");
         assert!(notice.top() >= bullet.bottom(), "{notice:?} is not below the bullet {bullet:?}");
         assert!(clip.contains_rect(*notice), "the notice {notice:?} does not scroll into view {clip:?}");

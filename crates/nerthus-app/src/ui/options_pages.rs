@@ -118,9 +118,9 @@ const NAVIGATION: [Setting; 13] = [
 ];
 /// `LazyTab`'s rows: the member, its icon and its label.
 const LAZY_ROWS: [(&str, &str, &str); 9] = [
-    ("LazyViewport", "viewport2D", "2D Viewport"),
+    ("LazyViewport", "viewport2D", "2D 视口"),
     ("LazyLighting", "sun", "Lighting Options"),
-    ("LazyGraph", "graph", "Graph"),
+    ("LazyGraph", "graph", "图表"),
     ("LazyProperties", "properties", "Properties"),
     ("LazyModifiers", "modifiers", "Modifiers"),
     ("LazyTree", "dataview-tree", "Node Tree"),
@@ -307,7 +307,7 @@ fn monitor_count() -> (usize, Option<usize>) {
     (count, (primary != usize::MAX).then_some(primary))
 }
 
-/// Counts the monitors for General's "Start Nerthus on", numbered in the
+/// Counts the monitors for General's "启动 Nerthus 时显示在", numbered in the
 /// order the system lists them (the window opens on one by that number).
 pub fn count_monitors(
     monitors: bevy::prelude::Query<(bevy::prelude::Entity, Option<&bevy::window::PrimaryMonitor>), bevy::prelude::With<bevy::window::Monitor>>,
@@ -595,38 +595,38 @@ fn valued_choice(ui: &mut Ui, copy: &mut OptionsCopy, setting: Setting, label: &
 fn general(ui: &mut Ui, copy: &mut OptionsCopy) -> Option<PageRequest> {
     let mut request = None;
     ui.add_space(8.0);
-    section(ui, "General", 16.0);
+    section(ui, "常规", 16.0);
     let (count, primary) = copy.monitors;
-    let names: Vec<String> = (0..count.max(1)).map(|index| if Some(index) == primary { format!("Monitor {index} (Primary)") } else { format!("Monitor {index}") }).collect();
+    let names: Vec<String> = (0..count.max(1)).map(|index| if Some(index) == primary { format!("显示器 {index}（主显示器）") } else { format!("显示器 {index}") }).collect();
     let choices: Vec<&str> = names.iter().map(String::as_str).collect();
     let current = copy.number(Opt("Monitor"));
     let index = (current >= 0.0).then_some(current as usize);
-    if let Some(chosen) = choice(ui, "Start Nerthus on", 96.0, &choices, index, None) {
+    if let Some(chosen) = choice(ui, "启动 Nerthus 时显示在", 96.0, &choices, index, None) {
         copy.set(Opt("Monitor"), json!(chosen));
     }
     ui.add_space(12.0);
-    check(ui, copy, Opt("MoveLazyCursor"), 108.0, "Move cursor to target when using the Lazy Menu");
+    check(ui, copy, Opt("MoveLazyCursor"), 108.0, "使用快捷菜单时将光标移到目标位置");
     ui.add_space(12.0);
-    check(ui, copy, Opt("ShowAdvancedTools"), 108.0, "Show Expert Tools");
+    check(ui, copy, Opt("ShowAdvancedTools"), 108.0, "显示专家工具");
     ui.add_space(12.0);
-    check(ui, copy, Pref("", "ShowOrphanVariableWarning"), 108.0, "Show warning for orphan variables");
+    check(ui, copy, Pref("", "ShowOrphanVariableWarning"), 108.0, "显示孤立变量警告");
     ui.separator();
     ui.add_space(8.0);
-    fixed_check(ui, 108.0, "Check for updates on startup", true, "Nerthus always checks (Help › Check for Updates).");
+    fixed_check(ui, 108.0, "启动时检查更新", true, "Nerthus 始终会检查（帮助 › 检查更新）。");
     ui.add_space(8.0);
-    check(ui, copy, Setting::VerboseFile, 108.0, "Enable Verbose Logging (Restart Nerthus to take effect)");
-    note(ui, 144.0, "Use sparingly. It will create larger logs.", theme::LABEL_DEFAULT);
+    check(ui, copy, Setting::VerboseFile, 108.0, "启用详细日志（重启 Nerthus 后生效）");
+    note(ui, 144.0, "请谨慎使用，这会生成更大的日志文件。", theme::LABEL_DEFAULT);
     ui.add_space(8.0);
-    fixed_check(ui, 108.0, "Report crash reports anonymously", false, "Nerthus sends no reports.");
+    fixed_check(ui, 108.0, "匿名发送崩溃报告", false, "Nerthus 不会发送任何报告。");
     ui.add_space(8.0);
-    fixed_check(ui, 108.0, "Report anonymous usage statistics", false, "Nerthus sends no statistics.");
+    fixed_check(ui, 108.0, "匿名发送使用统计", false, "Nerthus 不会发送任何统计数据。");
     ui.separator();
     ui.add_space(8.0);
     let mut proxy = copy.text(Pref("Locations", "Proxy"));
     let mut use_proxy = copy.flag(Pref("Locations", "UseProxy"));
     ui.horizontal(|ui| {
         ui.add_space(20.0);
-        if ui.checkbox(&mut use_proxy, RichText::new("Use Web Proxy").font(theme::interface(12.0))).changed() {
+        if ui.checkbox(&mut use_proxy, RichText::new("使用网络代理").font(theme::interface(12.0))).changed() {
             copy.set(Pref("Locations", "UseProxy"), Value::Bool(use_proxy));
         }
         ui.add_space(8.0);
@@ -639,7 +639,7 @@ fn general(ui: &mut Ui, copy: &mut OptionsCopy) -> Option<PageRequest> {
     ui.separator();
     ui.add_space(8.0);
     ui.horizontal_wrapped(|ui| {
-        if ui.button("Open Data Folder").clicked()
+        if ui.button("打开数据文件夹").clicked()
             && let Some(folder) = crate::user::data_folder()
         {
             let _ = std::fs::create_dir_all(&folder);
@@ -648,10 +648,10 @@ fn general(ui: &mut Ui, copy: &mut OptionsCopy) -> Option<PageRequest> {
         ui.add_space(18.0);
         ui.separator();
         ui.add_space(18.0);
-        if ui.button("Run Diagnostics").clicked() {
+        if ui.button("运行诊断").clicked() {
             request = Some(PageRequest::RunDiagnostics);
         }
-        if ui.button("Factory Reset").clicked() {
+        if ui.button("恢复出厂设置").clicked() {
             request = Some(PageRequest::RunDiagnostics);
         }
     });
@@ -661,99 +661,99 @@ fn general(ui: &mut Ui, copy: &mut OptionsCopy) -> Option<PageRequest> {
 /// `PathsTab`.
 fn paths(ui: &mut Ui, copy: &mut OptionsCopy, dialogs: &mut FileDialogs) {
     ui.add_space(8.0);
-    section(ui, "Paths", 16.0);
-    let storage = [("Don't Save", "None"), ("Central Data Folder", "Central"), ("Next to File", "Local")];
-    named_choice(ui, copy, Opt("ThumbnailStorage"), "File Thumbnails", &storage, None);
+    section(ui, "路径", 16.0);
+    let storage = [("不保存", "None"), ("中央数据文件夹", "Central"), ("文件旁", "Local")];
+    named_choice(ui, copy, Opt("ThumbnailStorage"), "文件缩略图", &storage, None);
     ui.add_space(12.0);
-    folder_box(ui, copy, dialogs, Pref("Locations", "Documents"), "User Files");
-    note(ui, 100.0, "This is where all Presets, Screenshots, and other Nerthus documents are stored.", theme::LABEL_DEFAULT);
+    folder_box(ui, copy, dialogs, Pref("Locations", "Documents"), "用户文件");
+    note(ui, 100.0, "这里存放所有预设、截图及其他 Nerthus 文档。", theme::LABEL_DEFAULT);
     ui.add_space(16.0);
-    folder_box(ui, copy, dialogs, Pref("Locations", "Projects"), "Project Files");
-    note(ui, 100.0, "This is where all Nerthus project files are stored by default.", theme::LABEL_DEFAULT);
+    folder_box(ui, copy, dialogs, Pref("Locations", "Projects"), "项目文件");
+    note(ui, 100.0, "这里默认存放所有 Nerthus 项目文件。", theme::LABEL_DEFAULT);
     ui.separator();
     ui.add_space(8.0);
     ui.horizontal(|ui| {
         ui.add_space(24.0);
-        ui.label(RichText::new("TIPS").font(theme::semibold(12.0)).color(theme::LABEL_EMPHASIS));
+        ui.label(RichText::new("提示").font(theme::semibold(12.0)).color(theme::LABEL_EMPHASIS));
     });
-    note(ui, 24.0, "It is critical that any of these folders are not in a subfolder where Nerthus is installed.", theme::LABEL_EMPHASIS);
-    note(ui, 24.0, "Projects are usually small, lightweight files. However, Builds are very large and heavy. Keeping them separate is recommended if you frequently backup either folder.", theme::LABEL_EMPHASIS);
+    note(ui, 24.0, "切勿将这些文件夹放在 Nerthus 安装目录的子文件夹中。", theme::LABEL_EMPHASIS);
+    note(ui, 24.0, "项目文件通常很小、很轻量，但构建输出非常大且占用较高。如果你经常备份其中任一文件夹，建议将它们分开存放。", theme::LABEL_EMPHASIS);
 }
 
 /// `ToolboxTab`: Menus show their layout and organization, the Toolbox
 /// its layout and labels.
 fn toolbox(ui: &mut Ui, copy: &mut OptionsCopy) {
     ui.add_space(8.0);
-    section(ui, "Toolbox", 16.0);
-    named_choice(ui, copy, Opt("ToolboxStyle"), "Configuration", &[("Menus", "Menus"), ("Toolbox", "Panel")], Some(220.0));
+    section(ui, "工具箱", 16.0);
+    named_choice(ui, copy, Opt("ToolboxStyle"), "配置", &[("菜单", "Menus"), ("面板", "Panel")], Some(220.0));
     ui.add_space(12.0);
     if copy.text(Opt("ToolboxStyle")) == "Panel" {
         let compact = copy.flag(Opt("ToolboxCompact"));
-        if let Some(chosen) = choice(ui, "Layout", 96.0, &["Compact", "Expanded"], Some(usize::from(!compact)), Some(220.0)) {
+        if let Some(chosen) = choice(ui, "布局", 96.0, &["紧凑", "展开"], Some(usize::from(!compact)), Some(220.0)) {
             copy.set(Opt("ToolboxCompact"), Value::Bool(chosen == 0));
         }
         ui.add_space(8.0);
-        check(ui, copy, Opt("ToolboxLeftAlignLabels"), 112.0, "Left-align labels");
+        check(ui, copy, Opt("ToolboxLeftAlignLabels"), 112.0, "标签左对齐");
     } else {
-        let modes = [("Compact", "Single"), ("Buttons", "Double"), ("Large", "Expanded")];
-        named_choice(ui, copy, Opt("ToolboxMode"), "Layout", &modes, Some(220.0));
+        let modes = [("紧凑", "Single"), ("按钮", "Double"), ("大", "Expanded")];
+        named_choice(ui, copy, Opt("ToolboxMode"), "布局", &modes, Some(220.0));
         ui.add_space(8.0);
-        let menus = [("Nested by Family", "Nested"), ("Show All", "Flat")];
-        named_choice(ui, copy, Opt("ToolboxMenus"), "Organization", &menus, Some(220.0));
+        let menus = [("按族嵌套", "嵌套"), ("显示全部", "平铺")];
+        named_choice(ui, copy, Opt("ToolboxMenus"), "组织", &menus, Some(220.0));
         ui.add_space(8.0);
-        check(ui, copy, Opt("ShowIconsInToolbox"), 112.0, "Show icons in Toolbox");
+        check(ui, copy, Opt("ShowIconsInToolbox"), 112.0, "在工具箱中显示图标");
     }
     ui.add_space(8.0);
-    check(ui, copy, Opt("ToolboxHighlightHighUse"), 112.0, "Highlight most-used nodes");
+    check(ui, copy, Opt("ToolboxHighlightHighUse"), 112.0, "高亮最常用的节点");
     ui.add_space(4.0);
-    check(ui, copy, Opt("ToolboxPinHighUse"), 112.0, "Pin most-used nodes");
+    check(ui, copy, Opt("ToolboxPinHighUse"), 112.0, "置顶最常用的节点");
     ui.add_space(8.0);
-    section(ui, "Search", 8.0);
-    // "Search Results" (margin 26, 6, 0, -25) shares the first check's row.
+    section(ui, "搜索", 8.0);
+    // "搜索结果" (margin 26, 6, 0, -25) shares the first check's row.
     let row_top = ui.cursor().top();
     let label_position = egui::pos2(ui.min_rect().left() + 26.0, row_top + 3.0);
-    let label_galley = ui.painter().layout_no_wrap("Search Results".to_string(), theme::interface(12.0), theme::LABEL_DEFAULT);
+    let label_galley = ui.painter().layout_no_wrap("搜索结果".to_string(), theme::interface(12.0), theme::LABEL_DEFAULT);
     ui.painter().galley(label_position, label_galley, theme::LABEL_DEFAULT);
-    check(ui, copy, Opt("ShowFamilyName"), 112.0, "Show Family Name");
-    check(ui, copy, Opt("ShowIconsInSearchResults"), 112.0, "Show Icons");
+    check(ui, copy, Opt("ShowFamilyName"), 112.0, "显示族名称");
+    check(ui, copy, Opt("ShowIconsInSearchResults"), 112.0, "显示图标");
     ui.add_space(8.0);
-    valued_choice(ui, copy, Opt("MaximumSearchResults"), "Maximum Results", &[5, 10, 15], Some(220.0));
+    valued_choice(ui, copy, Opt("MaximumSearchResults"), "最大结果数", &[5, 10, 15], Some(220.0));
     ui.separator();
-    check(ui, copy, Opt("StackedSatelliteMaps"), 112.0, "Show Satellite Maps List as a Single Stack");
+    check(ui, copy, Opt("StackedSatelliteMaps"), 112.0, "将卫星图列表显示为单一堆栈");
 }
 
 /// `GraphTab`.
 fn graph(ui: &mut Ui, copy: &mut OptionsCopy) {
     ui.add_space(8.0);
-    section(ui, "Graph", 16.0);
-    valued_choice(ui, copy, Opt("GridSize"), "Grid Snap Size", &[10, 20, 25, 50, 100], Some(220.0));
+    section(ui, "图表", 16.0);
+    valued_choice(ui, copy, Opt("GridSize"), "网格吸附尺寸", &[10, 20, 25, 50, 100], Some(220.0));
     ui.separator();
     ui.add_space(8.0);
-    check(ui, copy, Opt("ConfineShortcuts"), 108.0, "Allow node shortcuts only when cursor is inside the graph");
+    check(ui, copy, Opt("ConfineShortcuts"), 108.0, "仅当光标位于图表内时才启用节点快捷键");
     ui.add_space(12.0);
-    check(ui, copy, Opt("HideTabs"), 108.0, "Hide Graph Tabs");
+    check(ui, copy, Opt("HideTabs"), 108.0, "隐藏图表标签页");
     ui.add_space(12.0);
-    check(ui, copy, Opt("HideBookmarkShortcuts"), 108.0, "Hide Bookmark Shortcuts");
+    check(ui, copy, Opt("HideBookmarkShortcuts"), 108.0, "隐藏书签快捷键");
     ui.add_space(12.0);
-    check(ui, copy, Opt("RecordGraphMovementUndos"), 108.0, "Record Graph Movements and Zoom in Undos");
+    check(ui, copy, Opt("RecordGraphMovementUndos"), 108.0, "在撤销记录中包含图表移动与缩放");
 }
 
 /// `NodeTab`.
 fn node(ui: &mut Ui, copy: &mut OptionsCopy) {
     ui.add_space(8.0);
-    section(ui, "Node Properties", 16.0);
+    section(ui, "节点属性", 16.0);
     let classic = copy.flag(Opt("ClassicNodeStyle"));
-    if let Some(chosen) = choice(ui, "Node Style", 96.0, &["Muted", "Vibrant"], Some(usize::from(classic)), None) {
+    if let Some(chosen) = choice(ui, "节点样式", 96.0, &["Muted", "鲜艳"], Some(usize::from(classic)), None) {
         copy.set(Opt("ClassicNodeStyle"), Value::Bool(chosen == 1));
     }
     ui.separator();
     ui.add_space(8.0);
     let flags = [
-        ("BuildShine", "Show shine effect on Node when build completes"),
-        ("ShowBuildTime", "Show build time on node"),
-        ("PreciseValue", "Show values with high precision"),
-        ("AcceptOnLostFocus", "Accept values when clicking outside of editable field"),
-        ("SliderSeed", "Use slider for Seed instead of new Seed control"),
+        ("BuildShine", "构建完成时在节点上显示闪光效果"),
+        ("ShowBuildTime", "在节点上显示构建时间"),
+        ("PreciseValue", "以高精度显示数值"),
+        ("AcceptOnLostFocus", "点击可编辑字段外部时接受数值"),
+        ("SliderSeed", "种子使用滑块而非新的种子控件"),
     ];
     for (member, text) in flags {
         check(ui, copy, Opt(member), 100.0, text);
@@ -761,21 +761,21 @@ fn node(ui: &mut Ui, copy: &mut OptionsCopy) {
     }
     ui.separator();
     ui.add_space(8.0);
-    check(ui, copy, Opt("SnapToPorts"), 100.0, "Snap connections to available ports");
+    check(ui, copy, Opt("SnapToPorts"), 100.0, "将连接吸附到可用端口");
     ui.add_space(8.0);
-    check(ui, copy, Opt("DoubleClickConnect"), 100.0, "Double-click on port to connect");
+    check(ui, copy, Opt("DoubleClickConnect"), 100.0, "双击端口以连接");
     ui.add_space(8.0);
-    check(ui, copy, Opt("AlwaysShowMaskPort"), 100.0, "Always Show Mask Ports");
-    note(ui, 128.0, "You can drop a connection on the middle of a node, and select \"Add as Mask\" to add a Mask Port, instead of enabling this legacy option.\n\nThis is the new and recommended way of working. (Existing nodes and files will not be affected)", theme::LABEL_DEFAULT);
+    check(ui, copy, Opt("AlwaysShowMaskPort"), 100.0, "始终显示遮罩端口");
+    note(ui, 128.0, "你可以将连接拖到节点中部并选择“添加为遮罩”来添加遮罩端口，而不必启用这个旧选项。\n\n这是新的推荐工作方式。（现有节点和文件不会受到影响）", theme::LABEL_DEFAULT);
 }
 
 /// `DataViewTab`.
 fn data_view(ui: &mut Ui, copy: &mut OptionsCopy) {
     ui.add_space(8.0);
-    section(ui, "Data View", 16.0);
-    named_choice(ui, copy, Opt("DataViewIcons"), "Icons", &[("Colorful", "Color"), ("Muted", "Muted"), ("Hide", "Hide")], None);
+    section(ui, "数据视图", 16.0);
+    named_choice(ui, copy, Opt("DataViewIcons"), "图标", &[("彩色", "Color"), ("Muted", "Muted"), ("Hide", "Hide")], None);
     ui.add_space(12.0);
-    check(ui, copy, Opt("ExpandDataView"), 112.0, "Always expand");
+    check(ui, copy, Opt("ExpandDataView"), 112.0, "始终展开");
 }
 
 /// `BuildTab`'s format boxes (`LoadFileFormats`: every `FileFormats`
@@ -803,71 +803,71 @@ fn format_choice(ui: &mut Ui, copy: &mut OptionsCopy, member: &'static str, head
 /// `BuildTab`.
 fn build(ui: &mut Ui, copy: &mut OptionsCopy, dialogs: &mut FileDialogs) {
     ui.add_space(8.0);
-    section(ui, "Default File Formats", 16.0);
-    folder_box(ui, copy, dialogs, Pref("Locations", "Builds"), "Build Output");
-    note(ui, 100.0, "This is where output files from builds are stored. It is denoted by the <Builds> token in Build Settings > Destination.", theme::LABEL_DEFAULT);
+    section(ui, "默认文件格式", 16.0);
+    folder_box(ui, copy, dialogs, Pref("Locations", "Builds"), "构建输出");
+    note(ui, 100.0, "这里存放构建生成的输出文件。构建设置的“目标”中以 <Builds> 标记表示。", theme::LABEL_DEFAULT);
     ui.separator();
     ui.add_space(8.0);
-    format_choice(ui, copy, "HeightfieldFormat", "Heightfield");
+    format_choice(ui, copy, "HeightfieldFormat", "高度图");
     ui.add_space(8.0);
-    format_choice(ui, copy, "ColorFormat", "Color Maps");
+    format_choice(ui, copy, "ColorFormat", "颜色图");
     ui.add_space(8.0);
-    format_choice(ui, copy, "MaskFormat", "Masks");
+    format_choice(ui, copy, "MaskFormat", "遮罩");
     ui.add_space(12.0);
-    check(ui, copy, Pref("Defaults", "RemovePrimaryPortName"), 36.0, "Remove Primary port name in Build output");
+    check(ui, copy, Pref("Defaults", "RemovePrimaryPortName"), 36.0, "在构建输出中移除主端口名称");
     ui.add_space(8.0);
-    check(ui, copy, Pref("Cache", "OffloadBuildCache"), 36.0, "Purge unnecessary cache during build to conserve memory.");
+    check(ui, copy, Pref("Cache", "OffloadBuildCache"), 36.0, "构建期间清除不必要的缓存以节省内存。");
 }
 
 /// `CacheTab`.
 fn cache(ui: &mut Ui, copy: &mut OptionsCopy, dialogs: &mut FileDialogs) {
     ui.add_space(8.0);
-    section(ui, "Logs and Autosaves", 16.0);
-    check(ui, copy, Opt("ClearOldFiles"), 108.0, "Delete after 45 days");
+    section(ui, "日志与自动保存", 16.0);
+    check(ui, copy, Opt("ClearOldFiles"), 108.0, "45 天后删除");
     ui.add_space(8.0);
-    section(ui, "Smart Cache", 16.0);
-    check(ui, copy, Pref("Cache", "AlwaysSaveCache"), 108.0, "Always Cache to Disk on Close");
+    section(ui, "智能缓存", 16.0);
+    check(ui, copy, Pref("Cache", "AlwaysSaveCache"), 108.0, "关闭时始终缓存到磁盘");
     ui.add_space(8.0);
-    check(ui, copy, Pref("Cache", "SmartCache"), 108.0, "Use Smart Cache");
-    note(ui, 144.0, "2K or 4K cache is offloaded from RAM to disk if unaccessed for the Idle Threshold. Cache is instantly loaded back to memory when required.", theme::LABEL_DEFAULT);
-    note(ui, 144.0, "This is recommended when using SSD storage.", theme::ACCENT_STRONG_ORANGE);
+    check(ui, copy, Pref("Cache", "SmartCache"), 108.0, "使用智能缓存");
+    note(ui, 144.0, "超过空闲阈值未访问的 2K 或 4K 缓存会从内存转存到磁盘，需要时会立即重新载入内存。", theme::LABEL_DEFAULT);
+    note(ui, 144.0, "使用 SSD 存储时推荐启用。", theme::ACCENT_STRONG_ORANGE);
     ui.add_space(8.0);
     let setting = Pref("Cache", "NodeIdleThreshold");
     let mut seconds = copy.number(setting) as i64;
     ui.horizontal(|ui| {
-        row_label(ui, "Idle Threshold", 96.0);
+        row_label(ui, "空闲阈值", 96.0);
         ui.add_space(8.0);
-        let drag = egui::DragValue::new(&mut seconds).range(100..=60000).suffix(" seconds");
+        let drag = egui::DragValue::new(&mut seconds).range(100..=60000).suffix(" 秒");
         if ui.add(drag).changed() {
             copy.set(setting, json!(seconds));
         }
     });
     ui.add_space(8.0);
-    section(ui, "Cache Locations", 16.0);
-    folder_box(ui, copy, dialogs, Pref("Locations", "Cache"), "Cache Output");
-    note(ui, 108.0, "Recommend using SSD for Cache location.", theme::LABEL_DEFAULT);
+    section(ui, "缓存位置", 16.0);
+    folder_box(ui, copy, dialogs, Pref("Locations", "Cache"), "缓存输出");
+    note(ui, 108.0, "建议将缓存位置设在 SSD 上。", theme::LABEL_DEFAULT);
     ui.add_space(8.0);
     ui.horizontal(|ui| {
         ui.add_space(108.0);
-        ui.label(RichText::new("Save in Central Cache Folder").font(theme::interface(12.0)).color(theme::LABEL_DEFAULT));
+        ui.label(RichText::new("保存到中央缓存文件夹").font(theme::interface(12.0)).color(theme::LABEL_DEFAULT));
     });
-    note(ui, 108.0, "Will save next to file in \\Cache subfolder when disabled.", theme::LABEL_DEFAULT);
-    check(ui, copy, Pref("Locations", "CentralizeCacheFreeze"), 108.0, "Smart Cache and Cache to Disk");
-    check(ui, copy, Pref("Locations", "CentralizeCacheBake"), 108.0, "Baked Cache");
+    note(ui, 108.0, "禁用时会保存到文件旁的 \\Cache 子文件夹中。", theme::LABEL_DEFAULT);
+    check(ui, copy, Pref("Locations", "CentralizeCacheFreeze"), 108.0, "智能缓存与磁盘缓存");
+    check(ui, copy, Pref("Locations", "CentralizeCacheBake"), 108.0, "烘焙缓存");
 }
 
 /// `ViewportTab`.
 fn viewport(ui: &mut Ui, copy: &mut OptionsCopy) {
     ui.add_space(8.0);
-    section(ui, "Viewport", 16.0);
-    indexed_choice(ui, copy, Opt("ViewportQuality"), "Antialiasing", &["None", "2x", "4x", "8x"], None);
+    section(ui, "视口", 16.0);
+    indexed_choice(ui, copy, Opt("ViewportQuality"), "抗锯齿", &["None", "2x", "4x", "8x"], None);
     ui.add_space(12.0);
     let flags = [
-        ("DontClearViewport", "Do not clear viewport when unselecting a node"),
-        ("ShowGrid", "Show Grid"),
-        ("ShowCompass", "Show Compass"),
-        ("ShowPlace", "Show Base Marker"),
-        ("PreventHiRes", "Conserve memory when displaying 4K terrains"),
+        ("DontClearViewport", "取消选择节点时不清空视口"),
+        ("ShowGrid", "显示网格"),
+        ("ShowCompass", "显示指南针"),
+        ("ShowPlace", "显示基准标记"),
+        ("PreventHiRes", "显示 4K 地形时节省内存"),
     ];
     for (member, text) in flags {
         check(ui, copy, Opt(member), 108.0, text);
@@ -877,7 +877,7 @@ fn viewport(ui: &mut Ui, copy: &mut OptionsCopy) {
     let component = |name: &str| background.get(name).and_then(Value::as_f64).unwrap_or(0.0).clamp(0.0, 1.0);
     let colour = [(component("R") * 255.0).round() as u8, (component("G") * 255.0).round() as u8, (component("B") * 255.0).round() as u8];
     ui.horizontal(|ui| {
-        row_label(ui, "Background", 96.0);
+        row_label(ui, "背景", 96.0);
         ui.add_space(8.0);
         // `viewportBG`: a `ColorPicker` with nothing in it (margin 0, 4,
         // 4, 4).
@@ -888,15 +888,15 @@ fn viewport(ui: &mut Ui, copy: &mut OptionsCopy) {
             copy.set(Opt("ViewportBackground"), value);
         }
         // `btnResetViewportColor`: back to #050505.
-        if ui.button("x").tooltip("Reset").clicked() {
+        if ui.button("x").tooltip("重置").clicked() {
             let value = UserOptions::new().value("ViewportBackground");
             copy.set(Opt("ViewportBackground"), value);
         }
     });
     ui.add_space(8.0);
-    indexed_choice(ui, copy, Opt("MaskGradient"), "Mask Gradient", &["Greyscale", "Hot", "Red", "Blue", "Spectrum"], None);
+    indexed_choice(ui, copy, Opt("MaskGradient"), "遮罩渐变", &["灰度", "热色", "红色", "蓝色", "光谱"], None);
     ui.add_space(8.0);
-    indexed_choice(ui, copy, Opt("GizmoType"), "Gizmos", &["2D Viewport", "3D + 2D Viewport"], None);
+    indexed_choice(ui, copy, Opt("GizmoType"), "小工具", &["2D 视口", "3D + 2D 视口"], None);
 }
 
 /// `GetIndexByButton`: the list shows Left, Middle, Right; Unity numbers
@@ -921,7 +921,7 @@ fn index_button(index: usize) -> i64 {
 /// `NavigationTab`.
 fn navigation(ui: &mut Ui, copy: &mut OptionsCopy) {
     ui.add_space(8.0);
-    section(ui, "Mouse Navigation", 16.0);
+    section(ui, "鼠标导航", 16.0);
     // Gaea gives the mouse buttons and sensitivity the remaining space,
     // with the mouse-button column capped at 280. At smaller widths put
     // each action's controls on separate rows so the slider stays usable.
@@ -936,7 +936,7 @@ fn navigation(ui: &mut Ui, copy: &mut OptionsCopy) {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 0.0;
             ui.add_space(60.0);
-            let headers = [("Mouse Button", buttons_width), ("Hold Alt", 90.0), ("Sensitivity", sensitivity_width)];
+            let headers = [("鼠标按键", buttons_width), ("按住 Alt", 90.0), ("灵敏度", sensitivity_width)];
             for (header, width) in headers {
                 ui.allocate_ui_with_layout(Vec2::new(width, 18.0), Layout::top_down(Align::Center), |ui| {
                     ui.label(RichText::new(header).font(theme::interface(12.0)).color(theme::LABEL_DEFAULT));
@@ -945,9 +945,9 @@ fn navigation(ui: &mut Ui, copy: &mut OptionsCopy) {
         });
     }
     let rows = [
-        ("Rotate", "Rotation Sensitivity", "RotateButton", "AltRotate", "RotateSensitivity", theme::ACCENT_MUTED_BLUE),
-        ("Pan", "Pan Sensitivity", "PanButton", "AltPan", "PanSensitivity", theme::ACCENT_MUTED_GREEN),
-        ("Zoom", "Zoom Sensitivity", "ZoomButton", "AltZoom", "ZoomSensitivity", theme::ACCENT_MUTED_MAGENTA),
+        ("旋转", "旋转灵敏度", "RotateButton", "AltRotate", "RotateSensitivity", theme::ACCENT_MUTED_BLUE),
+        ("平移", "平移灵敏度", "PanButton", "AltPan", "PanSensitivity", theme::ACCENT_MUTED_GREEN),
+        ("缩放", "缩放灵敏度", "ZoomButton", "AltZoom", "ZoomSensitivity", theme::ACCENT_MUTED_MAGENTA),
     ];
     for (label, tooltip, button, alt, sensitivity, colour) in rows {
         ui.push_id(button, |ui| {
@@ -956,14 +956,14 @@ fn navigation(ui: &mut Ui, copy: &mut OptionsCopy) {
                 ui.horizontal(|ui| {
                     ui.label(RichText::new(label).font(theme::semibold(12.0)).color(colour));
                     ui.add_space(8.0);
-                    check_box(ui, copy, Opt(alt), "Hold Alt");
+                    check_box(ui, copy, Opt(alt), "按住 Alt");
                 });
                 let width = (ui.available_width() - 120.0).clamp(0.0, 220.0);
-                if let Some(chosen) = choice(ui, "Mouse Button", 96.0, &["Left", "Middle", "Right"], current, Some(width)) {
+                if let Some(chosen) = choice(ui, "鼠标按键", 96.0, &["左", "中", "右"], current, Some(width)) {
                     copy.set(Opt(button), json!(index_button(chosen)));
                 }
                 ui.horizontal(|ui| {
-                    row_label(ui, "Sensitivity", 96.0);
+                    row_label(ui, "灵敏度", 96.0);
                     ui.add_space(8.0);
                     let width = ui.available_width();
                     navigation_slider(ui, copy, sensitivity, tooltip, colour, width);
@@ -974,7 +974,7 @@ fn navigation(ui: &mut Ui, copy: &mut OptionsCopy) {
                     row_label(ui, label, 52.0);
                     ui.add_space(8.0);
                     ui.allocate_ui_with_layout(Vec2::new(buttons_width, 26.0), Layout::left_to_right(Align::Center), |ui| {
-                        if let Some(chosen) = options_x(ui, &["Left", "Middle", "Right"], current, Some(buttons_width)) {
+                        if let Some(chosen) = options_x(ui, &["左", "中", "右"], current, Some(buttons_width)) {
                             copy.set(Opt(button), json!(index_button(chosen)));
                         }
                     });
@@ -988,14 +988,14 @@ fn navigation(ui: &mut Ui, copy: &mut OptionsCopy) {
         ui.add_space(4.0);
     }
     ui.add_space(12.0);
-    check(ui, copy, Opt("InvertY"), 60.0, "Invert Y axis");
+    check(ui, copy, Opt("InvertY"), 60.0, "反转 Y 轴");
     ui.add_space(8.0);
-    check(ui, copy, Opt("FlipQE"), 60.0, "Flip Y Pan Direction for QE keys");
-    note(ui, 96.0, "When disabled, Q pans up, E pans down. When enabled, the direction is reversed.", theme::LABEL_DEFAULT);
+    check(ui, copy, Opt("FlipQE"), 60.0, "反转 QE 键的 Y 轴平移方向");
+    note(ui, 96.0, "禁用时，Q 向上平移，E 向下平移；启用时方向相反。", theme::LABEL_DEFAULT);
     ui.add_space(8.0);
-    check(ui, copy, Opt("InvertZoom"), 60.0, "Invert zoom direction");
+    check(ui, copy, Opt("InvertZoom"), 60.0, "反转缩放方向");
     ui.add_space(8.0);
-    check(ui, copy, Opt("ShowNavigationHint"), 60.0, "Show viewport navigation hint for 10 seconds when Nerthus starts");
+    check(ui, copy, Opt("ShowNavigationHint"), 60.0, "Nerthus 启动时显示 10 秒视口导航提示");
 }
 
 fn navigation_slider(ui: &mut Ui, copy: &mut OptionsCopy, sensitivity: &'static str, tooltip: &str, colour: Color32, width: f32) {
@@ -1019,7 +1019,7 @@ fn navigation_slider(ui: &mut Ui, copy: &mut OptionsCopy, sensitivity: &'static 
 /// `LazyTab`: each part of the Lazy Menu hidden, muted or bright.
 fn lazy(ui: &mut Ui, copy: &mut OptionsCopy) {
     ui.add_space(8.0);
-    section(ui, "Lazy Menu", 8.0);
+    section(ui, "快捷菜单", 8.0);
     // The grid's columns: 32 for the icon, the rest shared by the name and
     // the choice.
     let column = ((ui.available_width() - 32.0) / 2.0).max(120.0);
@@ -1035,7 +1035,7 @@ fn lazy(ui: &mut Ui, copy: &mut OptionsCopy) {
             });
             let current = copy.number(Opt(member));
             let index = (0.0..3.0).contains(&current).then_some(current as usize);
-            if let Some(chosen) = options_x(ui, &["Hide", "Muted", "Bright"], index, Some(column - 8.0)) {
+            if let Some(chosen) = options_x(ui, &["Hide", "Muted", "明亮"], index, Some(column - 8.0)) {
                 copy.set(Opt(member), json!(chosen));
             }
         });
@@ -1045,13 +1045,13 @@ fn lazy(ui: &mut Ui, copy: &mut OptionsCopy) {
 /// `ExperimentalTab`.
 fn experimental(ui: &mut Ui, copy: &mut OptionsCopy) {
     ui.add_space(8.0);
-    section(ui, "Preview Options", 16.0);
+    section(ui, "预览选项", 16.0);
     let flags = [
-        ("CompactUI", "Compact Interface"),
-        ("DisableAnimations", "Disable UI animations"),
-        ("NewAutolayout", "Use new Auto Layout method"),
-        ("AdaptiveDebounce", "Use Adaptive Debounce for Smoother Node Updates"),
-        ("PopulateMRUOnStart", "Populate Recent List in Start Experience"),
+        ("CompactUI", "紧凑界面"),
+        ("DisableAnimations", "禁用界面动画"),
+        ("NewAutolayout", "使用新的自动布局方法"),
+        ("AdaptiveDebounce", "使用自适应防抖使节点更新更平滑"),
+        ("PopulateMRUOnStart", "在启动界面中填充最近列表"),
     ];
     for (member, text) in flags {
         check(ui, copy, Opt(member), 16.0, text);
@@ -1059,7 +1059,7 @@ fn experimental(ui: &mut Ui, copy: &mut OptionsCopy) {
     }
     ui.separator();
     ui.add_space(8.0);
-    ui.label(RichText::new("Custom Locations to show in File Dialogs (one per line)").font(theme::interface(12.0)).color(theme::LABEL_DEFAULT));
+    ui.label(RichText::new("文件对话框中显示的自定义位置（每行一个）").font(theme::interface(12.0)).color(theme::LABEL_DEFAULT));
     let setting = Pref("Locations", "Custom");
     let mut locations = copy.text(setting);
     let mut field = egui::TextEdit::multiline(&mut locations);
@@ -1069,8 +1069,8 @@ fn experimental(ui: &mut Ui, copy: &mut OptionsCopy) {
         copy.set(setting, Value::String(locations));
     }
     ui.add_space(8.0);
-    check(ui, copy, Pref("Locations", "ShowCustomOnly"), 0.0, "Show only these locations");
-    note(ui, 0.0, "This reduces clutter in the directory tree. You can still access any location by typing a path, or using the breadcrumbs at the top.", theme::LABEL_DEFAULT);
+    check(ui, copy, Pref("Locations", "ShowCustomOnly"), 0.0, "仅显示这些位置");
+    note(ui, 0.0, "这会减少目录树中的杂乱项。你仍可输入路径或使用顶部的面包屑访问任意位置。", theme::LABEL_DEFAULT);
 }
 
 #[cfg(test)]
@@ -1252,24 +1252,24 @@ mod tests {
             let mut copy = copy();
             copy.set(Opt("ToolboxStyle"), Value::String(style.to_string()));
             let texts = settle(&context, OptionsTab::Toolbox, &mut copy);
-            let mut labels = vec!["Configuration", "Layout", "Maximum Results"];
+            let mut labels = vec!["配置", "布局", "最大结果数"];
             if style == "Menus" {
-                labels.push("Organization");
+                labels.push("组织");
             }
             // Right-aligned in the 96 column, "Maximum Results" running out
             // of it on the left as it does in Gaea.
-            let column = rect_of(&texts, "Configuration").right();
+            let column = rect_of(&texts, "配置").right();
             for label in labels {
                 let rect = rect_of(&texts, label);
                 assert!((rect.right() - column).abs() <= 0.5, "{style}: {label} ends at {}, not {column}", rect.right());
             }
             // "Search Results" 26 in, in the row of the first of its check
             // boxes, which line up with the other checks at 112.
-            let search = rect_of(&texts, "Search Results");
-            let family = rect_of(&texts, "Show Family Name");
+            let search = rect_of(&texts, "搜索结果");
+            let family = rect_of(&texts, "显示族名称");
             assert!((search.left() - (column - 96.0 + 26.0)).abs() <= 0.5, "{style}: {search:?}");
             assert!((search.center().y - family.center().y).abs() <= 1.0, "{style}: {search:?} is not in the row of {family:?}");
-            for check in ["Show Icons", "Highlight most-used nodes"] {
+            for check in ["显示图标", "高亮最常用的节点"] {
                 assert!((family.left() - rect_of(&texts, check).left()).abs() <= 0.5, "{style}: {check} does not line up");
             }
         }
@@ -1329,7 +1329,7 @@ mod tests {
             let place = Rect::from_min_size(PLACE.min, Vec2::new(width, 1000.0));
             frame_at(&context, OptionsTab::Navigation, &mut copy, Vec::new(), place);
             let texts = frame_at(&context, OptionsTab::Navigation, &mut copy, Vec::new(), place);
-            let sensitivity = texts.iter().filter(|(text, ..)| text == "Sensitivity").min_by(|left, right| left.1.top().total_cmp(&right.1.top()));
+            let sensitivity = texts.iter().filter(|(text, ..)| text == "灵敏度").min_by(|left, right| left.1.top().total_cmp(&right.1.top()));
             let sensitivity = sensitivity.expect("the sensitivity label must remain visible").1;
             let position = Pos2::new(place.right() - 4.0, sensitivity.center().y);
             let button = |pressed| Event::PointerButton { pos: position, button: PointerButton::Primary, pressed, modifiers: Modifiers::NONE };
