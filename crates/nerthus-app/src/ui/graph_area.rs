@@ -350,11 +350,11 @@ fn confirm_tab_delete(ui: &mut Ui, tabs: &[GraphTabInfo], ui_state: &mut UiState
         return;
     };
     let name = tabs.iter().find(|tab| tab.index == index).map(|tab| tab.name.clone()).unwrap_or_default();
-    let heading = format!("删除组 \\"{name}\\"？");
+    let heading = format!("删除组 \"{name}\"？");
     let modal = TaskDialog::new(ui.ctx(), egui::Id::new("confirm-delete-tab"), 350.0);
     let response = modal.show(ui.ctx(), |ui, task| {
         task.body(ui, &heading, false, |ui| {
-            ui.add(egui::Label::new(format!("确定要删除此图表 \\"{name}\\" 吗？")).wrap());
+            ui.add(egui::Label::new(format!("确定要删除此图表 \"{name}\" 吗？")).wrap());
         });
         task.buttons(ui, |ui| {
             match task_actions(ui, &["是", "否"]) {
