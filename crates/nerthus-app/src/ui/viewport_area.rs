@@ -97,7 +97,7 @@ pub fn show(ui: &mut Ui, rect: Rect, editor: &Editor, settings: &mut ViewportSet
     let sun_button = vertical_toolbar(ui, "viewport-toolbar", inner, toolbar_rect, |column, dock| {
         resolution_menu(column, editor, commands);
         toolbar_separator(column, 8.0, 2.0);
-        let sun_button = icon_toggle(column, "sun", "Lighting", *sun_open, theme::ACCENT_PRIMARY);
+        let sun_button = icon_toggle(column, "sun", "光照", *sun_open, theme::ACCENT_PRIMARY);
         if sun_button.clicked() {
             *sun_open = !*sun_open;
         }
@@ -110,36 +110,36 @@ pub fn show(ui: &mut Ui, rect: Rect, editor: &Editor, settings: &mut ViewportSet
         // Docked at the bottom, down from the top: the docked 2D view's
         // toggle, the measuring tools and the viewport options.
         dock.bottom(column);
-        if icon_toggle(column, "square-half", "Toggle Docked 2D Viewport", view_2d.docked, theme::ACCENT_PRIMARY).clicked() {
+        if icon_toggle(column, "square-half", "切换停靠的 2D 视口", view_2d.docked, theme::ACCENT_PRIMARY).clicked() {
             commands.push(Command::Toggle2DViewport);
         }
         // `btnPickHeight` and `btnMeasure` open the docked 2D view as needed.
         let picking = view_2d.is_picking();
         let measuring = view_2d.is_measuring();
-        icon_menu(column, "ruler-measure", "Measure", None, |ui| {
-            if checked_icon_item(ui, picking, Some("color-picker"), Some(theme::ACCENT_MUTED_PURPLE), "Pick Height/Color", "") {
+        icon_menu(column, "ruler-measure", "测量", None, |ui| {
+            if checked_icon_item(ui, picking, Some("color-picker"), Some(theme::ACCENT_MUTED_PURPLE), "拾取高度/颜色", "") {
                 commands.push(Command::TogglePickHeight);
             }
-            if check_item(ui, measuring, "Measurement Tools", "").clicked() {
+            if check_item(ui, measuring, "测量工具", "").clicked() {
                 commands.push(Command::ToggleMeasure);
             }
         });
         toolbar_separator(column, 8.0, 8.0);
-        icon_menu(column, "menu-deep", "Viewport Options", None, |ui| {
+        icon_menu(column, "menu-deep", "视口选项", None, |ui| {
             menu_caption(ui, "Viewport");
             viewport_layout_items(ui, editor, commands);
             menu_separator(ui);
-            if menu_item(ui, None, None, "Load Camera...", "").clicked() {
+            if menu_item(ui, None, None, "加载相机…", "").clicked() {
                 commands.push(Command::LoadCamera);
             }
-            if menu_item(ui, None, None, "Save Camera...", "").clicked() {
+            if menu_item(ui, None, None, "保存相机…", "").clicked() {
                 commands.push(Command::SaveCamera);
             }
             menu_separator(ui);
-            if menu_item(ui, None, None, "Reset to Loaded...", "").clicked() {
+            if menu_item(ui, None, None, "重置为已加载…", "").clicked() {
                 commands.push(Command::ResetCameraToLoaded);
             }
-            if menu_item(ui, None, None, "Reset to Default...", "").clicked() {
+            if menu_item(ui, None, None, "重置为默认…", "").clicked() {
                 commands.push(Command::ResetCameraToDefault);
             }
         });
@@ -175,10 +175,10 @@ pub fn viewport_layout_items(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Co
 #[cfg(not(target_os = "macos"))]
 pub fn viewport_layout_items(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
     let floating = editor.user.options.viewport_floating();
-    if check_item(ui, !floating, "Embedded", "").clicked() && floating {
+    if check_item(ui, !floating, "嵌入", "").clicked() && floating {
         commands.push(Command::SetViewportFloating(false));
     }
-    if check_item(ui, floating, "Floating", "").clicked() && !floating {
+    if check_item(ui, floating, "悬浮", "").clicked() && !floating {
         commands.push(Command::SetViewportFloating(true));
     }
 }
@@ -187,7 +187,7 @@ pub fn viewport_layout_items(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Co
 /// `Accent-Green`), as the `resolution-…` icons spell it.
 pub fn resolution_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
     let response = icon_menu(ui, "", "Resolution", None, |ui| {
-        menu_caption(ui, "Preview Resolution");
+        menu_caption(ui, "预览分辨率");
         for size in PREVIEW_RESOLUTIONS {
             let checked = editor.preview_resolution == size;
             if check_item(ui, checked, &format!("{size} x {size}"), "").clicked() {
@@ -203,7 +203,7 @@ pub fn resolution_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>
 #[cfg(target_os = "macos")]
 pub fn resolution_menu_sized(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>, size: Vec2) {
     let response = icon_menu_sized(ui, "", "Resolution", None, size, |ui| {
-        menu_caption(ui, "Preview Resolution");
+        menu_caption(ui, "预览分辨率");
         for size in PREVIEW_RESOLUTIONS {
             let checked = editor.preview_resolution == size;
             if check_item(ui, checked, &format!("{size} x {size}"), "").clicked() {
@@ -234,7 +234,7 @@ fn render_style_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) 
         RenderMode::Clay => "render-1",
         RenderMode::Realistic => "lens",
     };
-    icon_menu(ui, render_icon, "Render Style", Some(theme::ACCENT_GREEN), |ui| {
+    icon_menu(ui, render_icon, "渲染样式", Some(theme::ACCENT_GREEN), |ui| {
         menu_caption(ui, "Preview Renderer");
         let modes = [
             (RenderMode::Data, "render-0", Some(theme::ACCENT_MUTED_MAGENTA), "Visualize Data (Render Off)"),
@@ -252,19 +252,19 @@ fn render_style_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) 
 /// `miOverlay`: the viewport's helper elements, and the overlay laid over
 /// the render (`lstOverlayOpacity`, `lstOverlayImage`).
 fn helpers_menu(ui: &mut Ui, editor: &Editor, settings: &mut ViewportSettings, commands: &mut Vec<Command>) {
-    icon_menu(ui, "perspective-view", "Viewport Helpers", None, |ui| {
-        menu_caption(ui, "Viewport Elements");
+    icon_menu(ui, "perspective-view", "视口辅助", None, |ui| {
+        menu_caption(ui, "视口元素");
         if checked_icon_item(ui, settings.grid, Some("grid-4x4"), None, "Grid", "") {
             settings.grid = !settings.grid;
         }
-        if checked_icon_item(ui, settings.bounds, Some("border-corners"), None, "Bounds", "") {
+        if checked_icon_item(ui, settings.bounds, Some("border-corners"), None, "边界", "") {
             settings.bounds = !settings.bounds;
         }
-        if checked_icon_item(ui, settings.compass, Some("navigation-north"), None, "Navigation Compass", "") {
+        if checked_icon_item(ui, settings.compass, Some("navigation-north"), None, "导航指南针", "") {
             settings.compass = !settings.compass;
         }
         menu_separator(ui);
-        menu_caption(ui, "Overlay");
+        menu_caption(ui, "叠加层");
         let opacities: Vec<String> = OVERLAY_OPACITIES.iter().map(|(text, _)| text.to_string()).collect();
         let opacity_id = ui.id().with("overlay-opacity");
         let picked_opacity = editors::option_list(ui, opacity_id, &opacities, Some(editor.overlay.opacity), 3, 11.0);
@@ -283,11 +283,11 @@ fn helpers_menu(ui: &mut Ui, editor: &Editor, settings: &mut ViewportSettings, c
 
 /// `miScreenshot`.
 fn screenshot_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
-    icon_menu(ui, "camera", "Screenshot Tools", None, |ui| {
-        if menu_item(ui, Some("camera"), Some(theme::ACCENT_STRONG_GREEN), "Save Screenshot", "F9").clicked() {
+    icon_menu(ui, "camera", "截图工具", None, |ui| {
+        if menu_item(ui, Some("camera"), Some(theme::ACCENT_STRONG_GREEN), "保存截图", "F9").clicked() {
             commands.push(Command::SaveScreenshot);
         }
-        menu_caption(ui, "Screenshot Options");
+        menu_caption(ui, "截图选项");
         screenshot_options(ui, editor, commands);
     });
 }
@@ -342,21 +342,21 @@ fn compass(ui: &Ui, host: Rect, north_angle: f32) {
 /// `StringBuilder.AppendLine` ends it.
 pub fn navigation_hint_text(navigation: &NavigationSettings) -> String {
     let actions = [
-        (navigation.alt_rotate, navigation.rotate_button, "to Rotate"),
-        (navigation.alt_pan, navigation.pan_button, "to Pan"),
-        (navigation.alt_zoom, navigation.zoom_button, "or Mouse Wheel to Zoom"),
+        (navigation.alt_rotate, navigation.rotate_button, "旋转"),
+        (navigation.alt_pan, navigation.pan_button, "平移"),
+        (navigation.alt_zoom, navigation.zoom_button, "或滚轮缩放"),
     ];
     let mut text = String::new();
     for (alt, button, action) in actions {
         let button_name = match button {
-            MouseButton::Right => "Mouse R",
-            MouseButton::Middle => "Mouse M",
-            _ => "Mouse L",
+            MouseButton::Right => "鼠标右键",
+            MouseButton::Middle => "鼠标中键",
+            _ => "鼠标左键",
         };
         let prefix = if alt { "Alt + " } else { "" };
         text.push_str(&format!("{prefix}{button_name} {action}\n"));
     }
-    text.push_str("WASD to move around\n");
+    text.push_str("WASD 移动\n");
     text
 }
 
@@ -475,7 +475,7 @@ fn lighting_toolbar(ui: &mut Ui, settings: &mut ViewportSettings, commands: &mut
     toolbar_background(ui, row, theme::PANEL_BORDER, 1.0);
     let inner = row.shrink2(Vec2::new(1.0 + 4.0, 1.0 + 2.0));
     let mut toolbar = ui.new_child(UiBuilder::new().max_rect(inner).layout(Layout::left_to_right(Align::Center)));
-    if icon_button(&mut toolbar, "restore", "Reset Sky", None).clicked() {
+    if icon_button(&mut toolbar, "restore", "重置天空", None).clicked() {
         settings.skybox = false;
         commands.push(Command::ResetSky);
     }
@@ -496,12 +496,12 @@ fn lighting_editor(ui: &mut Ui, editor: &Editor, settings: &mut ViewportSettings
     ui.add_space(8.0);
 
     let color = |palette: usize, index: usize| editors::palette_color(palette, index);
-    group_panel(ui, (-1, 0), "Sun", true, |ui| {
-        float_row(ui, "Sun Azimuth", &mut changed.sun_azimuth, (0.0, 360.0, 327.0), color(1, 0));
-        float_row(ui, "Sun Elevation", &mut changed.sun_elevation, (0.0, 90.0, 25.0), color(1, 1));
+    group_panel(ui, (-1, 0), "太阳", true, |ui| {
+        float_row(ui, "太阳方位角", &mut changed.sun_azimuth, (0.0, 360.0, 327.0), color(1, 0));
+        float_row(ui, "太阳高度角", &mut changed.sun_elevation, (0.0, 90.0, 25.0), color(1, 1));
     });
-    group_panel(ui, (-1, 1), "Visualization", true, |ui| {
-        float_row(ui, "Ground Brightness", &mut changed.ground_brightness, (0.0, 1.0, 0.8), color(2, 2));
+    group_panel(ui, (-1, 1), "可视化", true, |ui| {
+        float_row(ui, "地面亮度", &mut changed.ground_brightness, (0.0, 1.0, 0.8), color(2, 2));
         let entries: Vec<(String, String)> = MASK_GRADIENTS.iter().map(|(_, name)| (name.to_string(), name.to_string())).collect();
         let current = editor.mask_gradient.name();
         let id = ui.id().with("mask-gradient");
@@ -510,19 +510,19 @@ fn lighting_editor(ui: &mut Ui, editor: &Editor, settings: &mut ViewportSettings
             commands.push(Command::SetMaskGradient(gradient));
         }
     });
-    group_panel(ui, (-1, 2), "Light", true, |ui| {
-        float_row(ui, "Exposure", &mut changed.exposure, (0.0, 4.0, 1.0), color(0, 4));
-        float_row(ui, "Sun Intensity", &mut changed.sun_intensity, (0.0, 2.0, 1.0), color(0, 5));
-        float_row(ui, "Ambient Intensity", &mut changed.ambient_intensity, (0.0, 2.0, 1.0), color(0, 6));
-        switch_row(ui, "Shadows", &mut changed.shadows);
-        switch_row(ui, "Ambient Occlusion", &mut changed.ambient_occlusion);
+    group_panel(ui, (-1, 2), "光照", true, |ui| {
+        float_row(ui, "曝光", &mut changed.exposure, (0.0, 4.0, 1.0), color(0, 4));
+        float_row(ui, "太阳强度", &mut changed.sun_intensity, (0.0, 2.0, 1.0), color(0, 5));
+        float_row(ui, "环境光强度", &mut changed.ambient_intensity, (0.0, 2.0, 1.0), color(0, 6));
+        switch_row(ui, "阴影", &mut changed.shadows);
+        switch_row(ui, "环境光遮蔽", &mut changed.ambient_occlusion);
     });
-    group_panel(ui, (-1, 3), "Atmosphere", true, |ui| {
-        float_row(ui, "Air Density", &mut changed.air_density, (0.0, 2.0, 1.0), color(1, 1));
-        float_row(ui, "Haze", &mut changed.haze, (0.0, 2.0, 1.0), color(1, 2));
-        float_row(ui, "Ozone", &mut changed.ozone, (0.0, 2.0, 1.0), color(1, 3));
-        switch_row(ui, "Show Skybox", &mut settings.skybox);
-        float_row(ui, "Fog Density", &mut changed.fog_density, (0.0, 1.0, 0.2), color(1, 5));
+    group_panel(ui, (-1, 3), "大气", true, |ui| {
+        float_row(ui, "空气密度", &mut changed.air_density, (0.0, 2.0, 1.0), color(1, 1));
+        float_row(ui, "雾气", &mut changed.haze, (0.0, 2.0, 1.0), color(1, 2));
+        float_row(ui, "臭氧", &mut changed.ozone, (0.0, 2.0, 1.0), color(1, 3));
+        switch_row(ui, "显示天空盒", &mut settings.skybox);
+        float_row(ui, "雾密度", &mut changed.fog_density, (0.0, 1.0, 0.2), color(1, 5));
     });
     if changed != lighting {
         commands.push(Command::SetLighting(changed));

@@ -60,7 +60,7 @@ const NOTE_MARGIN: Vec2 = Vec2::new(16.0, 4.0);
 const NOTE_INSET: f32 = 1.5 + 2.0;
 const NOTE_TEXT_PADDING: Vec2 = Vec2::new(4.0, 2.0);
 /// The port note's close button (`Button-IconOnly`: a 20 icon, padding 2)
-/// and its "More Info" link (`Button-Link`, padding 2, margin 0, 0, 4, 0),
+/// and its "更多信息" link (`Button-Link`, padding 2, margin 0, 0, 4, 0),
 /// docked right in that order.
 const PORT_NOTE_CLOSE_ICON: f32 = 20.0;
 const PORT_NOTE_CLOSE: f32 = PORT_NOTE_CLOSE_ICON + 2.0 * 2.0;
@@ -87,17 +87,17 @@ const fn modifier_toggle(icon: &'static str, tooltip: &'static str, type_name: &
 
 const MODIFIER_TOGGLES: [&[ModifierToggle]; 3] = [
     &[
-        modifier_toggle("x-autolevel", "Autolevel", "Autolevel", 0.0, theme::ACCENT_MUTED_GREEN),
-        modifier_toggle("x-shaper", "Shaper", "Shaper", 4.0, theme::ACCENT_MUTED_GREEN),
-        modifier_toggle("ruler-measure-2", "Height Remap", "Multiplier", 4.0, theme::ACCENT_MUTED_GREEN),
+        modifier_toggle("x-autolevel", "自动色阶", "Autolevel", 0.0, theme::ACCENT_MUTED_GREEN),
+        modifier_toggle("x-shaper", "造型器", "Shaper", 4.0, theme::ACCENT_MUTED_GREEN),
+        modifier_toggle("ruler-measure-2", "高度重映射", "Multiplier", 4.0, theme::ACCENT_MUTED_GREEN),
     ],
     &[
-        modifier_toggle("x-drop", "Drop", "Drop", 2.0, theme::ACCENT_MUTED_GREEN),
-        modifier_toggle("x-invert", "Invert", "Invert", 0.0, theme::ACCENT_MUTED_GREEN),
+        modifier_toggle("x-drop", "下沉", "Drop", 2.0, theme::ACCENT_MUTED_GREEN),
+        modifier_toggle("x-invert", "反转", "Invert", 0.0, theme::ACCENT_MUTED_GREEN),
     ],
     &[
-        modifier_toggle("minimize", "Min", "Min", 4.0, theme::ACCENT_MUTED_BLUE),
-        modifier_toggle("maximize", "Max", "Max", 4.0, theme::ACCENT_MUTED_BLUE),
+        modifier_toggle("minimize", "最小", "Min", 4.0, theme::ACCENT_MUTED_BLUE),
+        modifier_toggle("maximize", "最大", "Max", 4.0, theme::ACCENT_MUTED_BLUE),
     ],
 ];
 
@@ -222,7 +222,7 @@ fn modifier_stack_height(width: f32, sizes: &theme::Sizes) -> f32 {
 /// The command row (`CommandBorder`, a toolbar with the margins
 /// `Property.Border.Thickness`, `top` being under the header's): a button
 /// per command parameter the node shows (`ToolbarButton-IconXText`, icons
-/// in `ParamsA-Color1..4`), then "Toggle Gizmo" for nodes with a
+/// in `ParamsA-Color1..4`), then "切换小工具" for nodes with a
 /// `[Gizmo]`.
 fn command_row(ui: &mut Ui, area: Rect, top: f32, editor: &mut Editor, node_id: i32, commands: &mut Vec<Command>) -> Option<Rect> {
     let node = editor.document.node(node_id)?;
@@ -259,8 +259,8 @@ fn command_row(ui: &mut Ui, area: Rect, top: f32, editor: &mut Editor, node_id: 
         }
     }
     if has_gizmo {
-        let response = icon_text_button(&mut bar, "gizmo", "Toggle Gizmo", theme::ACCENT_MUTED_PURPLE, Some(editor.gizmo_active));
-        if response.tooltip("Toggle Gizmo").clicked() {
+        let response = icon_text_button(&mut bar, "gizmo", "切换小工具", theme::ACCENT_MUTED_PURPLE, Some(editor.gizmo_active));
+        if response.tooltip("切换小工具").clicked() {
             editor.gizmo_active = !editor.gizmo_active;
         }
     }
@@ -408,17 +408,17 @@ fn paint_note(ui: &Ui, top_left: Pos2, layout: NoteLayout, fill: Color32, border
     (rect, links)
 }
 
-/// The port note `width` wide: its close button and "More Info" link on
+/// The port note `width` wide: its close button and "更多信息" link on
 /// the right.
 fn port_note_layout(ui: &Ui, width: f32) -> NoteLayout {
-    let link = ui.painter().layout_no_wrap("More Info".to_string(), theme::interface(12.0), theme::ACCENT_BLUE).size() + 2.0 * PORT_NOTE_LINK_PADDING;
+    let link = ui.painter().layout_no_wrap("更多信息".to_string(), theme::interface(12.0), theme::ACCENT_BLUE).size() + 2.0 * PORT_NOTE_LINK_PADDING;
     let links = Vec2::new(link.x + PORT_NOTE_LINK_GAP + PORT_NOTE_CLOSE, link.y.max(PORT_NOTE_CLOSE));
-    note_layout(ui, "This node can add additional input ports.", theme::interface(10.0), width, links)
+    note_layout(ui, "此节点可以添加额外的输入端口。", theme::interface(10.0), width, links)
 }
 
 /// `InfoPortAdd`: the node can add inputs, in a note `width` wide that
 /// ends at `bottom_left`; its close button (`Button-Background`, the hover
-/// fill under the pointer) dismisses it, "More Info" opens the
+/// fill under the pointer) dismisses it, "更多信息" opens the
 /// documentation about adding ports. Returns the note and what was
 /// clicked.
 fn port_note(ui: &mut Ui, bottom_left: Pos2, width: f32) -> (Rect, Option<PortNoteClick>) {
@@ -438,24 +438,24 @@ fn port_note(ui: &mut Ui, bottom_left: Pos2, width: f32) -> (Rect, Option<PortNo
         clicked = Some(PortNoteClick::Dismiss);
     }
     row.add_space(PORT_NOTE_LINK_GAP);
-    if link_button(&mut row, "More Info", theme::interface(12.0), PORT_NOTE_LINK_PADDING).clicked() {
+    if link_button(&mut row, "更多信息", theme::interface(12.0), PORT_NOTE_LINK_PADDING).clicked() {
         clicked = Some(PortNoteClick::MoreInfo);
     }
     (rect, clicked)
 }
 
-/// The Height note `width` wide, and its "Connect for me!" link (10
+/// The Height note `width` wide, and its "帮我连接！" link (10
 /// semibold, `Accent-Bright`) for the right.
 fn height_note_layout(ui: &Ui, width: f32) -> (NoteLayout, Arc<Galley>) {
-    let link = ui.painter().layout_no_wrap("Connect for me!".to_string(), theme::semibold(10.0), theme::ACCENT_BRIGHT);
+    let link = ui.painter().layout_no_wrap("帮我连接！".to_string(), theme::semibold(10.0), theme::ACCENT_BRIGHT);
     let size = link.size() + 2.0 * HEIGHT_NOTE_LINK_PADDING;
     let links = Vec2::new(size.x.max(HEIGHT_NOTE_LINK_MIN_WIDTH), size.y);
-    let layout = note_layout(ui, "A Height connection is required.", theme::interface(9.0), width, links);
+    let layout = note_layout(ui, "需要连接高度输入。", theme::interface(9.0), width, links);
     (layout, link)
 }
 
 /// `InfoHeightRef`: a green note `width` wide from `top_left` that a
-/// Height connection is needed, with its "Connect for me!" link on the
+/// Height connection is needed, with its "帮我连接！" link on the
 /// right (its text centred in the link's least width). Returns the note,
 /// and whether the link was clicked.
 fn height_note(ui: &mut Ui, top_left: Pos2, width: f32) -> (Rect, bool) {
@@ -524,14 +524,14 @@ fn header_toolbar(ui: &mut Ui, rect: Rect, editor: &Editor, commands: &mut Vec<C
     let saved_state = node_states::has_saved_state(ui);
     let mut menu_ui = ui.new_child(UiBuilder::new().max_rect(menu_rect));
     icon_menu(&mut menu_ui, "menu", "Node", None, |ui| {
-        menu_caption(ui, "Node State");
+        menu_caption(ui, "节点状态");
         state_items(ui, has_node, saved_state, commands, actions);
         menu_separator(ui);
-        if menu_item(ui, None, None, "Bind all properties", "").clicked() && has_node {
+        if menu_item(ui, None, None, "绑定所有属性", "").clicked() && has_node {
             actions.push(StateAction::BindAll);
         }
         menu_separator(ui);
-        menu_caption(ui, "Render Intent (Override)");
+        menu_caption(ui, "渲染意图（覆盖）");
         for choice in ["Default", "Heightfield", "Mask"] {
             if check_item(ui, intent == choice, choice, "").clicked() && has_node {
                 let static_choice: &'static str = match choice {
@@ -543,7 +543,7 @@ fn header_toolbar(ui: &mut Ui, rect: Rect, editor: &Editor, commands: &mut Vec<C
             }
         }
         menu_separator(ui);
-        if menu_item(ui, None, None, "Show Help for this Node", "").clicked() {
+        if menu_item(ui, None, None, "显示此节点的帮助", "").clicked() {
             commands.push(Command::Tools(ToolCommand::ShowNodeHelp));
         }
     });
@@ -620,7 +620,7 @@ fn parameters(ui: &mut Ui, editor: &mut Editor, node_id: i32, area_width: f32, c
         return;
     };
     let Some(spec) = Catalogue::get().node(&node.type_name) else {
-        ui.label("Unknown node type");
+        ui.label("未知节点类型");
         return;
     };
     ui.spacing_mut().item_spacing = Vec2::ZERO;
@@ -783,8 +783,8 @@ fn parameters(ui: &mut Ui, editor: &mut Editor, node_id: i32, area_width: f32, c
                         editor.changed();
                     }
                     Some(_) => {
-                        let caption = "Invalid value".to_string();
-                        let text = "The value was not valid for this property.".to_string();
+                        let caption = "无效值".to_string();
+                        let text = "此属性的值无效。".to_string();
                         commands.push(Command::ShowMessage { caption, text });
                     }
                     None => {}
@@ -866,17 +866,17 @@ fn take_launch_right_click(ctx: &egui::Context, property: &str, id: egui::Id) {
     }
 }
 
-/// `CreateBakeNodeUI`: a Gate shows a "Gate Node" panel and nothing else:
+/// `CreateBakeNodeUI`: a Gate shows a "门控节点" panel and nothing else:
 /// Bake Node, or Unbake Node once it is baked.
 fn gate_panel(ui: &mut Ui, node_id: i32, state: StateOverride, commands: &mut Vec<Command>) {
-    group_panel(ui, (node_id, GATE_PANEL_KEY), "Gate Node", true, |ui| match state {
+    group_panel(ui, (node_id, GATE_PANEL_KEY), "门控节点", true, |ui| match state {
         StateOverride::None => {
-            if panel_button(ui, "Bake Node") {
+            if panel_button(ui, "烘焙节点") {
                 commands.push(Command::BakeSelected);
             }
         }
         StateOverride::Baked => {
-            if panel_button(ui, "Unbake Node") {
+            if panel_button(ui, "取消烘焙节点") {
                 commands.push(Command::UnbakeNode(node_id));
             }
         }
@@ -884,11 +884,11 @@ fn gate_panel(ui: &mut Ui, node_id: i32, state: StateOverride, commands: &mut Ve
     });
 }
 
-/// `CreateBakedUI`: a baked node shows a "Baked Node" panel in place of
+/// `CreateBakedUI`: a baked node shows a "已烘焙节点" panel in place of
 /// its parameters and modifiers, with Load Offloaded Cache.
 fn baked_panel(ui: &mut Ui, node_id: i32, commands: &mut Vec<Command>) {
-    group_panel(ui, (node_id, BAKED_PANEL_KEY), "Baked Node", true, |ui| {
-        if panel_button(ui, "Load Offloaded Cache") {
+    group_panel(ui, (node_id, BAKED_PANEL_KEY), "已烘焙节点", true, |ui| {
+        if panel_button(ui, "加载已卸载缓存") {
             commands.push(Command::LoadOffloadedCache(node_id));
         }
     });
@@ -1082,10 +1082,10 @@ fn parameter_menu(ui: &mut Ui, rect: Rect, enabled: bool, bind_type: BindType, a
     let mut popup = egui::Popup::menu(&response);
     popup = popup.close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside);
     popup.show(|ui| crate::ui::widgets::menu_rows_below(ui, response.interact_rect, |ui| {
-        menu_caption(ui, "EDIT PARAMETER");
-        submenu(ui, None, None, "Bind to", |ui| {
+        menu_caption(ui, "编辑参数");
+        submenu(ui, None, None, "绑定到", |ui| {
             crate::ui::widgets::menu_style(ui);
-            if menu_item(ui, Some("variable-plus"), Some(theme::ACCENT_GREEN), "New variable", "").clicked() {
+            if menu_item(ui, Some("variable-plus"), Some(theme::ACCENT_GREEN), "新建变量", "").clicked() {
                 edit = Some(Edit::BindNew);
             }
             if !automated.variables.is_empty() {
@@ -1099,7 +1099,7 @@ fn parameter_menu(ui: &mut Ui, rect: Rect, enabled: bool, bind_type: BindType, a
             }
             if bound {
                 menu_separator(ui);
-                if menu_item(ui, Some("xmark-circle"), Some(theme::ACCENT_RED), "Unbind", "").clicked() {
+                if menu_item(ui, Some("xmark-circle"), Some(theme::ACCENT_RED), "取消绑定", "").clicked() {
                     edit = Some(Edit::AskUnbind);
                 }
             }
@@ -1108,11 +1108,11 @@ fn parameter_menu(ui: &mut Ui, rect: Rect, enabled: bool, bind_type: BindType, a
             edit = Some(Edit::Reset);
         }
         menu_separator(ui);
-        if menu_item_enabled(ui, if automated.has_expression { Some("check") } else { None }, Some(theme::ACCENT_MUTED_TEAL), "Expression...", "", expression_allowed).clicked() {
+        if menu_item_enabled(ui, if automated.has_expression { Some("check") } else { None }, Some(theme::ACCENT_MUTED_TEAL), "表达式…", "", expression_allowed).clicked() {
             edit = Some(Edit::Expression);
         }
         menu_separator(ui);
-        if menu_item(ui, None, None, "Help with Automation", "").clicked() {
+        if menu_item(ui, None, None, "自动化帮助", "").clicked() {
             edit = Some(Edit::ShowDocs(crate::docs::PROPERTY_AUTOMATION));
         }
     }));
@@ -1134,29 +1134,29 @@ fn dialogs_id() -> egui::Id {
 fn parameter_dialogs(ui: &mut Ui, editor: &mut Editor) {
     let mut dialogs: ParameterDialogs = ui.data(|data| data.get_temp(dialogs_id())).unwrap_or_default();
     if let Some((node, property)) = dialogs.unbind.clone() {
-        let heading = format!("Unbind {property} and delete variable?");
+        let heading = format!("取消绑定 {property} 并删除变量？");
         let modal = TaskDialog::new(ui.ctx(), egui::Id::new("unbind-variable"), 380.0);
         let response = modal.show(ui.ctx(), |ui, task| {
             task.body(ui, &heading, false, |ui| {
-                ui.add(egui::Label::new(format!("You are about to unbind {property}. You can choose to keep the underlying variable it was bound to, or delete it.")).wrap());
-                if task_link(ui, "Unbind only", "Keep the underlying variable.").clicked() {
+                ui.add(egui::Label::new(format!("你即将取消绑定 {property}。你可以保留它绑定的底层变量，或将其删除。")).wrap());
+                if task_link(ui, "仅取消绑定", "保留底层变量。").clicked() {
                     editor.document.unbind(node, &property, false);
                     editor.changed();
                     dialogs.unbind = None;
                 }
-                if task_link(ui, "Unbind and delete variable", "Remove the underlying variable from the project.").clicked() {
+                if task_link(ui, "取消绑定并删除变量", "从项目中移除底层变量。").clicked() {
                     editor.document.unbind(node, &property, true);
                     editor.changed();
                     dialogs.unbind = None;
                 }
             });
             task.buttons(ui, |ui| {
-                if task_button(ui, "Cancel").clicked() {
+                if task_button(ui, "取消").clicked() {
                     dialogs.unbind = None;
                 }
             });
             task.footer(ui, |ui| {
-                let warning = "If you delete the variable, it will unbind any other properties it was bound to.";
+                let warning = "如果删除该变量，绑定到它的其他属性也会被取消绑定。";
                 ui.add(egui::Label::new(RichText::new(warning).color(theme::ACCENT_YELLOW)).wrap());
             });
         });
@@ -1334,14 +1334,14 @@ fn modifier_toolbar(ui: &mut Ui, rect: Rect, editor: &Editor, node_id: i32, comm
     let mut add_ui = ui.new_child(UiBuilder::new().max_rect(add_rect));
     let add_tint = if modifiers.is_empty() { None } else { Some(theme::ACCENT_TEAL) };
     let is_color = crate::ui::graph_commands::is_color(editor, node_id);
-    let add_response = icon_menu_sized(&mut add_ui, "square-rounded-plus-2", "Add Modifiers", add_tint, add_rect.size(), |ui| {
+    let add_response = icon_menu_sized(&mut add_ui, "square-rounded-plus-2", "添加修改器", add_tint, add_rect.size(), |ui| {
         let groups: [&[(&str, &str, &'static str)]; 6] = [
-            &[("x-influence", "Influence", "Influence"), ("x-difference", "Difference", "Difference")],
-            &[("x-slope", "Mask by Slope", "Slope"), ("x-height", "Mask by Height", "Height")],
-            &[("x-clamp", "Clamp", "Clamp"), ("x-clip", "Clip", "Clip")],
-            &[("x-equalize", "Equalize", "Equalize"), ("", "Strong", "Strong")],
-            &[("x-blur", "Blur", "Blur"), ("x-warp", "Warp", "Warp"), ("x-threshold", "Threshold", "Threshold")],
-            &[("x-match", "Match Height", "MatchHeight")],
+            &[("x-influence", "影响", "Influence"), ("x-difference", "差值", "Difference")],
+            &[("x-slope", "按坡度遮罩", "Slope"), ("x-height", "按高度遮罩", "Height")],
+            &[("x-clamp", "限制", "Clamp"), ("x-clip", "裁剪", "Clip")],
+            &[("x-equalize", "均衡", "Equalize"), ("", "增强", "Strong")],
+            &[("x-blur", "模糊", "Blur"), ("x-warp", "扭曲", "Warp"), ("x-threshold", "阈值", "Threshold")],
+            &[("x-match", "匹配高度", "MatchHeight")],
         ];
         for (index, entries) in groups.iter().enumerate() {
             if index > 0 {
@@ -1388,7 +1388,7 @@ fn modifier_toolbar(ui: &mut Ui, rect: Rect, editor: &Editor, node_id: i32, comm
     let saved_state = node_states::has_saved_state(ui);
     let mut state_ui = ui.new_child(UiBuilder::new().max_rect(stack.state_menu));
     state_ui.shrink_clip_rect(stack.state_border);
-    icon_menu(&mut state_ui, "arrow-back-up", "Node State", None, |ui| {
+    icon_menu(&mut state_ui, "arrow-back-up", "节点状态", None, |ui| {
         state_items(ui, true, saved_state, commands, actions);
     });
 }
@@ -1397,13 +1397,13 @@ fn modifier_toolbar(ui: &mut Ui, rect: Rect, editor: &Editor, node_id: i32, comm
 /// Defaults, and Save State (`mnuState1`, `mnuState2`), which reads Load
 /// State with an upward arrow while a state is saved.
 fn state_items(ui: &mut Ui, has_node: bool, saved_state: bool, commands: &mut Vec<Command>, actions: &mut Vec<StateAction>) {
-    if menu_item(ui, Some("arrow-back-up-double"), None, "Revert Changes", "").clicked() && has_node {
+    if menu_item(ui, Some("arrow-back-up-double"), None, "还原更改", "").clicked() && has_node {
         actions.push(StateAction::Revert);
     }
-    if menu_item(ui, Some("restore"), None, "Reset to Defaults", "").clicked() && has_node {
+    if menu_item(ui, Some("restore"), None, "重置为默认值", "").clicked() && has_node {
         commands.push(Command::ResetNode);
     }
-    let (state_icon, state_text) = if saved_state { ("arrow-bar-to-up", "Load State") } else { ("arrow-bar-to-down", "Save State") };
+    let (state_icon, state_text) = if saved_state { ("arrow-bar-to-up", "加载状态") } else { ("arrow-bar-to-down", "保存状态") };
     if menu_item(ui, Some(state_icon), Some(theme::ACCENT_MUTED_PURPLE), state_text, "").clicked() && has_node {
         actions.push(StateAction::ToggleSavedState);
     }

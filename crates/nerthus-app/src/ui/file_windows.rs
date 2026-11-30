@@ -126,14 +126,14 @@ fn open_menu(response: &egui::Response, path: &Path, example: bool, commands: &m
                 FileCommand::OpenDirect { path: path.to_path_buf(), mode }
             }
         };
-        if crate::ui::widgets::menu_item(ui, None, None, "Force low resolution", "").clicked() {
+        if crate::ui::widgets::menu_item(ui, None, None, "强制低分辨率", "").clicked() {
             commands.push(Command::File(open(OpenMode::LowResolution)));
         }
-        if crate::ui::widgets::menu_item(ui, None, None, "Open and suspend engine", "").clicked() {
+        if crate::ui::widgets::menu_item(ui, None, None, "打开并暂停引擎", "").clicked() {
             commands.push(Command::File(open(OpenMode::SuspendEngine)));
         }
         crate::ui::widgets::menu_separator(ui);
-        if crate::ui::widgets::menu_item(ui, None, None, "Open Folder", "").clicked()
+        if crate::ui::widgets::menu_item(ui, None, None, "打开文件夹", "").clicked()
             && let Some(folder) = path.parent()
         {
             commands.push(Command::OpenFolder(folder.to_path_buf()));
@@ -155,7 +155,7 @@ fn start_dialog(ctx: &egui::Context, editor: &mut Editor, ui_state: &mut UiState
         files::consume_documents(&editor.user.preferences.documents_folder());
     }
     let mut open = true;
-    let title = concat!("Welcome to Nerthus ", env!("CARGO_PKG_VERSION"));
+    let title = concat!("欢迎使用 Nerthus ", env!("CARGO_PKG_VERSION"));
     // In the shell's body, as large as it has room for there.
     let body = tool_window::body(ctx);
     let mut window = egui::Window::new(title);
@@ -181,13 +181,13 @@ fn start_dialog(ctx: &egui::Context, editor: &mut Editor, ui_state: &mut UiState
         let settings_rect = egui::Rect::from_min_size(egui::Pos2::new(area.left() + 24.0, area.bottom() - 24.0 - 26.0), Vec2::splat(26.0));
         let settings = ui.put(settings_rect, egui::Button::new("").frame(false));
         icons::paint(ui, settings_rect.shrink(5.0), "settings-cog", theme::LABEL_DEFAULT);
-        if settings.tooltip("Options").clicked() {
+        if settings.tooltip("选项").clicked() {
             editor.files.start_dialog_open = false;
             ui_state.options = Some(OptionsState::new(ui_state.last_options_tab));
         }
         // `NahimicWarning` beside it (`Button-IconText`, padding 16, 8).
         if crate::nahimic::detected() {
-            let galley = ui.painter().layout_no_wrap("Nahimic Detected!".to_string(), theme::interface(10.0), theme::ACCENT_MUTED_MAGENTA);
+            let galley = ui.painter().layout_no_wrap("检测到 Nahimic！".to_string(), theme::interface(10.0), theme::ACCENT_MUTED_MAGENTA);
             let width = 16.0 + 16.0 + 6.0 + galley.size().x + 16.0;
             let warning_corner = egui::Pos2::new(settings_rect.right() + 8.0, settings_rect.center().y - 16.0);
             let warning_rect = egui::Rect::from_min_size(warning_corner, Vec2::new(width, 32.0));
@@ -246,15 +246,15 @@ fn start_parts(area: egui::Rect, name_width: f32) -> StartParts {
 fn start_column(ui: &mut Ui, ctx: &egui::Context, editor: &mut Editor, memory: &mut WindowMemory, commands: &mut Vec<Command>) {
     let width = START_COLUMN;
     ui.add_space(4.0);
-    if button(ui, "New Project", true, Vec2::new(width, 28.0)).clicked() {
+    if button(ui, "新建项目", true, Vec2::new(width, 28.0)).clicked() {
         commands.push(Command::File(FileCommand::StartNew));
     }
     ui.add_space(8.0);
-    if button(ui, "Open Project", false, Vec2::new(width, 28.0)).clicked() {
+    if button(ui, "打开项目", false, Vec2::new(width, 28.0)).clicked() {
         commands.push(Command::File(FileCommand::StartOpen));
     }
     ui.add_space(12.0);
-    let search = egui::TextEdit::singleline(&mut memory.search).hint_text("Search files...").desired_width(width);
+    let search = egui::TextEdit::singleline(&mut memory.search).hint_text("搜索文件…").desired_width(width);
     let search_response = ui.add(search);
     // Enter with a path typed opens it (`TxtSearch_KeyUp`).
     if search_response.lost_focus() && ui.input(|input| input.key_pressed(Key::Enter)) {
@@ -311,7 +311,7 @@ fn start_column(ui: &mut Ui, ctx: &egui::Context, editor: &mut Editor, memory: &
         }
     });
     ui.add_space(4.0);
-    if button(ui, "Open Examples...", false, Vec2::new(width, 28.0)).clicked() {
+    if button(ui, "打开示例…", false, Vec2::new(width, 28.0)).clicked() {
         editor.files.start_dialog_open = false;
         commands.push(Command::File(FileCommand::OpenExamples));
     }
@@ -325,13 +325,13 @@ pub(crate) const BUNDLED_EXAMPLES: &[(&str, &[u8])] = include!(concat!(env!("OUT
 /// projects beside the program, else the one in the user's Nerthus folder,
 /// which gets the examples Nerthus comes with.
 pub fn examples_folder() -> Option<PathBuf> {
-    let beside_program = std::env::current_exe().ok().and_then(|program| program.parent().map(|folder| folder.join("Examples")));
+    let beside_program = std::env::current_exe().ok().and_then(|program| program.parent().map(|folder| folder.join("示例")));
     // On a case-insensitive disk a build's `examples` folder answers to
     // `Examples` too, so it counts only when it holds projects.
     if let Some(folder) = beside_program.filter(|folder| holds_projects(folder)) {
         return Some(folder);
     }
-    let in_data = crate::user::data_folder()?.join("Examples");
+    let in_data = crate::user::data_folder()?.join("示例");
     static INSTALLED: std::sync::Once = std::sync::Once::new();
     INSTALLED.call_once(|| install_examples(&in_data));
     holds_projects(&in_data).then_some(in_data)
@@ -410,7 +410,7 @@ fn examples_window(ctx: &egui::Context, editor: &mut Editor, commands: &mut Vec<
     }
     let mut memory = memory(ctx);
     let mut open = true;
-    let mut window = egui::Window::new("Examples");
+    let mut window = egui::Window::new("示例");
     window = window.collapsible(false);
     window = window.resizable(true);
     window = tool_window::place(ctx, window, Id::new("examples-window"), EXAMPLES_SIZE);
@@ -419,7 +419,7 @@ fn examples_window(ctx: &egui::Context, editor: &mut Editor, commands: &mut Vec<
     let projects = examples();
     window.show(ctx, |ui| {
         if projects.is_empty() {
-            let text = "No examples found. Put an Examples folder of .terrain projects beside Nerthus or in the Nerthus settings folder.";
+            let text = "未找到示例。请将包含 .terrain 项目的 Examples 文件夹放在 Nerthus 旁边或 Nerthus 设置文件夹中。";
             ui.label(RichText::new(text).color(theme::LABEL_DEFAULT));
             return;
         }
@@ -505,7 +505,7 @@ fn export_macro_window(ctx: &egui::Context, editor: &mut Editor, commands: &mut 
     let mut action = None;
     let id = export_macro_id();
     let fit = DialogFit::new(ctx, id, &egui::Frame::window(&ctx.global_style()));
-    let mut window = egui::Window::new("Export Macro");
+    let mut window = egui::Window::new("导出宏");
     window = window.id(id);
     window = window.collapsible(false);
     window = window.resizable(false);
@@ -520,10 +520,10 @@ fn export_macro_window(ctx: &egui::Context, editor: &mut Editor, commands: &mut 
         // would take it all.
         let row = Vec2::new(ui.available_width(), 28.0);
         ui.allocate_ui_with_layout(row, egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            if button(ui, "Cancel", false, Vec2::new(90.0, 28.0)).clicked() {
+            if button(ui, "取消", false, Vec2::new(90.0, 28.0)).clicked() {
                 action = Some(false);
             }
-            if button(ui, "Export Macro", true, Vec2::new(120.0, 28.0)).clicked() {
+            if button(ui, "导出宏", true, Vec2::new(120.0, 28.0)).clicked() {
                 action = Some(true);
             }
         });
@@ -545,17 +545,17 @@ fn export_macro_window(ctx: &egui::Context, editor: &mut Editor, commands: &mut 
 fn export_macro_form(ui: &mut Ui, form: &mut files::ExportForm) {
     // The text's runs, with its bold ones.
     let runs = [
-        ("Export your macro to a .macro file. Each macro is identified by its ", false),
-        ("Macro ID", true),
-        (".\n\nTo install a macro, drag and drop the .macro file into the Nerthus window. Exporting a macro also installs it automatically into your ", false),
-        ("current macro collection", true),
+        ("将宏导出为 .macro 文件。每个宏由它的 ", false),
+        ("宏 ID", true),
+        ("。\n\n要安装宏，请将 .macro 文件拖放到 Nerthus 窗口中。导出宏也会自动将其安装到你的 ", false),
+        ("当前宏集合", true),
         (".\n\n", false),
-        ("Best practices:", true),
+        ("最佳实践：", true),
         ("\n• ", false),
-        ("Keep the same Macro ID", true),
-        (" when updating an existing macro (so it upgrades in place).\n• ", false),
-        ("Use a new Macro ID", true),
-        (" when you want a new macro to exist alongside an older version (so both can be installed).", false),
+        ("更新现有宏时保持相同的宏 ID", true),
+        ("（以便原地升级）。\n• ", false),
+        ("需要新宏与旧版本并存时使用新的宏 ID", true),
+        ("（这样两者都能安装）。", false),
     ];
     let regular = egui::TextFormat { font_id: theme::interface(12.0), color: theme::LABEL_DEFAULT, ..Default::default() };
     let bold_font = egui::FontId::new(12.0, egui::FontFamily::Name(theme::FONT_BOLD.into()));
@@ -572,39 +572,39 @@ fn export_macro_form(ui: &mut Ui, form: &mut files::ExportForm) {
     ui.add_space(8.0);
     // Two equal columns (`UniformGrid Rows="2"`).
     ui.columns(2, |columns| {
-        columns[0].label("Macro Name");
+        columns[0].label("宏名称");
         columns[0].add(egui::TextEdit::singleline(&mut form.name).desired_width(f32::INFINITY));
-        columns[1].label("Macro Version");
+        columns[1].label("宏版本");
         columns[1].add(egui::TextEdit::singleline(&mut form.version).desired_width(f32::INFINITY));
     });
     ui.add_space(4.0);
     ui.columns(2, |columns| {
-        columns[0].label("Author Name");
+        columns[0].label("作者名称");
         columns[0].add(egui::TextEdit::singleline(&mut form.author).desired_width(f32::INFINITY));
-        columns[1].label("URL");
+        columns[1].label("网址");
         columns[1].add(egui::TextEdit::singleline(&mut form.url).desired_width(f32::INFINITY));
     });
     ui.add_space(8.0);
-    ui.label("Description");
+    ui.label("描述");
     ui.add(egui::TextEdit::singleline(&mut form.description).desired_width(f32::INFINITY));
     ui.add_space(16.0);
     let id_frame = egui::Frame::new().fill(theme::ACCENT_MUTED_GREEN.gamma_multiply(0.15)).stroke(Stroke::new(1.5, theme::ACCENT_MUTED_GREEN)).corner_radius(6.0).inner_margin(egui::Margin::symmetric(6, 4));
     id_frame.show(ui, |ui| {
         ui.set_width(ui.available_width());
-        let preview = format!("Macro ID preview: {}", form.macro_id());
+        let preview = format!("宏 ID 预览：{}", form.macro_id());
         ui.label(RichText::new(preview).font(theme::monospace(12.0)).color(theme::LABEL_EMPHASIS));
     });
     ui.add_space(12.0);
-    ui.checkbox(&mut form.save_file, "Save as file");
+    ui.checkbox(&mut form.save_file, "保存为文件");
     ui.add_space(8.0);
-    ui.checkbox(&mut form.install, "Install in Nerthus");
+    ui.checkbox(&mut form.install, "安装到 Nerthus");
 }
 
 /// `BtnOK_OnClick`: an option must be chosen and the project must make a
 /// macro; a macro of the same id asks before it is replaced.
 fn export_macro_checks(editor: &mut Editor, form: &files::ExportForm, commands: &mut Vec<Command>) {
     if !form.save_file && !form.install {
-        editor.files.show_message("Nerthus", "You must select an export option.");
+        editor.files.show_message("Nerthus", "必须选择一个导出选项。");
         return;
     }
     if let Err(problem) = editor.document.can_export_macro() {
@@ -612,8 +612,8 @@ fn export_macro_checks(editor: &mut Editor, form: &files::ExportForm, commands: 
         return;
     }
     if editor.files.macros.get(&form.macro_id()).is_some() {
-        let mut question = files::Message::new("Macro Exists", "A macro with the same ID exists in your current installation. Would you like to overwrite it?");
-        question.footnote = Some("If you have a project open with this macro being used, you should reload that file for it to take effect.".to_string());
+        let mut question = files::Message::new("宏已存在", "当前安装中已存在相同 ID 的宏。是否覆盖？");
+        question.footnote = Some("如果当前打开的项目正在使用此宏，需要重新加载该项目文件才能生效。".to_string());
         question.yes = Some(FileCommand::ExportMacroChecked);
         editor.files.messages.push(question);
         return;
@@ -633,7 +633,7 @@ mod tests {
     /// 640 × 480 at the default 120%, and 1024 × 768 at 175%.
     const START_SCREENS: [Vec2; 5] = [Vec2::new(1333.0, 800.0), Vec2::new(853.0, 583.0), Vec2::new(666.0, 500.0), Vec2::new(533.0, 400.0), Vec2::new(585.0, 438.0)];
     /// What the column shows besides the recent files.
-    const COLUMN_TEXTS: [&str; 4] = ["New Project", "Open Project", "Search files...", "Open Examples..."];
+    const COLUMN_TEXTS: [&str; 4] = ["新建项目", "打开项目", "搜索文件…", "打开示例…"];
 
     fn start_context() -> egui::Context {
         let context = egui::Context::default();
@@ -744,7 +744,7 @@ mod tests {
                     assert!((window.min - full.min).abs().max_elem() <= 0.5 && (window.max - full.max).abs().max_elem() <= 0.5, "{what}: the dialog {window:?} is not back to {full:?}");
                 }
                 let texts = texts(&shapes);
-                let title = text_at(&texts, concat!("Welcome to Nerthus ", env!("CARGO_PKG_VERSION")), &what);
+                let title = text_at(&texts, concat!("欢迎使用 Nerthus ", env!("CARGO_PKG_VERSION")), &what);
                 for text in ["NERTHUS"].into_iter().chain(COLUMN_TEXTS) {
                     text_at(&texts, text, &what);
                 }
@@ -770,7 +770,7 @@ mod tests {
     fn start_dialog_buttons_are_in_reach_on_small_screens() {
         let folder = std::env::temp_dir().join(format!("nerthus-start-reach-{}", std::process::id()));
         for screen in START_SCREENS {
-            let buttons = [("New Project", FileCommand::StartNew), ("Open Project", FileCommand::StartOpen), ("Open Examples...", FileCommand::OpenExamples)];
+            let buttons = [("新建项目", FileCommand::StartNew), ("打开项目", FileCommand::StartOpen), ("打开示例…", FileCommand::OpenExamples)];
             for (label, wanted) in buttons {
                 let context = start_context();
                 let mut editor = start_editor(&folder, 9);
@@ -828,7 +828,7 @@ mod tests {
         for screen in fit_checks::SMALL_SCREENS {
             let words = fit_checks::settle(&context, screen, &mut windows);
             // The title and the button.
-            fit_checks::assert_fits(&context, screen, Id::new("export-macro"), &words, &["Export Macro", "Export Macro", "Cancel"]);
+            fit_checks::assert_fits(&context, screen, Id::new("export-macro"), &words, &["导出宏", "导出宏", "取消"]);
         }
         let escape = egui::Event::Key { key: Key::Escape, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE };
         fit_checks::frame(&context, fit_checks::SMALL_SCREENS[1], vec![escape], &mut windows);

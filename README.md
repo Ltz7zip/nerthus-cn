@@ -4,524 +4,248 @@
 
 # Nerthus
 
-Nerthus is a clean room reimplementation of Gaea 2.3.1.0, the node-based terrain
-generator, written in Rust. It opens and saves Gaea 2 `.terrain` projects, and
-projects it saves open in Gaea. Its goal is to build them into the
-same heightfields, masks and colour maps that Gaea does.
+**简体中文** | [English](README.en.md)
 
-Nerthus is an independent project. It is not affiliated with or endorsed by
-the makers of Gaea.
+Nerthus 是用 Rust 编写的 Gaea 2.3.1.0 净室重实现——一个基于节点的地形生成器。它可以打开并保存 Gaea 2 的 `.terrain` 工程，其保存的工程也能在 Gaea 中打开。它的目标是构建出与 Gaea 相同的高度场、遮罩和颜色映射。
 
-![The Nerthus editor](media/editor.png)
+Nerthus 是一个独立项目，与 Gaea 的开发者没有关联，也未获得其认可。
 
-## A look around
+![Nerthus 编辑器](media/editor.png)
 
-A terrain is built as a graph of nodes. The viewport shows the selected node in
-3D as it builds, and the property panel beside it changes the node's settings.
-Most terrains take the same few steps: a shape to start from, simulations that
-wear it down, detail on its surface, then colour.
+## 功能一览
 
-![The Volcanic Isle example built up: Volcano, then Lichtenberg and ErosionPro, then Sea, then its colour](media/workflow.gif)
+地形以节点图的形式构建。构建时，视口以 3D 显示选中的节点，旁边的属性面板用于更改该节点的设置。大多数地形的制作都遵循相同的几个步骤：先从一个形状开始，再用模拟将其风化侵蚀，然后添加表面细节，最后上色。
 
-### Create
+![Volcanic Isle 示例的逐步构建：先是 Volcano，然后是 Lichtenberg 和 ErosionPro，再是 Sea，最后上色](media/workflow.gif)
 
-Primitives and terrain nodes make the first shape: mountains, ranges, ridges,
-canyons, volcanoes, islands, dunes, craters and noises.
+### 创建
 
-![Volcano, MountainRange, DuneSea and CraterField](media/create.jpg)
+基本体和地形节点生成最初的形状：山峰、山脉、山脊、峡谷、火山、岛屿、沙丘、陨石坑和噪声。
 
-### Simulate
+![Volcano、MountainRange、DuneSea 和 CraterField](media/create.jpg)
 
-Erosion, rivers, lakes, the sea, thermal erosion, snow and glaciers work the
-shape over.
+### 模拟
 
-![ErosionPro, Lichtenberg, Snow and Glacier](media/simulate.jpg)
+侵蚀、河流、湖泊、海洋、热侵蚀、积雪和冰川对形状进行加工。
 
-### Surface
+![ErosionPro、Lichtenberg、Snow 和 Glacier](media/simulate.jpg)
 
-Surface nodes add the rock: strata, terraces, sandstone, shattered stone and
-outcrops.
+### 表面
 
-![Stratify, Sandstone, Shatter and Outcrops](media/surface.jpg)
+表面节点添加岩石质感：岩层、阶地、砂岩、碎裂岩石和岩石露头。
 
-### Colorize
+![Stratify、Sandstone、Shatter 和 Outcrops](media/surface.jpg)
 
-Colour nodes paint the terrain from palettes, gradients and the masks the
-other nodes make.
+### 上色
 
-![The Badlands example as a heightfield, and coloured by CLUTer](media/colorize.jpg)
+颜色节点利用调色板、渐变以及其他节点生成的遮罩为地形着色。
 
-### Export
+![Badlands 示例的高度场，以及经 CLUTer 上色后的效果](media/colorize.jpg)
 
-Build and Export writes the nodes marked for export as heightfields, masks and
-colour maps (EXR, PNG, TIFF, JPEG or RAW), as one image each or as tiles.
+### 导出
 
-![Height, flow, wear, deposits and colour maps from the Erosion Data Maps example](media/maps.jpg)
+构建并导出会将标记为导出的节点写为高度场、遮罩和颜色映射（EXR、PNG、TIFF、JPEG 或 RAW），每张图可输出为单张图像，也可输出为分块瓦片。
 
-![Build Settings listing the nodes marked for export](media/build-settings.png)
+![Erosion Data Maps 示例生成的高度、流向、磨损、沉积和颜色映射](media/maps.jpg)
 
-### Examples
+![构建设置中列出标记为导出的节点](media/build-settings.png)
 
-File › Open Examples… opens one of the 16 example projects Nerthus comes with.
+### 示例
 
-![The Fractal Terraces example turning in the viewport](media/turntable.gif)
+文件 › 打开示例… 可打开 Nerthus 自带的 16 个示例工程之一。
 
-![The example projects](media/examples.jpg)
+![Fractal Terraces 示例在视口中旋转展示](media/turntable.gif)
 
-## Building
+![示例工程](media/examples.jpg)
 
-Nerthus needs Rust 1.99 or newer. It is developed on macOS; Windows and Linux
-builds are untested.
+## 构建
+
+Nerthus 需要 Rust 1.99 或更新版本。它是在 macOS 上开发的；Windows 和 Linux 构建尚未测试。
 
 ```sh
 cargo build --release
 ```
 
-On macOS (Apple Silicon), the [Build workflow](.github/workflows/build.yml)
-uploads `nerthus-macos-arm64.zip`, containing `Nerthus.app` with the
-command-line builder, app icon and licences. Extract it and move the app to
-Applications. The app is ad-hoc signed; it is not notarized with an Apple
-developer certificate.
+在 macOS（Apple Silicon）上，[Build 工作流](.github/workflows/build.yml) 会上传 `nerthus-macos-arm64.zip`，其中包含附带命令行构建器、应用图标和许可的 `Nerthus.app`。解压它并将应用移到 Applications。该应用为 ad-hoc 签名；未使用 Apple 开发者证书进行公证。
 
-To package an existing release build locally on macOS:
+要在 macOS 上本地打包已有的发布构建：
 
 ```sh
 brew install librsvg
 packaging/package-macos.sh
 ```
 
-The script takes optional binary and output directories, defaulting to
-`target/release` and `target/packages`. It packages the existing binaries
-without rebuilding them.
+脚本接受可选的二进制目录和输出目录，默认分别为 `target/release` 和 `target/packages`。它打包现有二进制文件而不重新构建。
 
-The builder in a macOS bundle is `Nerthus.app/Contents/MacOS/nerthus-build`.
+macOS 包中的构建器为 `Nerthus.app/Contents/MacOS/nerthus-build`。
 
-## Running
+## 运行
 
-The editor:
+编辑器：
 
 ```sh
 cargo run --release --bin nerthus -- path/to/project.terrain
 ```
 
-`nerthus --help` (or `-?`) lists the editor's options, such as `--no-start`
-to skip the Start dialog, `--safe-mode` to start with the default
-preferences and options, and `--proxy <url>` to set the proxy used for
-update checks.
+`nerthus --help`（或 `-?`）会列出编辑器的选项，例如 `--no-start` 跳过启动对话框，`--safe-mode` 使用默认偏好设置和选项启动，以及 `--proxy <url>` 设置用于检查更新的代理。
 
-Command-line builds:
+命令行构建：
 
 ```sh
 cargo run --release --bin nerthus-build -- build path/to/project.terrain
 ```
 
-Builds go to a new numbered folder under `Documents/Nerthus/Builds/<project
-name>/` unless the project's Build Settings say otherwise. Each run writes a
-log to `Logs` in the Nerthus user folder (`~/.nerthus`, or
-`%LOCALAPPDATA%\Nerthus` on Windows); `--verbose` adds the debugging
-messages, and `--safemode` builds with the default preferences instead of
-the saved ones. Run `nerthus-build --help` for the other commands and
-options.
+除非工程的构建设置另有指定，构建结果会写入 `Documents/Nerthus/Builds/<工程名>/` 下新的编号文件夹。每次运行都会在 Nerthus 用户文件夹（`~/.nerthus`，Windows 上为 `%LOCALAPPDATA%\Nerthus`）的 `Logs` 目录写入日志；`--verbose` 会附加调试消息，`--safemode` 使用默认偏好设置而非已保存的设置进行构建。运行 `nerthus-build --help` 查看其他命令和选项。
 
-For many builds in a row, `nerthus-build host` keeps a build host loaded
-between them: the first run starts it, later runs hand their project and
-options to it and print its output, and `nerthus-build host --exit` closes
-it.
+如需连续进行多次构建，`nerthus-build host` 会在多次构建之间保持一个构建宿主常驻：第一次运行会启动它，之后的运行把工程和选项交给它并打印其输出，`nerthus-build host --exit` 会关闭它。
 
-## Web version
+## Web 版本
 
-The editor also runs in a browser with WebGL 2. The Web workflow builds it
-for every pull request and publishes main's with GitHub Pages, at
-<https://nerthus.app>.
+编辑器也可以通过 WebGL 2 在浏览器中运行。Web 工作流会为每个拉取请求构建它，并通过 GitHub Pages 发布 main 分支的版本：<https://nerthus.app>。
 
-To build it yourself, add the WebAssembly target and the `wasm-bindgen`
-command of the version in `Cargo.lock`, then run the build script, which
-writes the site to `target/web`:
+要自行构建，请添加 WebAssembly 目标以及 `Cargo.lock` 中对应版本的 `wasm-bindgen` 命令，然后运行构建脚本，站点会输出到 `target/web`：
 
 ```sh
 rustup target add wasm32-unknown-unknown
-cargo install wasm-bindgen-cli --version <version in Cargo.lock> --locked
+cargo install wasm-bindgen-cli --version <Cargo.lock 中的版本> --locked
 crates/nerthus-app/web/build.sh
 python3 -m http.server --directory target/web
 ```
 
-A web page has no files, threads or other programs to use, so the web
-version differs from the desktop one:
+网页没有文件、线程或其他程序可用，因此 Web 版本与桌面版有所不同：
 
-- Nodes build on the CPU alone and on the page's one thread, a node at a
-  time between frames, so builds take longer.
-- Projects are the examples it comes with and files you pick with Open;
-  saving downloads the project. Settings, recent files and autosaves are
-  not kept between visits.
-- Build and Export, baking and the disk cache, screenshots and turntables,
-  importing files, installing and exporting macros, loading and saving
-  cameras, File nodes reading from disk, Diagnostics, update checks and the
-  MCP server are left out.
+- 节点完全在 CPU 上、在页面的单一线程中构建，帧与帧之间一次只构建一个节点，因此构建耗时更长。
+- 工程仅为自带示例以及通过“打开”选择的文件；保存工程会下载它。设置、最近文件和自动保存不会在多次访问之间保留。
+- 构建并导出、烘焙与磁盘缓存、截图与转台动画、导入文件、安装和导出宏、加载与保存相机、从磁盘读取的 File 节点、诊断、更新检查以及 MCP 服务器均不提供。
 
-## MCP server
+## MCP 服务器
 
-The editor can run an [MCP](https://modelcontextprotocol.io) server, so AI
-assistants such as Claude Code can work on the open project: add and connect
-nodes, set parameters, build nodes and look at the results, and run Build and
-Export. Their edits show in the editor as they happen and can be undone.
+编辑器可以运行一个 [MCP](https://modelcontextprotocol.io) 服务器，让 Claude Code 等 AI 助手在打开的项目上工作：添加并连接节点、设置参数、构建节点并查看结果，以及运行构建并导出。它们的编辑会随操作实时显示在编辑器中，并且可以撤销。
 
-![A graph built over MCP: a Mountain, ErosionPro and SatelliteMap added, the Mountain's seed changed and the camera moved](media/mcp.gif)
+![通过 MCP 构建的节点图：添加了 Mountain、ErosionPro 和 SatelliteMap，更改了 Mountain 的种子并移动了相机](media/mcp.gif)
 
-Turn it on with Tools › MCP Server (it stays on for later starts), or start
-the editor with `--mcp`. It listens on `http://127.0.0.1:47110/mcp`;
-`--mcp-port <port>` picks another port. To connect Claude Code:
+通过 工具 › MCP 服务器 开启（之后启动会保持开启），或以 `--mcp` 启动编辑器。它监听 `http://127.0.0.1:47110/mcp`；`--mcp-port <port>` 可指定其他端口。连接 Claude Code：
 
 ```sh
 claude mcp add --transport http nerthus http://127.0.0.1:47110/mcp
 ```
 
-The server only takes connections from this machine and has no other
-authentication, so while it is on, any program running on this machine can
-use it.
+服务器只接受来自本机的连接，且没有其他身份验证，因此在开启期间，本机上运行的任何程序都可以使用它。
 
-Its tools:
+其工具：
 
-- **The project**: `get_project`, `open_project`, `new_project`,
-  `save_project`, `set_project_settings`, `list_variables`, `set_variable`.
-- **Node types**: `search_node_types`, `describe_node_type` (with how the
-  example projects use each type and what `calibrate_nodes` measured it to
-  make), `describe_modifier`, `suggest_nodes`. Types can also be named as
-  `.terrain` files name them (`Erosion2` for ErosionPro, `SatMap` for
-  SatelliteMap).
-- **Building graphs**: `create_graph` (a whole graph of nodes, modifiers,
-  export marks and connections as one undoable edit), `list_examples`,
-  `open_example`, `add_node`, `set_parameters`, `update_node`,
-  `connect_nodes`, `disconnect_input`, `delete_nodes`, `set_modifier`,
-  `undo`, `redo`.
-- **Checking graphs**: `list_nodes`, `get_node`, `select_node`,
-  `validate_graph` (the open project, a file or a proposed graph; it can fix
-  what is safe to fix and build it small to be sure), `analyze_graph`,
-  `optimize_parameters`.
-- **Building and looking**: `build_node`, `get_node_image`, `capture_view`,
-  `set_camera`, `export_node_map`, `mark_for_export`, `build_and_export`,
-  `run_project` (any saved project, with the command line's options:
-  resolution, build folder, profile, region, mutation seed, variables, one
-  node), `build_history`, `analyze_build`, `analyze_terrain` (relief in
-  metres, gentle ground, edges against the middle, profiles),
-  `calibrate_nodes`.
-- **Project files**: `get_project_file`, `list_projects`,
-  `repair_project_file`, `patch_project_file`, which change a `.terrain`
-  file without opening it in the editor.
+- **项目**：`get_project`、`open_project`、`new_project`、`save_project`、`set_project_settings`、`list_variables`、`set_variable`。
+- **节点类型**：`search_node_types`、`describe_node_type`（附带示例工程如何使用各类型，以及 `calibrate_nodes` 实测它会构建出什么）、`describe_modifier`、`suggest_nodes`。类型也可以按 `.terrain` 文件中的命名来指定（`Erosion2` 即 ErosionPro，`SatMap` 即 SatelliteMap）。
+- **构建图**：`create_graph`（将整个节点图——包括节点、修改器、导出标记和连接——作为一次可撤销的编辑）、`list_examples`、`open_example`、`add_node`、`set_parameters`、`update_node`、`connect_nodes`、`disconnect_input`、`delete_nodes`、`set_modifier`、`undo`、`redo`。
+- **检查图**：`list_nodes`、`get_node`、`select_node`、`validate_graph`（针对已打开的工程、文件或提议的图；它会修复可安全修复的问题，并以小尺寸构建来确认）、`analyze_graph`、`optimize_parameters`。
+- **构建与查看**：`build_node`、`get_node_image`、`capture_view`、`set_camera`、`export_node_map`、`mark_for_export`、`build_and_export`、`run_project`（可运行任何已保存的工程，支持命令行的选项：分辨率、构建文件夹、配置、区域、变异种子、变量、单个节点）、`build_history`、`analyze_build`、`analyze_terrain`（以米为单位的地势起伏、平缓地面、边缘与中部的对比、剖面）、`calibrate_nodes`。
+- **工程文件**：`get_project_file`、`list_projects`、`repair_project_file`、`patch_project_file`，可在不于编辑器中打开的情况下修改 `.terrain` 文件。
 
-## Missing Features
+## 缺失的功能
 
-These parts of Gaea 2.3.1.0 are missing from Nerthus or work differently in it.
+Gaea 2.3.1.0 中的以下部分在 Nerthus 中缺失，或行为有所不同。
 
-### Variables
+### 变量
 
-- Colour variables don't change the properties bound to them. Gaea applies a
-  Color variable to the Color properties it is bound to (Constant,
-  ColorThreshold, Tint, WaterColor and LightX's sun and ambient colours).
-  Nerthus keeps the colour as a plain `R`, `G`, `B` object that its builds
-  don't read, so a bound property keeps its own colour.
-- Range variables made in Nerthus (by binding a range, or in the Vars panel)
-  are saved with a type name Gaea doesn't have, so Gaea refuses to open a
-  project that holds one.
-- Variable values given as text use different formats for Range and Color
-  variables. Gaea writes and reads a Range as `0.200 x 0.700` and a Color as
-  `#RRGGBB` or `0.7000 0.2000 0.1000`; Nerthus uses `0.2, 0.7` and
-  `0.7,0.2,0.1`. Build command lines, `-v`, `--va` and `--vars` values, and
-  batch files written for Gaea therefore don't set those variables here (the
-  comma in a Range also splits the `--va` list). Gaea also logs a variable
-  it could not apply ("Variable [X] could not be applied to N's [P] property
-  as the data [V] was not valid."); Nerthus skips it without a word.
+- 颜色变量不会改变绑定到它们的属性。Gaea 会将 Color 变量应用到其绑定的 Color 属性（Constant、ColorThreshold、Tint、WaterColor 以及 LightX 的太阳色和环境色）。Nerthus 将颜色保存为普通的 `R`、`G`、`B` 对象，构建时不会读取，因此绑定的属性会保留自身的颜色。
+- 在 Nerthus 中创建的 Range 变量（通过绑定范围或在 Vars 面板中创建）会以 Gaea 中不存在的类型名保存，因此 Gaea 拒绝打开包含它的工程。
+- 以文本形式给出的变量值在 Range 和 Color 变量上使用不同的格式。Gaea 将 Range 读写为 `0.200 x 0.700`，将 Color 读写为 `#RRGGBB` 或 `0.7000 0.2000 0.1000`；Nerthus 使用 `0.2, 0.7` 和 `0.7,0.2,0.1`。因此，为 Gaea 编写的构建命令行、`-v`、`--va` 和 `--vars` 值以及批处理文件在此处不会设置这些变量（Range 中的逗号还会拆开 `--va` 列表）。Gaea 还会记录无法应用的变量（“Variable [X] could not be applied to N's [P] property as the data [V] was not valid.”）；Nerthus 则默不作声地跳过。
 
-### Math node
+### 数学节点
 
-- Expressions can't use ExprTk's local vectors (`var v[3] := {1, 2, 3}`,
-  `sum(v)`, `v[]`, arithmetic on vectors), strings, `return` or `assert`. Gaea
-  builds them; Nerthus fails the node with an error.
-- A bracket followed by another bracket (`(x)(y)`, `(a)[b]`) is not
-  multiplied: Nerthus drops the first factor without an error.
-- An unconnected `a`, `b` or `c` keeps what the expression last assigned to
-  it for the whole image in Gaea (a running total in scan order); Nerthus
-  starts every row again.
-- `swap(x, y)` and `x <=> y` give the first variable's old value in Gaea and
-  the second's in Nerthus when used as a value.
-- Gaea fails an expression nested more than 400 deep and names ExprTk's
-  lexer errors (`Invalid numeric token: 1.2`); Nerthus has no depth limit and
-  one generic message.
+- 表达式不能使用 ExprTk 的局部向量（`var v[3] := {1, 2, 3}`、`sum(v)`、`v[]`、向量算术）、字符串、`return` 或 `assert`。Gaea 能构建它们；Nerthus 会让节点报错失败。
+- 一个括号后紧跟另一个括号（`(x)(y)`、`(a)[b]`）不会被相乘：Nerthus 会丢弃第一个因子且不报错。
+- 未连接的 `a`、`b` 或 `c` 在 Gaea 中会为整幅图像保留表达式最后一次赋给它的值（按扫描顺序累计）；Nerthus 每一行都会重新开始。
+- 作为值使用时，`swap(x, y)` 和 `x <=> y` 在 Gaea 中给出第一个变量的旧值，在 Nerthus 中给出第二个的。
+- Gaea 对嵌套超过 400 层的表达式会失败，并给出 ExprTk 的词法错误名称（`Invalid numeric token: 1.2`）；Nerthus 没有深度限制，只有一条通用消息。
 
-### Builds and the command line
+### 构建与命令行
 
-- A build folder that can't be created falls back to the default Builds
-  folder in Gaea ("The build path could not be created. … Reverting to
-  default path in BUILDS folder."); Nerthus refuses the build.
-- `--output` with a destination template (`[Filename]`, `[+++]`) also
-  creates a folder with the template's literal name before building.
-- `--resolution` takes 512, 1024, 2048, 4096, 8192 or 16384 in Gaea and
-  ignores any other number, so the project's own resolution is built;
-  Nerthus builds at whatever number it is given.
-- Starting a build in the editor (Project › Build and Export, its shortcut,
-  or the Build button in Build Settings) deletes loose nodes in Gaea. Once
-  "Build and Export?" is accepted and the project is saved, every node that
-  has no connection at all, is not an Export node and is not marked for
-  export is removed from the open project; the file just saved still holds
-  it. Nerthus keeps them.
-- Numbers in a `--vars` JSON file are read the way Gaea prints them (`5.0` is
-  `5`, `1e5` is `100000`); Nerthus keeps `5.0`, so an Int or Choice variable
-  set that way is ignored.
-- Most simulations show no progress while they build. Gaea fills the footer
-  progress bar and status text for Erosion, Wizard, Snow, Shrubs, Anastomosis,
-  FlowMapClassic, Craggy, Uplift, Sandstone, MountainSide, Distress, Recurve,
-  Stratify and Debris ("Rendering pass 1 / 3" and similar); Nerthus does for
-  ErosionPro, EasyErosion, Wizard2, Sediments and Snowfield only.
-- The Stones output of Stones and Scree is worked out from the stone surface
-  before it is clamped to 0–1; Gaea clamps first, so the mask differs wherever
-  stones push the terrain past 0 or 1.
+- 无法创建构建文件夹时，Gaea 会回退到默认的 Builds 文件夹（“The build path could not be created. … Reverting to default path in BUILDS folder.”）；Nerthus 会拒绝构建。
+- `--output` 使用目标模板（`[Filename]`、`[+++]`）时，Gaea 还会在构建前创建一个以模板字面名称命名的文件夹。
+- `--resolution` 在 Gaea 中接受 512、1024、2048、4096、8192 或 16384，并忽略其他数字，因此会按工程自身的分辨率构建；Nerthus 则按给定的任何数字构建。
+- 在编辑器中开始构建（Project › Build and Export、其快捷键，或 Build Settings 中的 Build 按钮）在 Gaea 中会删除孤立节点。接受“Build and Export?”并保存工程后，所有完全没有连接、不是 Export 节点且未标记导出的节点都会从打开的工程中移除；刚保存的文件仍会保留它。Nerthus 会保留它们。
+- `--vars` JSON 文件中的数字按 Gaea 打印它们的方式读取（`5.0` 即 `5`，`1e5` 即 `100000`）；Nerthus 保留 `5.0`，因此以这种方式设置的 Int 或 Choice 变量会被忽略。
+- 大多数模拟在构建时不显示进度。Gaea 会为 Erosion、Wizard、Snow、Shrubs、Anastomosis、FlowMapClassic、Craggy、Uplift、Sandstone、MountainSide、Distress、Recurve、Stratify 和 Debris 填充页脚进度条和状态文本（“Rendering pass 1 / 3”等）；Nerthus 只为 ErosionPro、EasyErosion、Wizard2、Sediments 和 Snowfield 这样做。
+- Stones 和 Scree 的 Stones 输出是在石面被钳制到 0–1 之前算出的；Gaea 会先钳制，因此当石头将地形推出 0 或 1 的范围时，遮罩会不同。
 
-### Nodes and properties
+### 节点与属性
 
-- New nodes don't get the port labels Gaea gives them: MathX's inputs read
-  a, b and c, RGBMerge's R, G and B, TextureBaker's and MeshWarp's first input
-  Mesher, Construction's In Base, Gabor's Modulation Direction and RGBSplit's
-  Out Gray. Nerthus shows such a label only when a loaded file has it.
-- The menus for dropping a connection on a node and for Insert chokepoint list
-  ports by their raw names (`AreaMask`); Gaea writes `Area Mask`, and orders
-  them as the node does.
-- Reset (Reset Node, Ctrl+R, Reset to Defaults) also removes a node's
-  modifiers in Gaea and leaves bypassed and baked nodes alone; Nerthus resets
-  the parameters only. Reset Node on a Macro node puts its variables back to
-  their defaults in Gaea; Nerthus replaces them with a placeholder variable.
-- A TextureBaker or MeshWarp that is fed by a built Mesher marks itself for
-  export when its panel shows, so its files are written in the default
-  heightfield format; Nerthus needs Mark for Export.
-- A Macro node's variables in the property panel have no colour editor, no
-  group or separator rows and no ordering by the variable's order. A Macro
-  node also never updates its ports and variables when the installed macro
-  changes.
-- Restrict to Group on Accumulator and WaterColor does nothing in Nerthus.
-  Gaea's editor tells each node which group it sits in and the accumulation
-  then counts only that group's nodes; Nerthus never passes the group to a
-  build. Gaea's command-line builds don't either.
-- Switch's Discard Alt in Final Build is ignored. In Gaea's command-line
-  builds it disconnects the Alternate input, and the Switch then fails with
-  "Required port [In] not connected."; Nerthus builds it as usual.
-- Bomber hides Height, Variable Height and Proportional once it has built a
-  colour map; Nerthus keeps showing them.
-- Combine's Swap Inputs (with more than two inputs) and File's Purge Cache
-  (with Never Cache on) stay visible in Gaea; Nerthus hides them.
-- A new EasyErosion node starts with Seed 0 in Gaea and a new FractalTerraces
-  node has two different seeds; Nerthus draws one random seed for both.
-- SatelliteMap's Randomize picks a palette from the node's own library. Nerthus
-  draws a number below the size of the Rock library (594) and clamps it to
-  the library, so Blue and Color mostly land on their last palette.
-- Nodes that can grow ports (Layers, Combine, Bomber, Construction, Mixer)
-  sort their extra input and output rows by name in Gaea (`Layer1…Layer3`
-  above `Mask1…Mask3`; `Input2` before `Input10`); Nerthus keeps the order the
-  ports were added in.
-- Option bars show a description as it is written, so PointCloud's Format
-  bar reads `PLY (.ply)`, `PLY Binary (.ply)`, `XYZ (.xyz)` and `Unreal CSV
-  (.csv)`; Nerthus title-cases them (`PLY (.Ply)`). Hovering a cell of the
-  Export Format or Halftone Pattern grid shows the description (`Pure Raw
-  (.graw)`, `Floyd Steinberg`) in Gaea and the raw member name (`GaeaRaw`,
-  `FloydSteinberg`) in Nerthus.
-- The first group of MathX, FlowMap and FlowMapClassic is headed with the class
-  name in Gaea (MathX, FlowMap, FlowMapClassic); Nerthus heads it with the
-  node's name (Math, Flow, FlowClassic).
-- The per-property menu follows rules in Gaea: Expression… only for float
-  properties, Bind to not for gradient lists, and neither for rows that can't
-  be bound. Every row has the menu, Reset included. Nerthus offers
-  Expression… on every property, and the curve, palette-list and gradient
-  rows have no menu.
+- 新节点不会获得 Gaea 赋予它们的端口标签：MathX 的输入读作 a、b 和 c，RGBMerge 的读作 R、G 和 B，TextureBaker 和 MeshWarp 的第一个输入为 Mesher，Construction 的为 In Base，Gabor 的为 Modulation Direction，RGBSplit 的为 Out Gray。Nerthus 仅在加载的文件已有此类标签时才显示。
+- 用于把连接放到节点上的菜单以及 Insert chokepoint 菜单按端口的原始名称（`AreaMask`）列出端口；Gaea 写作 `Area Mask`，并按节点自身的顺序排列。
+- Reset（Reset Node、Ctrl+R、Reset to Defaults）在 Gaea 中还会移除节点的修改器，并且不触碰被旁路和已烘焙的节点；Nerthus 只重置参数。对 Macro 节点执行 Reset Node 在 Gaea 中会把其变量恢复为默认值；Nerthus 会用占位变量替换它们。
+- 由已构建的 Mesher 供给的 TextureBaker 或 MeshWarp 在其面板显示时会将自己标记为导出，因此其文件会以默认高度场格式写出；Nerthus 需要 Mark for Export。
+- 属性面板中 Macro 节点的变量没有颜色编辑器，没有分组或分隔行，也不按变量的顺序排序。安装的宏发生变化时，Macro 节点也从不更新其端口和变量。
+- Accumulator 和 WaterColor 上的 Restrict to Group 在 Nerthus 中不起作用。Gaea 的编辑器会告诉每个节点它属于哪个组，随后的累加只统计该组的节点；Nerthus 从不把组传给构建。Gaea 的命令行构建也不会。
+- Switch 的 Discard Alt in Final Build 被忽略。在 Gaea 的命令行构建中，它会断开 Alternate 输入，随后 Switch 会以“Required port [In] not connected.”失败；Nerthus 照常构建。
+- Bomber 在构建出颜色映射后会隐藏 Height、Variable Height 和 Proportional；Nerthus 仍会显示它们。
+- Combine 的 Swap Inputs（输入多于两个时）和 File 的 Purge Cache（开启 Never Cache 时）在 Gaea 中保持可见；Nerthus 会隐藏它们。
+- 新建的 EasyErosion 节点在 Gaea 中种子为 0，而新建的 FractalTerraces 节点有两个不同的种子；Nerthus 为两者抽取同一个随机种子。
+- SatelliteMap 的 Randomize 会从节点自身的库中选择调色板。Nerthus 会抽取一个小于 Rock 库大小（594）的数字并将其钳制到库的范围，因此 Blue 和 Color 大多落在它们的最后一个调色板上。
+- 可以增加端口的节点（Layers、Combine、Bomber、Construction、Mixer）在 Gaea 中会按名称对额外的输入和输出行排序（`Layer1…Layer3` 排在 `Mask1…Mask3` 上方；`Input2` 在 `Input10` 之前）；Nerthus 保持端口添加时的顺序。
+- 选项栏按写入时的原样显示描述，因此 PointCloud 的 Format 栏读作 `PLY (.ply)`、`PLY Binary (.ply)`、`XYZ (.xyz)` 和 `Unreal CSV (.csv)`；Nerthus 会将它们改为首字母大写（`PLY (.Ply)`）。悬停在 Export Format 或 Halftone Pattern 网格的单元格上时，Gaea 显示描述（`Pure Raw (.graw)`、`Floyd Steinberg`），Nerthus 显示原始成员名（`GaeaRaw`、`FloydSteinberg`）。
+- MathX、FlowMap 和 FlowMapClassic 的第一组在 Gaea 中以类名作为标题（MathX、FlowMap、FlowMapClassic）；Nerthus 以节点名作为标题（Math、Flow、FlowClassic）。
+- 每属性菜单在 Gaea 中遵循规则：Expression… 仅用于浮点属性，Bind to 不用于渐变列表，两者都不用于无法绑定的行。每一行都有菜单，包括 Reset。Nerthus 为每个属性都提供 Expression…，而曲线、调色板列表和渐变行没有菜单。
 
-### Graph, menus and dialogs
+### 图表、菜单和对话框
 
-- The Render Intent override menu in Gaea greys out Heightfield and Mask for
-  colour nodes (SatelliteMap, CLUTer, HSL and the like), and choosing any
-  intent for the node pinned as the underlay un-pins it. Nerthus offers every
-  choice on every node and keeps the pin.
-- Dragging a connection into empty space lists the node types that most often
-  followed that port, strongest first. Nerthus re-sorts that list by how often
-  each node type has been added at all.
-- Options › Experimental › Custom Locations does nothing. Gaea adds those
-  folders (and the Projects folder) to the Open, Save, Import Image, Install
-  Macro and Export Macro dialogs, starts them in the Projects folder with
-  Show only these locations, and refuses to keep a path that doesn't exist.
-- A new, empty note shows "This is a Note, can be used to describe details"
-  in Gaea; in Nerthus it is blank.
-- Options › Build › Remove Primary port name in Build output does nothing in
-  Nerthus. In Gaea it decides whether the same box in a new project's Build
-  Settings starts ticked; Nerthus's new projects start unticked.
-- Gaea greys out Node Commands and Node menu items the selection can't use:
-  Select upstream/downstream and Convert port to portals unless exactly one
-  node is selected, Combine nodes below two, Group / Ungroup and Move to Tab
-  with nothing selected, Zoom › Selection and Presets without a selection,
-  Lock Preview and Locked 2D Viewport with several selected, and a locked
-  group's colour and icon. Nerthus leaves them enabled (Group / Ungroup with
-  nothing selected makes an empty group).
-- Select All (Ctrl+A) selects every node, group, note and connection of every
-  graph tab in Gaea, and deleting a selection that spans tabs asks "Selected
-  elements contains elements from other graphs. Do you want to continue
-  deleting selected items?"; Nerthus selects the current tab's nodes only.
-- Dropping a connection on the middle of a node shows that node's ports menu
-  in Gaea: its ports on the side the connection reaches (the primary port
-  included), Add as Mask on a node that can take a mask and Add new port on
-  one that can grow; the outer fifths of the node just drop the connection.
-  Nerthus shows that menu only when the connection lands on a compact node's
-  collapsed port, and without the primary port. A drop anywhere else on a
-  node opens the node search, so an ordinary node can't be given a mask or an
-  extra port by dropping on it, which Gaea's own docs describe.
-- Right-clicking empty graph clears the selection and opens the node search
-  in Gaea, and only the middle button pans. Nerthus opens a menu of node
-  categories, Add Note and Zoom to Extents instead, and also pans on a
-  right-button drag.
-- Connecting two nodes selects the node the wire ends at in Gaea, so the
-  property panel and the preview switch to it; Nerthus leaves the selection
-  where it was.
-- Pressing on a connected input and dragging starts a new connection from that
-  input in Gaea, and the existing wire stays until a new one replaces it.
-  Nerthus unplugs the wire at once and carries its source end, so a slip
-  removes a connection and letting go on empty graph offers nodes that feed
-  from the old source.
-- A plain click on one of several selected nodes, groups or notes keeps the
-  whole selection in Gaea, so Delete, Bypass and Group still act on all of
-  them; Nerthus reduces the selection to the clicked element.
-- Bypass (B, the Node menu) does nothing to a baked node in Gaea; in Nerthus
-  it replaces the bake with a bypass.
-- Gaea selects several notes at once (box select, Ctrl or Shift click), and
-  moving, deleting, grouping and Move to Tab act on all of them; Nerthus
-  selects one note at a time.
-- Dragging a group or a note moves the whole selection in Gaea, and Snap to
-  Grid and Snap to Items apply to it. In Nerthus a group (with its own nodes
-  and notes) or a note moves alone and never snaps.
-- Zoom differs. Reset Zoom (Ctrl+1) sets 100% and moves the view to the top
-  left of the nodes in Gaea; Nerthus zooms to 100% about the middle of the
-  view. Gaea draws nodes in their simplified form below 50% zoom (Nerthus
-  below 40%), multiplies the zoom by 1.26 per wheel notch (Nerthus's step is
-  smaller), and has no upper limit, where Nerthus stops at 200% and opens a
-  tab that Gaea saved at a larger zoom at 200%.
-- A port's dot is drawn at full strength once something is connected to it and
-  dimmed when nothing is. Gaea does this for outputs too; Nerthus dims every
-  output, wired or not, so the snap outline (red on a connected port, blue on
-  a free one) is always blue on an output. The "all ports" dot of a compact or
-  small node doesn't light up in Nerthus when a hidden port is wired, as it
-  does in Gaea.
-- The node used as the underlay carries a small magenta icon in its icon stack
-  in Gaea; Nerthus marks it nowhere on the graph.
-- Holding Shift while choosing Bake › Cache to Disk › Delete Cache writes
-  every node's maps out to the disk cache and frees them in Gaea, instead of
-  deleting the cache; Nerthus has no such gesture. Without Shift, Gaea's
-  Delete Cache also marks the project modified; Nerthus's doesn't.
-- Saving warns about unbound variables in Gaea: every save (Ctrl+S, Save As,
-  Save Incremental, Export Macro, Build and Export, baking) first shows
-  "Orphan Variables Detected" with the variables that have no binding, unless
-  the Options box is off. Nerthus shows it only after a mass delete.
-- Clicking GAEA in the title bar opens About in Gaea; Nerthus's brand is
-  plain text.
-- Gaea shows these outcomes as a coloured alert bar over the graph that
-  dismisses itself: Repair File's result, Delete Cache's, Clear Cache's and
-  Clean Memory's, and Bake Selected's "Please wait…", "Success!" and "Error!"
-  (and a baked cache that fails to load). Nerthus puts them in the status bar
-  only, where the next message replaces them.
-- The status bar reads Idle, Working or Suspended in Gaea; Nerthus reads Idle,
-  Building, Engine suspended or Cancelling.
-- Small differences: an unsaved project is `Untitled` in Gaea and
-  `Untitled.terrain` in Nerthus; the recent-file icons number each entry by
-  its place in the list, so a deleted file leaves a gap; the file box flashes
-  green after a save and when the engine resumes; Export Macro on an unsaved
-  project asks where to save first, and baking one saves it and carries on;
-  the floating viewport window stays on top of the editor while the editor is
-  active; a note added from the Graph menu lands near the top left of the
-  view and moves right of whatever is already there, where Nerthus puts it in
-  the middle of the view.
-- Mutate (the Node menu and Mutate all nodes) is refused while a build is
-  running ("Did not mutate. An existing build is in progress."); Nerthus
-  re-seeds the nodes and restarts the build.
-- Deleting the only graph tab shows "You must have at least one graph tab in
-  your project. You cannot delete this tab until you create another one."
-  in Gaea; Nerthus greys the item out.
-- Build Settings › Copy Command Line opens the Build Command Line window in
-  Gaea (the command, Copy to Clipboard, Close) instead of copying at once.
-  The Terrain tab's readout reads `Real scale 2.441m/px` and `Height-Scale
-  Ratio: 00.50` in a monospaced font; Nerthus words and formats it
-  differently.
-- The Undo menu words several edits differently: "New Note added", "{name}
-  moved", "Group renamed: {old} renamed to {new}.", "Graph tab ({name})
-  renamed", "Graph color changed.", "Property {name} bound to new variable",
-  "Variable for property {name} unbound" and, for a node added from the
-  toolbox or search, "Node added: {name}".
+- Gaea 中的 Render Intent 覆盖菜单会为颜色节点（SatelliteMap、CLUTer、HSL 等）将 Heightfield 和 Mask 置灰，并且为被固定为底图的节点选择任何意图都会取消固定。Nerthus 为每个节点提供所有选项并保持固定。
+- 将连接拖到空白处会列出最常接在该端口之后的节点类型，频率最高的在前。Nerthus 会按每种节点类型被添加的总频率重新排序该列表。
+- Options › Experimental › Custom Locations 不起作用。Gaea 会将这些文件夹（以及 Projects 文件夹）添加到 Open、Save、Import Image、Install Macro 和 Export Macro 对话框，以 Projects 文件夹作为起始位置并启用 Show only these locations，且拒绝保留不存在的路径。
+- 新建的空注释在 Gaea 中显示“This is a Note, can be used to describe details”；在 Nerthus 中为空白。
+- Options › Build › Remove Primary port name in Build output 在 Nerthus 中不起作用。在 Gaea 中它决定新工程 Build Settings 中同一复选框初始是否勾选；Nerthus 的新工程初始为未勾选。
+- Gaea 会将选择无法使用的 Node Commands 和 Node 菜单项置灰：除非恰好选中一个节点，否则 Select upstream/downstream 和 Convert port to portals 不可用；少于两个节点时 Combine nodes 不可用；未选中任何内容时 Group / Ungroup 和 Move to Tab 不可用；没有选择时 Zoom › Selection 和 Presets 不可用；选中多个时 Lock Preview 和 Locked 2D Viewport 不可用；锁定组的颜色和图标也不可用。Nerthus 保持它们可用（未选中任何内容时 Group / Ungroup 会创建空组）。
+- Select All（Ctrl+A）在 Gaea 中会选择每个图表标签页的所有节点、组、注释和连接，删除跨标签页的选择时会询问“Selected elements contains elements from other graphs. Do you want to continue deleting selected items?”；Nerthus 只选择当前标签页的节点。
+- 将连接放到节点中部在 Gaea 中会显示该节点的端口菜单：连接到达一侧的端口（包括主端口）、在可接收遮罩的节点上显示 Add as Mask，在可扩展的节点上显示 Add new port；节点的外侧五分之一只会丢弃连接。Nerthus 仅在连接落在紧凑节点折叠端口上时显示该菜单，且不含主端口。放在节点其他任何位置都会打开节点搜索，因此普通节点无法通过在其上放置连接来获得遮罩或额外端口，而 Gaea 自己的文档描述了这一点。
+- 在 Gaea 中右键单击空白图表会清除选择并打开节点搜索，且只有中键平移。Nerthus 则打开节点类别菜单、Add Note 和 Zoom to Extents，右键拖动也会平移。
+- 在 Gaea 中连接两个节点会选中连线终点的节点，因此属性面板和预览会切换到它；Nerthus 保持选择不变。
+- 在 Gaea 中按住已连接的输入并拖动会从该输入开始一条新连接，现有连线会保留到被新线替换。Nerthus 会立即拔掉连线并携带其源端，因此手滑会移除连接，在空白图表上松开时会提供从旧源馈入的节点。
+- 在 Gaea 中普通单击多个已选节点、组或注释中的一个会保留整个选择，因此 Delete、Bypass 和 Group 仍作用于全部；Nerthus 会将选择缩减为被点击的元素。
+- Bypass（B、Node 菜单）在 Gaea 中对烘焙节点不起作用；在 Nerthus 中会用旁路替换烘焙。
+- Gaea 可一次选择多个注释（框选、Ctrl 或 Shift 单击），移动、删除、分组和 Move to Tab 会作用于所有这些注释；Nerthus 一次只选择一个注释。
+- 在 Gaea 中拖动组或注释会移动整个选择，Snap to Grid 和 Snap to Items 也会作用于它。在 Nerthus 中，组（连同其自己的节点和注释）或注释会单独移动，且从不吸附。
+- 缩放不同。Reset Zoom（Ctrl+1）在 Gaea 中将缩放设为 100% 并将视图移到节点的左上角；Nerthus 以视图中心为基准缩放到 100%。Gaea 在缩放低于 50% 时绘制简化形式的节点（Nerthus 为低于 40%），每个滚轮刻度将缩放乘以 1.26（Nerthus 的步长更小），且没有上限；Nerthus 在 200% 停止，并将 Gaea 以更大缩放保存的标签页以 200% 打开。
+- 端口连接后圆点会以全强度绘制，未连接时变暗。Gaea 对输出也这样处理；Nerthus 会将所有输出变暗（无论是否接线），因此吸附轮廓（已连接端口为红色，空闲端口为蓝色）在输出上始终为蓝色。当隐藏端口已接线时，紧凑或小节点的“所有端口”圆点在 Nerthus 中不会亮起，而在 Gaea 中会。
+- 在 Gaea 中，用作底图的节点会在其图标堆栈中携带一个小的品红色图标；Nerthus 在图表上不作任何标记。
+- 在 Gaea 中选择 Bake › Cache to Disk › Delete Cache 时按住 Shift 会将每个节点的映射写出到磁盘缓存并在内存中释放它们，而不是删除缓存；Nerthus 没有这种手势。不按 Shift 时，Gaea 的 Delete Cache 还会将工程标记为已修改；Nerthus 不会。
+- 保存时在 Gaea 中会警告未绑定变量：每次保存（Ctrl+S、Save As、Save Incremental、Export Macro、Build and Export、烘焙）都会先显示“Orphan Variables Detected”以及没有绑定的变量，除非 Options 框关闭。Nerthus 只在批量删除后显示它。
+- 单击标题栏中的 GAEA 在 Gaea 中会打开 About；Nerthus 的品牌是纯文本。
+- Gaea 会在图表上方显示一条会自动消失的彩色警报栏来呈现这些结果：Repair File 的结果，Delete Cache、Clear Cache 和 Clean Memory 的结果，以及 Bake Selected 的“Please wait…”、“Success!”和“Error!”（以及加载失败的烘焙缓存）。Nerthus 只将它们放入状态栏，下一条消息会替换它们。
+- 状态栏在 Gaea 中显示 Idle、Working 或 Suspended；Nerthus 显示 Idle、Building、Engine suspended 或 Cancelling。
+- 小的差异：未保存的工程在 Gaea 中为 `Untitled`，在 Nerthus 中为 `Untitled.terrain`；最近文件图标按其在列表中的位置编号，因此删除文件会留下空缺；保存后以及引擎恢复时文件框会闪绿；对未保存工程执行 Export Macro 会先询问保存位置，而烘焙会保存并继续；浮动视口窗口在编辑器激活时保持在编辑器上方；从 Graph 菜单添加的注释落在视图左上角附近，并会移到已有内容的右侧，而 Nerthus 将它放在视图中间。
+- 构建运行时 Mutate（Node 菜单和 Mutate all nodes）会被拒绝（“Did not mutate. An existing build is in progress.”）；Nerthus 会重新设置节点种子并重新开始构建。
+- 删除唯一的图表标签页时 Gaea 显示“You must have at least one graph tab in your project. You cannot delete this tab until you create another one.”；Nerthus 会将该项置灰。
+- Build Settings › Copy Command Line 在 Gaea 中会打开 Build Command Line 窗口（命令、Copy to Clipboard、Close），而不是立即复制。Terrain 标签页的读数以等宽字体显示 `Real scale 2.441m/px` 和 `Height-Scale Ratio: 00.50`；Nerthus 的措辞和格式不同。
+- Undo 菜单对若干编辑的措辞不同：“New Note added”、“{name} moved”、“Group renamed: {old} renamed to {new}.”、“Graph tab ({name}) renamed”、“Graph color changed.”、“Property {name} bound to new variable”、“Variable for property {name} unbound”，以及从工具箱或搜索添加节点时的“Node added: {name}”。
 
-### Viewport
+### 视口
 
-- Options › Viewport doesn't preview the background colour. Gaea changes the
-  3D view's background while the colour is being picked and puts it back when
-  Options is cancelled; Nerthus changes it when Options is accepted. Gaea
-  also keeps the colour as linear values where Nerthus keeps sRGB, so one
-  options file shows different backgrounds in the two.
-- Recording a turntable gives less feedback and different frames. Gaea shows
-  "Frame captured: <file>" in the status bar for each frame and a busy cursor
-  until the recording ends, and its frames include the compass unless Hide
-  Grid and Compass is ticked; Nerthus's never include the compass.
-- Reset Sky also sets Mask Gradient to Red in Nerthus. Gaea resets the sun,
-  air, haze, ozone, fog, ambient, ground, shadow, skybox and exposure
-  settings only, so a mask preview keeps the gradient chosen in Options or in
-  the panel.
-- With Show Skybox on, Gaea takes the fog colour from a 256-step gradient
-  picture of its own, indexed by the sun's elevation (orange at the horizon,
-  blue high up). Nerthus works the colour out from its own sky, so the haze
-  over the terrain is paler.
+- Options › Viewport 不会预览背景颜色。Gaea 在选取颜色时更改 3D 视图的背景，并在取消 Options 时恢复；Nerthus 在接受 Options 时更改。Gaea 还以线性值保存颜色，而 Nerthus 保存 sRGB，因此同一个 options 文件在两者中显示不同的背景。
+- 录制转台动画时反馈更少且帧不同。Gaea 会为每一帧在状态栏显示“Frame captured: <file>”，并在录制结束前显示忙碌光标；除非勾选 Hide Grid and Compass，其帧包含罗盘；Nerthus 的帧从不包含罗盘。
+- Reset Sky 在 Nerthus 中还会将 Mask Gradient 设为 Red。Gaea 仅重置太阳、空气、雾霭、臭氧、雾、环境、地面、阴影、天空盒和曝光设置，因此遮罩预览会保留在 Options 或面板中选择的渐变。
+- 开启 Show Skybox 时，Gaea 会从自己的 256 级渐变图片中按太阳高度索引取雾色（地平线为橙色，高空中为蓝色）。Nerthus 从其自身的天空计算颜色，因此地形上方的雾霭更淡。
 
-## Intentional differences
+## 有意保留的差异
 
-These features of Gaea are intentionally left out of Nerthus, or are implemented differently:
+以下 Gaea 功能被有意排除在 Nerthus 之外，或以不同方式实现：
 
-- Licensing.
-- The Houdini, Unity and Unreal bridges: the HoudiniOut, Unity and Unreal
-  nodes, the File and Export nodes' Prepare for Bridge buttons, Create
-  Connected Nodes › For Plugins, and Tools › Install Plugins.
-- Features Gaea ships disabled or unfinished, such as Network Build.
-- Drawing Windows metafiles (`.emf`) exactly as Windows does. Nerthus draws
-  them itself, so edges and text differ slightly, and fonts that aren't
-  installed are replaced by similar ones.
-- On Windows, a console window opens beside the editor every time it
-  starts. Gaea opens one only when it's started with `-Console`.
-- Reading EPS, PostScript and PDF files. Gaea hands them to Ghostscript, a
-  separately installed program that draws them with its own fonts.
-- Camera raw files from makers outside the eight families the port reads.
-  Nerthus's camera raw support covers Canon, Nikon, Sony, Fujifilm,
-  Olympus, Panasonic, Pentax and Samsung; Gaea also opens every other
-  maker LibRaw supports (Leica, Sigma, Kodak, Minolta, GoPro, DJI and the
-  rest). Within the eight families, three things Gaea can read stayed out
-  on purpose: Sony's R1, whose sensor data is YCC; Nikon's Coolscan film
-  scanners; and Panasonic's encoding-8 RW2 streams. DNG files from any
-  maker are unaffected.
-- Gaea's support services: Watson's support ticket form, and its upload of
-  crash logs to QuadSpinner in return for a Log Receipt code.
-- Gaea's interface fonts. Nerthus uses Roboto and Roboto Mono, so text is
-  spaced a little differently and monospaced text is about a fifth wider.
-- The icons that are Gaea's own or licensed artwork, about 100 of them
-  (45 node icons, 13 family and toolbox icons, and interface icons).
-  Nerthus shows Tabler icons in their place.
-- Gaea's overlay images and example projects. Nerthus draws its own overlay
-  patterns and ships 16 examples: 12 made for Nerthus and 4 contributed
-  under the MIT licence.
-- Gaea's colour library. Nerthus's palettes are its own, taken from
-  Sentinel-2 satellite imagery to look like Gaea's palette with the same
-  number, so SatelliteMap, SuperColor, Cartography through a SatelliteMap,
-  and Weathering build with somewhat different colours from Gaea's, and
-  TextureBase with New accentuation builds a somewhat different mask
-  (Weathering and TextureBase read Rock palette 117). Projects saved by Gaea
-  keep their palette numbers.
+- 许可授权。
+- Houdini、Unity 和 Unreal 桥接：HoudiniOut、Unity 和 Unreal 节点，File 和 Export 节点的“为桥接准备”按钮，创建连接节点 › 面向插件，以及 工具 › 安装插件。
+- Gaea 以禁用或未完成状态发布的功能，例如网络构建（Network Build）。
+- 完全按照 Windows 的方式绘制 Windows 图元文件（`.emf`）。Nerthus 自行绘制它们，因此边缘和文本会略有差异，未安装的字体会用相似字体替代。
+- 在 Windows 上，编辑器每次启动都会在旁边打开一个控制台窗口。Gaea 只在以 `-Console` 启动时才会打开。
+- 读取 EPS、PostScript 和 PDF 文件。Gaea 将它们交给 Ghostscript——一个单独安装的程序——用它自带的字体绘制。
+- 移植版本支持的八个厂商之外的相机原始文件。Nerthus 的相机原始格式支持涵盖 Canon、Nikon、Sony、Fujifilm、Olympus、Panasonic、Pentax 和 Samsung；Gaea 还能打开 LibRaw 支持的其他所有厂商（Leica、Sigma、Kodak、Minolta、GoPro、DJI 等）。在这八个家族内部，有三项 Gaea 能读取的内容被特意排除：传感器数据为 YCC 的 Sony R1；Nikon 的 Coolscan 胶片扫描仪；以及 Panasonic 的 encoding-8 RW2 流。任何厂商的 DNG 文件均不受影响。
+- Gaea 的支持服务：Watson 的支持工单表单，以及为换取 Log Receipt 代码而向 QuadSpinner 上传崩溃日志。
+- Gaea 的界面字体。Nerthus 使用 Roboto 和 Roboto Mono，因此文字间距略有不同，等宽文本约宽五分之一。
+- 属于 Gaea 自有或授权艺术作品的图标，约 100 个（45 个节点图标、13 个家族和工具箱图标，以及界面图标）。Nerthus 改用 Tabler 图标。
+- Gaea 的叠加图像和示例工程。Nerthus 自行绘制叠加图案，并附带 16 个示例：12 个为 Nerthus 制作，4 个以 MIT 许可贡献。
+- Gaea 的颜色库。Nerthus 的调色板是自有的，取自 Sentinel-2 卫星影像，以便在与 Gaea 相同编号的调色板下呈现相似外观，因此 SatelliteMap、SuperColor、经由 SatelliteMap 的 Cartography 以及 Weathering 构建出的颜色会与 Gaea 有所不同，TextureBase 配合 New accentuation 会构建出略有不同的遮罩（Weathering 和 TextureBase 读取 Rock 调色板 117）。Gaea 保存的工程会保留其调色板编号。
 
-## License
+## 许可证
 
-MIT (see [LICENSE](LICENSE)). The Roboto and Roboto Mono fonts in
-`crates/nerthus-app/assets/fonts` are under the Apache License 2.0, with their
-licence texts beside them. The palettes in `crates/nerthus-nodes/data/color`
-contain modified Copernicus Sentinel data 2023–2024; the
-[README](crates/nerthus-nodes/data/color/README.md) beside them says where
-each one comes from.
+MIT（见 [LICENSE](LICENSE)）。`crates/nerthus-app/assets/fonts` 中的 Roboto 和 Roboto Mono 字体采用 Apache License 2.0，许可文本位于其旁边。`crates/nerthus-nodes/data/color` 中的调色板包含 2023–2024 年修改过的哥白尼哨兵（Copernicus Sentinel）数据；旁边的 [README](crates/nerthus-nodes/data/color/README.md) 说明了每个调色板的来源。
 
-The documentation in `crates/nerthus-app/assets/docs` (Help › User Guide) is
-adapted from Gaea 2's documentation, which is published under the MIT licence;
-its licence text is in `crates/nerthus-app/assets/docs/LICENSE.txt`.
+`crates/nerthus-app/assets/docs`（帮助 › 用户指南）中的文档改编自 Gaea 2 的文档，后者以 MIT 许可发布；其许可文本位于 `crates/nerthus-app/assets/docs/LICENSE.txt`。
 
-Four of the example projects in `crates/nerthus-app/assets/examples`
-(Distance Ridges, Fractal Terraces, Kyrgyzstan Valley and Vosges Geology) were
-contributed to Nerthus under the MIT licence.
+`crates/nerthus-app/assets/examples` 中的四个示例工程（Distance Ridges、Fractal Terraces、Kyrgyzstan Valley 和 Vosges Geology）是在 MIT 许可下贡献给 Nerthus 的。

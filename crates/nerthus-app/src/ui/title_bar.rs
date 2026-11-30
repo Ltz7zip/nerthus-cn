@@ -230,7 +230,7 @@ fn update_box(ui_state: &UiState) -> Option<UpdateBox> {
         return Some(UpdateBox { text, color: theme::LABEL_DEFAULT, enabled: false });
     }
     let available = ui_state.updates.update_available();
-    available.then(|| UpdateBox { text: "Update".to_string(), color: theme::ACCENT_PRIMARY, enabled: true })
+    available.then(|| UpdateBox { text: "更新".to_string(), color: theme::ACCENT_PRIMARY, enabled: true })
 }
 
 /// The bar's parts in `MenuBar`'s order: those docked left, then those
@@ -412,7 +412,7 @@ fn title_font_size(ui: &Ui, normal_size: f32) -> f32 {
     }
 }
 
-const MENU_NAMES: [&str; 8] = ["File", "Edit", "Graph", "Node", "Preview", "Project", "Tools", "Help"];
+const MENU_NAMES: [&str; 8] = ["文件", "编辑", "图表", "节点", "预览", "项目", "工具", "帮助"];
 /// Their access keys ("_File", ..., "P_review", ...).
 const MENU_ACCESS_KEYS: [egui::Key; 8] = [egui::Key::F, egui::Key::E, egui::Key::G, egui::Key::N, egui::Key::R, egui::Key::P, egui::Key::T, egui::Key::H];
 
@@ -423,9 +423,13 @@ fn menu_text(name: &str, access_key: egui::Key) -> egui::text::LayoutJob {
     let mut marked = plain.clone();
     marked.underline = Stroke::new(1.0, theme::MENU_FOREGROUND);
     let uppercase = name.to_ascii_uppercase();
-    let access_start = uppercase.find(access_key.name()).expect("a menu access key appears in its label");
-    let access_end = access_start + access_key.name().len();
     let mut text = egui::text::LayoutJob::default();
+    // Chinese menu names hold no ASCII access letter: draw them whole.
+    let Some(access_start) = uppercase.find(access_key.name()) else {
+        text.append(name, 0.0, plain);
+        return text;
+    };
+    let access_end = access_start + access_key.name().len();
     text.append(&name[..access_start], 0.0, plain.clone());
     text.append(&name[access_start..access_end], 0.0, marked);
     text.append(&name[access_end..], 0.0, plain);
@@ -495,13 +499,13 @@ fn menu_items(ui: &mut Ui, editor: &Editor, ui_state: &UiState, commands: &mut V
 
 fn menu_contents(ui: &mut Ui, name: &str, editor: &Editor, ui_state: &UiState, commands: &mut Vec<Command>) {
     match name {
-        "File" => menus::file_menu(ui, editor, commands),
-        "Edit" => menus::edit_menu(ui, editor, ui_state, commands),
-        "Graph" => menus::graph_menu(ui, editor, ui_state, commands),
-        "Node" => menus::node_menu(ui, editor, ui_state.graph.tab, commands),
-        "Preview" => menus::preview_menu(ui, editor, commands),
-        "Project" => menus::project_menu(ui, commands),
-        "Tools" => menus::tools_menu(ui, editor, commands),
+        "文件" => menus::file_menu(ui, editor, commands),
+        "编辑" => menus::edit_menu(ui, editor, ui_state, commands),
+        "图表" => menus::graph_menu(ui, editor, ui_state, commands),
+        "节点" => menus::node_menu(ui, editor, ui_state.graph.tab, commands),
+        "预览" => menus::preview_menu(ui, editor, commands),
+        "项目" => menus::project_menu(ui, commands),
+        "工具" => menus::tools_menu(ui, editor, commands),
         _ => menus::help_menu(ui, commands),
     }
 }
@@ -557,15 +561,15 @@ fn file_box(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
             ui.painter().galley(Pos2::new(name_rect.left() + NAME_MARGIN.x, name_rect.center().y - galley.size().y / 2.0), galley, name_color);
             // `Button-IconOnly` (14 + padding 6), margin 0, 0, 2, 0.
             let button_size = Vec2::splat(SAVE_BUTTON);
-            if icon_button_sized(ui, "floppy", "Save", None, button_size, 14.0).clicked() {
+            if icon_button_sized(ui, "floppy", "保存", None, button_size, 14.0).clicked() {
                 commands.push(Command::Save);
             }
             ui.add_space(2.0);
-            if icon_button_sized(ui, "copy-plus", "Save Incremental", None, button_size, 14.0).clicked() {
+            if icon_button_sized(ui, "copy-plus", "增量保存", None, button_size, 14.0).clicked() {
                 commands.push(Command::File(FileCommand::SaveIncremental));
             }
             ui.add_space(2.0);
-            icon_menu(ui, "clock-rotate-right", "Autosave", None, |ui| autosave_menu(ui, editor, commands));
+            icon_menu(ui, "clock-rotate-right", "自动保存", None, |ui| autosave_menu(ui, editor, commands));
         });
     });
 }
@@ -621,37 +625,37 @@ fn file_box(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
             }
             ui.painter().galley(Pos2::new(name_rect.left() + NAME_MARGIN.x, name_rect.center().y - galley.size().y / 2.0), galley, name_color);
             // `Button-IconOnly` (14 + padding 6), margin 0, 0, 2, 0.
-            if icon_button_sized(ui, "floppy", "Save", None, button_size, save_icon_size).clicked() {
+            if icon_button_sized(ui, "floppy", "保存", None, button_size, save_icon_size).clicked() {
                 commands.push(Command::Save);
             }
             ui.add_space(2.0);
-            if icon_button_sized(ui, "copy-plus", "Save Incremental", None, button_size, save_icon_size).clicked() {
+            if icon_button_sized(ui, "copy-plus", "增量保存", None, button_size, save_icon_size).clicked() {
                 commands.push(Command::File(FileCommand::SaveIncremental));
             }
             ui.add_space(2.0);
-            icon_menu_sized(ui, "clock-rotate-right", "Autosave", None, icon_size, |ui| autosave_menu(ui, editor, commands));
+            icon_menu_sized(ui, "clock-rotate-right", "自动保存", None, icon_size, |ui| autosave_menu(ui, editor, commands));
         });
     });
 }
 
 /// The Autosave menu: the interval (`SetAutosaveInterval`; the one in use
 /// checked), Reset Timer, this session's latest five autosaves to revert
-/// to (`mnuAutosaveEntry1`…`5`, "Autosave Entry" and disabled when there
+/// to (`mnuAutosaveEntry1`…`5`, "自动保存条目" and disabled when there
 /// are fewer), Open Autosave… and Revert to Saved.
 fn autosave_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
     menu_style(ui);
-    menu_caption(ui, "Remind me to save every");
+    menu_caption(ui, "每隔多久提醒保存");
     for (minutes, text, icon) in AUTOSAVE_CHOICES {
         let checked = editor.files.autosave.is_interval(minutes);
         if checked_icon_item(ui, checked, icon, None, text, "") {
             commands.push(Command::File(FileCommand::SetAutosaveInterval(minutes)));
         }
     }
-    if menu_item(ui, Some("time-duration-off"), Some(theme::ACCENT_MUTED_RED), "Reset Timer", "").clicked() {
+    if menu_item(ui, Some("time-duration-off"), Some(theme::ACCENT_MUTED_RED), "重置计时器", "").clicked() {
         commands.push(Command::File(FileCommand::ResetAutosaveTimer));
     }
     menu_separator(ui);
-    menu_caption(ui, "Revert to");
+    menu_caption(ui, "恢复到");
     let entries = editor.files.autosave.menu_entries();
     for slot in 0..5 {
         let icon = format!("number-{}-small", slot + 1);
@@ -662,16 +666,16 @@ fn autosave_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
                 }
             }
             None => {
-                menu_item_enabled(ui, Some(&icon), None, "Autosave Entry", "", false);
+                menu_item_enabled(ui, Some(&icon), None, "自动保存条目", "", false);
             }
         }
     }
     menu_separator(ui);
-    if menu_item(ui, Some("folder"), Some(theme::ACCENT_MUTED_GREEN), "Open Autosave...", "").clicked() {
+    if menu_item(ui, Some("folder"), Some(theme::ACCENT_MUTED_GREEN), "打开自动保存…", "").clicked() {
         commands.push(Command::File(FileCommand::OpenAutosave));
     }
     menu_separator(ui);
-    if menu_item(ui, Some("restore"), Some(theme::ACCENT_MUTED_RED), "Revert to Saved", "").clicked() {
+    if menu_item(ui, Some("restore"), Some(theme::ACCENT_MUTED_RED), "恢复到已保存版本", "").clicked() {
         commands.push(Command::File(FileCommand::RevertToSaved));
     }
 }
@@ -679,11 +683,11 @@ fn autosave_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
 /// The undo button: its menu lists the edits that can be undone.
 #[cfg(not(target_os = "macos"))]
 fn undo_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
-    icon_menu(ui, "arrow-back-up", "Undo", None, |ui| {
+    icon_menu(ui, "arrow-back-up", "撤销", None, |ui| {
         menu_style(ui);
         let history = editor.document.undo_history();
         if history.is_empty() {
-            menu_caption(ui, "No undo history");
+            menu_caption(ui, "无可撤销的历史记录");
             return;
         }
         for (steps, item) in history.iter().enumerate() {
@@ -702,11 +706,11 @@ fn undo_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
 #[cfg(target_os = "macos")]
 fn undo_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
     let icon_size = Vec2::splat(icon_menu_width(ui));
-    icon_menu_sized(ui, "arrow-back-up", "Undo", None, icon_size, |ui| {
+    icon_menu_sized(ui, "arrow-back-up", "撤销", None, icon_size, |ui| {
         menu_style(ui);
         let history = editor.document.undo_history();
         if history.is_empty() {
-            menu_caption(ui, "No undo history");
+            menu_caption(ui, "无可撤销的历史记录");
             return;
         }
         for (steps, item) in history.iter().enumerate() {
@@ -1224,7 +1228,7 @@ mod tests {
         let editor = editor_named(NAMES[0]);
         let ui_state = UiState::default();
         let widths = measured(&editor, None);
-        let preview = MENU_NAMES.iter().position(|name| *name == "Preview").unwrap();
+        let preview = MENU_NAMES.iter().position(|name| *name == "预览").unwrap();
         let context = themed_context(screen.x);
         let mut title = Pos2::ZERO;
         context.run_ui(input(screen.x, Vec::new()), |ui| title = title_at(&widths, ui, preview)).drop_without_applying_deltas();

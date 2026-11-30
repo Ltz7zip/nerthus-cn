@@ -121,11 +121,11 @@ impl DocsWindow {
     fn load(&mut self, place: Place) {
         self.problem = None;
         let text = if place.page == LICENSE_PAGE {
-            format!("# Documentation Licence\n\n```\n{}\n```\n", docs::LICENSE.trim_end())
+            format!("# 文档许可证\n\n```\n{}\n```\n", docs::LICENSE.trim_end())
         } else {
             match docs::library().page(&place.page) {
                 Some(text) => text.to_string(),
-                None => format!("# Page not found\n\nThe documentation has no page `{}`.\n", place.page),
+                None => format!("# 页面未找到\n\n文档中没有页面 `{}`。\n", place.page),
             }
         };
         self.document = markdown::parse(&text);
@@ -146,7 +146,7 @@ impl DocsWindow {
             Target::Page { path, anchor } => self.visit(Place { page: path, anchor }),
             Target::Licence => self.visit(Place { page: LICENSE_PAGE.to_string(), anchor: None }),
             Target::External(address) => crate::export_build::open_url(&address),
-            Target::Missing(path) => self.problem = Some(format!("The documentation has no page {path}.")),
+            Target::Missing(path) => self.problem = Some(format!("文档中没有页面 {path}。")),
         }
     }
 }
@@ -167,7 +167,7 @@ pub fn window_id() -> Id {
 /// The window. Returns whether it is still open.
 pub fn show(ctx: &egui::Context, docs: &mut DocsWindow) -> bool {
     let mut open = true;
-    let mut window = egui::Window::new("Nerthus Documentation");
+    let mut window = egui::Window::new("Nerthus 文档");
     window = window.collapsible(false);
     window = window.resizable(true);
     window = window.min_size(Vec2::new(640.0, 360.0));
@@ -212,19 +212,19 @@ pub fn show(ctx: &egui::Context, docs: &mut DocsWindow) -> bool {
 /// Back, forward and home, where the page is, and the search box.
 fn toolbar(ui: &mut Ui, docs: &mut DocsWindow) {
     ui.horizontal(|ui| {
-        if icon_button(ui, "chevron-left", "Back", !docs.back.is_empty()).clicked() {
+        if icon_button(ui, "chevron-left", "后退", !docs.back.is_empty()).clicked() {
             docs.go_back();
         }
-        if icon_button(ui, "chevron-right", "Forward", !docs.forward.is_empty()).clicked() {
+        if icon_button(ui, "chevron-right", "前进", !docs.forward.is_empty()).clicked() {
             docs.go_forward();
         }
-        if icon_button(ui, "home-simple", "Home", true).clicked() {
+        if icon_button(ui, "home-simple", "主页", true).clicked() {
             docs.go(docs::HOME);
         }
         ui.add_space(8.0);
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             let mut field = egui::TextEdit::singleline(&mut docs.search);
-            field = field.hint_text("Search the documentation");
+            field = field.hint_text("搜索文档");
             field = field.desired_width(260.0);
             field = field.font(theme::interface(12.0));
             ui.add(field);
@@ -361,7 +361,7 @@ fn search_results(ui: &mut Ui, docs: &mut DocsWindow) {
     scroll.show(ui, |ui| {
         if docs.hits.is_empty() {
             ui.add_space(8.0);
-            ui.label(RichText::new("No pages found.").font(theme::interface(12.0)).color(theme::LABEL_DEFAULT));
+            ui.label(RichText::new("未找到页面。").font(theme::interface(12.0)).color(theme::LABEL_DEFAULT));
             return;
         }
         for hit in &docs.hits {

@@ -127,7 +127,7 @@ pub(super) fn sync(menus: &[MainMenu], enabled: bool, text_input: bool, node_key
         main_menu.setAutoenablesItems(false);
 
         let app = NSApplication::sharedApplication(main_thread);
-        let services_menu = create_menu("Services", main_thread);
+        let services_menu = create_menu("服务", main_thread);
         let application_menu = builder.build_application_menu(&app, &services_menu);
         append_submenu(&main_menu, "Nerthus", &application_menu, main_thread);
 
@@ -135,7 +135,7 @@ pub(super) fn sync(menus: &[MainMenu], enabled: bool, text_input: bool, node_key
         for menu in menus {
             let native_submenu = builder.build_menu(menu);
             append_submenu(&main_menu, &menu.title, &native_submenu, main_thread);
-            if menu.title == "Help" {
+            if menu.title == "帮助" {
                 help_menu = Some(native_submenu);
             }
         }
@@ -272,17 +272,17 @@ impl MenuBuilder<'_> {
     fn build_application_menu(&self, app: &NSApplication, services_menu: &NSMenu) -> Retained<NSMenu> {
         let menu = create_menu("Nerthus", self.main_thread);
         let about = Command::Tools(ToolCommand::ShowAbout);
-        self.append_command(&menu, "About Nerthus", "", &about, true);
+        self.append_command(&menu, "关于 Nerthus", "", &about, true);
         menu.addItem(&NSMenuItem::separatorItem(self.main_thread));
-        self.append_command(&menu, "Settings…", "Ctrl ,", &Command::ShowOptions(None), true);
+        self.append_command(&menu, "设置…", "Ctrl ,", &Command::ShowOptions(None), true);
         menu.addItem(&NSMenuItem::separatorItem(self.main_thread));
-        append_submenu(&menu, "Services", services_menu, self.main_thread);
+        append_submenu(&menu, "服务", services_menu, self.main_thread);
         menu.addItem(&NSMenuItem::separatorItem(self.main_thread));
-        self.append_application_action(&menu, "Hide Nerthus", "Ctrl H", sel!(hide:), app);
-        self.append_application_action(&menu, "Hide Others", "Ctrl Alt H", sel!(hideOtherApplications:), app);
-        self.append_application_action(&menu, "Show All", "", sel!(unhideAllApplications:), app);
+        self.append_application_action(&menu, "隐藏 Nerthus", "Ctrl H", sel!(hide:), app);
+        self.append_application_action(&menu, "隐藏其他", "Ctrl Alt H", sel!(hideOtherApplications:), app);
+        self.append_application_action(&menu, "全部显示", "", sel!(unhideAllApplications:), app);
         menu.addItem(&NSMenuItem::separatorItem(self.main_thread));
-        self.append_command(&menu, "Quit Nerthus", "Ctrl Q", &Command::Exit, true);
+        self.append_command(&menu, "退出 Nerthus", "Ctrl Q", &Command::Exit, true);
         menu
     }
 

@@ -77,7 +77,7 @@ fn readout(ui: &mut Ui, editor: &Editor, process_gib: Option<f64>, commands: &mu
     if memory_button.tooltip(memory_tooltip(cached, process_gib)).clicked() {
         commands.push(Command::CleanMemory);
     }
-    let device = if editor.compute.cpu_only { Some("CPU Only") } else { editor.compute.fastest_disabled.as_deref() };
+    let device = if editor.compute.cpu_only { Some("仅 CPU") } else { editor.compute.fastest_disabled.as_deref() };
     // `btnCPU` (`ShowOptionsDialog`): Options on the page it was last left
     // at.
     if let Some(device) = device
@@ -88,7 +88,7 @@ fn readout(ui: &mut Ui, editor: &Editor, process_gib: Option<f64>, commands: &mu
     // `NahimicWarning`: shows the warning again.
     if crate::nahimic::detected() {
         ui.add_space(8.0);
-        let warning_text = RichText::new("⚠ Nahimic Detected!").font(theme::interface(10.0)).color(theme::LABEL_DEFAULT);
+        let warning_text = RichText::new("⚠ 检测到 Nahimic！").font(theme::interface(10.0)).color(theme::LABEL_DEFAULT);
         let warning = ui.add(egui::Label::new(warning_text).sense(Sense::click()));
         let warning = warning.on_hover_cursor(egui::CursorIcon::PointingHand);
         if warning.clicked() {
@@ -96,13 +96,13 @@ fn readout(ui: &mut Ui, editor: &Editor, process_gib: Option<f64>, commands: &mu
         }
     }
     let state = if editor.cancelling && editor.building {
-        "Cancelling"
+        "正在取消"
     } else if !editor.engine_active {
-        "Engine suspended"
+        "引擎已暂停"
     } else if editor.building {
-        "Building"
+        "构建中"
     } else {
-        "Idle"
+        "空闲"
     };
     ui.add_space(8.0);
     let state_text = RichText::new(state).font(theme::interface(10.0)).color(theme::LABEL_DEFAULT);
@@ -114,7 +114,7 @@ fn readout(ui: &mut Ui, editor: &Editor, process_gib: Option<f64>, commands: &mu
 fn memory_tooltip(cached: f64, process_gib: Option<f64>) -> String {
     let process = process_gib.unwrap_or(cached);
     let other = (process - cached).max(0.0);
-    format!("Memory Statistics\n\nTotal Cache: {cached:.1} GB\nHot Memory: {cached:.1} GB\nWarm Memory: 0.0 GB\nOther Uses: {other:.1} GB\nTotal Memory: {process:.1} GB")
+    format!("内存统计\n\n总缓存：{cached:.1} GB\n热内存：{cached:.1} GB\n温内存：0.0 GB\n其他占用：{other:.1} GB\n总内存：{process:.1} GB")
 }
 
 /// `Button-IconText` (padding 8, 2; the icon as wide as `MinWidth` 16;
@@ -228,7 +228,7 @@ mod tests {
     fn the_memory_readout_lists_the_statistics_and_opens_clean_memory() {
         let editor = Editor::new(Document::new());
         let tooltip = memory_tooltip(0.0, Some(PROCESS_GIB));
-        assert_eq!(tooltip, "Memory Statistics\n\nTotal Cache: 0.0 GB\nHot Memory: 0.0 GB\nWarm Memory: 0.0 GB\nOther Uses: 1.3 GB\nTotal Memory: 1.3 GB");
+        assert_eq!(tooltip, "内存统计\n\n总缓存：0.0 GB\n热内存：0.0 GB\n温内存：0.0 GB\n其他占用：1.3 GB\n总内存：1.3 GB");
         // Teal is the button's own colour, which the hover leaves.
         let (rest, hovered) = match memory_colour() {
             Some(color) => (color, color),
@@ -241,7 +241,7 @@ mod tests {
     fn the_device_readout_opens_options() {
         let mut editor = Editor::new(Document::new());
         editor.compute.cpu_only = true;
-        check_button(&editor, "CPU Only", theme::LABEL_DEFAULT, theme::ACCENT_MUTED_GRAY, None, Command::ShowOptions(None));
+        check_button(&editor, "仅 CPU", theme::LABEL_DEFAULT, theme::ACCENT_MUTED_GRAY, None, Command::ShowOptions(None));
     }
 
     #[test]
@@ -258,7 +258,7 @@ mod tests {
         let Shape::Text(text) = &shown.shape else { unreachable!() };
         assert!(!text.galley.elided, "the message is laid out whole");
         assert!(text.visual_bounding_rect().left() >= BAR.left() + 8.0, "the message starts inside the bar");
-        let state = text_saying(&shapes, "Idle").expect("the engine's state shows").visual_bounding_rect();
+        let state = text_saying(&shapes, "空闲").expect("the engine's state shows").visual_bounding_rect();
         assert!((shown.clip_rect.right() - state.left()).abs() < 1.0, "the message is cut off at {} rather than where the state begins, {}", shown.clip_rect.right(), state.left());
     }
 

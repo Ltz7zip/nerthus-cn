@@ -297,7 +297,7 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, popup: &mut SearchPopup, commands:
     let found = results(editor, popup);
     let limit = editor.user.options.maximum_search_results();
     let choosable: Vec<usize> = found.iter().enumerate().filter(|(_, item)| !matches!(item, Found::TabCaption(..))).map(|(index, _)| index).collect();
-    // The results past the limit wait, unseen, in "more...": the arrows
+    // The results past the limit wait, unseen, in "更多…": the arrows
     // stay on the ones shown.
     let visible = &choosable[..choosable.len().min(limit)];
     let multi = matches!(popup.mode, SearchMode::Nodes { .. });
@@ -361,7 +361,7 @@ pub fn show(ui: &mut Ui, editor: &mut Editor, popup: &mut SearchPopup, commands:
         if overflow.is_empty() {
             return;
         }
-        submenu(ui, None, None, "more...", |ui| {
+        submenu(ui, None, None, "更多…", |ui| {
             for index in overflow {
                 if result_row(ui, editor, &found[index], false) {
                     chosen = Some(found[index].clone());
@@ -531,7 +531,7 @@ fn result_row(ui: &mut Ui, editor: &Editor, found: &Found, highlighted: bool) ->
         Found::Node(spec) => {
             let category = spec.toolbox.as_deref().unwrap_or("Utility");
             let display = spec.display_name.clone().unwrap_or_else(|| spec.name.clone());
-            let family = if show_family { spec.family.clone().unwrap_or_default() } else { String::new() };
+            let family = if show_family { crate::ui::toolbox::family_label(&spec.family.clone().unwrap_or_default()).to_string() } else { String::new() };
             let code = spec.short_code.clone().unwrap_or_default();
             (node_icon(spec.key()), theme::toolbox_color(category), display, family, FAMILY_COLOR, code, spec.description.clone())
         }
@@ -553,7 +553,7 @@ fn result_row(ui: &mut Ui, editor: &Editor, found: &Found, highlighted: bool) ->
         }
         Found::TabCaption(..) => return false,
     };
-    // The "more..." submenu sets no width, and a popup's sizing pass offers
+    // The "更多…" submenu sets no width, and a popup's sizing pass offers
     // 600 across: there a row takes the search popup's width.
     let width = if ui.is_sizing_pass() { RESULT_WIDTH + 30.0 } else { ui.available_width().max(RESULT_WIDTH + 30.0) };
     let (rect, response) = ui.allocate_exact_size(Vec2::new(width, RESULT_HEIGHT), Sense::click());

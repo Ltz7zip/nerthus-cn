@@ -18,43 +18,43 @@ use crate::ui::UiState;
 /// File (`shell.xaml`'s File menu).
 pub fn file_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
     menu_style(ui);
-    if menu_item(ui, Some("file-broken"), Some(theme::ACCENT_PRIMARY), "New", "Ctrl N").clicked() {
+    if menu_item(ui, Some("file-broken"), Some(theme::ACCENT_PRIMARY), "新建", "Ctrl N").clicked() {
         commands.push(Command::NewProject);
     }
-    if menu_item(ui, Some("folder"), None, "Open...", "Ctrl O").clicked() {
+    if menu_item(ui, Some("folder"), None, "打开…", "Ctrl O").clicked() {
         commands.push(Command::Open);
     }
-    submenu(ui, None, None, "Open Recent", |ui| {
+    submenu(ui, None, None, "最近打开", |ui| {
         menu_style(ui);
         recent_files(ui, editor, commands);
     });
-    if menu_item(ui, None, None, "Open Examples...", "").clicked() {
+    if menu_item(ui, None, None, "打开示例…", "").clicked() {
         commands.push(Command::File(FileCommand::OpenExamples));
     }
-    if menu_item(ui, Some("input-spark"), Some(theme::ACCENT_YELLOW), "Start Dialog", "").clicked() {
+    if menu_item(ui, Some("input-spark"), Some(theme::ACCENT_YELLOW), "启动对话框", "").clicked() {
         commands.push(Command::File(FileCommand::StartDialog));
     }
     menu_separator(ui);
-    if menu_item(ui, Some("device-floppy"), Some(theme::ACCENT_BLUE), "Save...", "Ctrl S").clicked() {
+    if menu_item(ui, Some("device-floppy"), Some(theme::ACCENT_BLUE), "保存…", "Ctrl S").clicked() {
         commands.push(Command::Save);
     }
-    if menu_item(ui, Some("device-floppy"), None, "Save as...", "Ctrl Shift S").clicked() {
+    if menu_item(ui, Some("device-floppy"), None, "另存为…", "Ctrl Shift S").clicked() {
         commands.push(Command::SaveAs);
     }
-    if menu_item(ui, Some("copy-plus"), None, "Save incremental", "").clicked() {
+    if menu_item(ui, Some("copy-plus"), None, "增量保存", "").clicked() {
         commands.push(Command::File(FileCommand::SaveIncremental));
     }
     menu_separator(ui);
     // The web build has no files to repair or import, nor macros to
     // export, and its window is the browser's tab.
     let web = cfg!(target_arch = "wasm32");
-    if !web && menu_item(ui, None, None, "Repair File...", "").clicked() {
+    if !web && menu_item(ui, None, None, "修复文件…", "").clicked() {
         commands.push(Command::File(FileCommand::RepairFile));
     }
     if !web {
-        submenu(ui, None, None, "Import", |ui| {
+        submenu(ui, None, None, "导入", |ui| {
             menu_style(ui);
-            let items = [("Macro...", FileCommand::ImportMacro), ("Graph...", FileCommand::ImportGraph), ("TORLET...", FileCommand::ImportTorlet), ("Image...", FileCommand::ImportImage)];
+            let items = [("宏…", FileCommand::ImportMacro), ("图表…", FileCommand::ImportGraph), ("TORLET...", FileCommand::ImportTorlet), ("图像…", FileCommand::ImportImage)];
             for (text, command) in items {
                 if menu_item(ui, None, None, text, "").clicked() {
                     commands.push(Command::File(command));
@@ -62,9 +62,9 @@ pub fn file_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
             }
         });
     }
-    submenu(ui, None, None, "Export", |ui| {
+    submenu(ui, None, None, "导出", |ui| {
         menu_style(ui);
-        let items = [("Macro...", FileCommand::ExportMacro), ("TORLET...", FileCommand::ExportTorlet)];
+        let items = [("宏…", FileCommand::ExportMacro), ("TORLET...", FileCommand::ExportTorlet)];
         for (text, command) in items {
             let shown = !web || command != FileCommand::ExportMacro;
             if shown && menu_item(ui, None, None, text, "").clicked() {
@@ -72,10 +72,10 @@ pub fn file_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
             }
         }
     });
-    menu_item_enabled(ui, Some("file-barcode"), None, "Share...", "", false);
+    menu_item_enabled(ui, Some("file-barcode"), None, "分享…", "", false);
     if !web {
         menu_separator(ui);
-        if menu_item(ui, None, Some(theme::ACCENT_RED), "Exit", "Alt F4").clicked() {
+        if menu_item(ui, None, Some(theme::ACCENT_RED), "退出", "Alt F4").clicked() {
             commands.push(Command::Exit);
         }
     }
@@ -85,10 +85,10 @@ pub fn edit_menu(ui: &mut Ui, editor: &Editor, ui_state: &UiState, commands: &mu
     menu_style(ui);
     let can_undo = editor.document.can_undo();
     let can_redo = editor.document.can_redo();
-    if menu_item_enabled(ui, Some("arrow-back-up"), None, "Undo", "Ctrl Z", can_undo).clicked() {
+    if menu_item_enabled(ui, Some("arrow-back-up"), None, "撤销", "Ctrl Z", can_undo).clicked() {
         commands.push(Command::Undo);
     }
-    if menu_item_enabled(ui, Some("arrow-forward-up"), None, "Redo", "Ctrl Y", can_redo).clicked() {
+    if menu_item_enabled(ui, Some("arrow-forward-up"), None, "重做", "Ctrl Y", can_redo).clicked() {
         commands.push(Command::Redo);
     }
     menu_separator(ui);
@@ -99,35 +99,35 @@ pub fn edit_menu(ui: &mut Ui, editor: &Editor, ui_state: &UiState, commands: &mu
     // `MiEdit_SubmenuOpened`: Cut and Copy for nodes, Paste once something
     // was cut or copied (`IsPasteActive`), Copy Properties for the node
     // shown and Paste Properties onto one of the copied node's type.
-    if menu_item_enabled(ui, None, None, "Cut", "Ctrl X", has_selection).clicked() {
+    if menu_item_enabled(ui, None, None, "剪切", "Ctrl X", has_selection).clicked() {
         commands.push(Command::Graph(GraphCommand::Cut));
     }
-    if menu_item_enabled(ui, None, None, "Copy", "Ctrl C", has_selection).clicked() {
+    if menu_item_enabled(ui, None, None, "复制", "Ctrl C", has_selection).clicked() {
         commands.push(Command::Graph(GraphCommand::Copy));
     }
     let can_paste = editor.node_clipboard.is_some();
-    if menu_item_enabled(ui, Some("clipboard-copy"), None, "Paste", "Ctrl V", can_paste).clicked() {
+    if menu_item_enabled(ui, Some("clipboard-copy"), None, "粘贴", "Ctrl V", can_paste).clicked() {
         commands.push(Command::Graph(GraphCommand::Paste));
     }
     menu_separator(ui);
     let active = editor.active_node().and_then(|id| editor.document.node(id));
-    if menu_item_enabled(ui, None, None, "Copy Properties", "", active.is_some()).clicked() {
+    if menu_item_enabled(ui, None, None, "复制属性", "", active.is_some()).clicked() {
         commands.push(Command::CopyProperties);
     }
     let copied_type = editor.copied_node.as_ref().map(|copied| copied.type_name.as_str());
     let can_paste_properties = active.is_some_and(|node| copied_type == Some(node.type_name.as_str()));
-    if menu_item_enabled(ui, None, None, "Paste Properties", "", can_paste_properties).clicked() {
+    if menu_item_enabled(ui, None, None, "粘贴属性", "", can_paste_properties).clicked() {
         commands.push(Command::Graph(GraphCommand::PastePropertiesToActive));
     }
     menu_separator(ui);
-    if menu_item_enabled(ui, None, None, "Rename", "F2", can_rename).clicked() {
+    if menu_item_enabled(ui, None, None, "重命名", "F2", can_rename).clicked() {
         commands.push(Command::Rename);
     }
-    if menu_item_enabled(ui, Some("stack"), None, "Duplicate", "Ctrl D", has_selection).clicked() {
+    if menu_item_enabled(ui, Some("stack"), None, "创建副本", "Ctrl D", has_selection).clicked() {
         commands.push(Command::Duplicate);
     }
     menu_separator(ui);
-    if menu_item_enabled(ui, Some("square-rounded-x"), Some(theme::ACCENT_RED), "Delete", "Del", can_delete).clicked() {
+    if menu_item_enabled(ui, Some("square-rounded-x"), Some(theme::ACCENT_RED), "删除", "Del", can_delete).clicked() {
         commands.push(Command::Delete);
     }
 }
@@ -138,7 +138,7 @@ pub fn graph_menu(ui: &mut Ui, editor: &Editor, ui_state: &UiState, commands: &m
     menu_separator(ui);
     bake_items(ui, editor, commands);
     menu_separator(ui);
-    submenu(ui, None, None, "Bookmarks", |ui| {
+    submenu(ui, None, None, "书签", |ui| {
         menu_style(ui);
         bookmarks_menu(ui, editor, ui_state, commands);
     });
@@ -147,9 +147,9 @@ pub fn graph_menu(ui: &mut Ui, editor: &Editor, ui_state: &UiState, commands: &m
 /// `CreateBookmarkMenu` (Graph > Bookmarks and the graph toolbar's
 /// bookmarks): Add bookmark, then each bookmarked node by name with its
 /// family icon in its toolbox colour. A click goes to the node; a right
-/// click turns the entry into "Remove?", which a click then removes.
+/// click turns the entry into "移除？", which a click then removes.
 pub fn bookmarks_menu(ui: &mut Ui, editor: &Editor, ui_state: &UiState, commands: &mut Vec<Command>) {
-    if menu_item(ui, Some("bookmark-plus"), None, "Add bookmark", "").clicked() {
+    if menu_item(ui, Some("bookmark-plus"), None, "添加书签", "").clicked() {
         commands.push(Command::AddBookmark);
     }
     let bookmarks = editor.document.bookmarks();
@@ -162,7 +162,7 @@ pub fn bookmarks_menu(ui: &mut Ui, editor: &Editor, ui_state: &UiState, commands
             continue;
         };
         let removing = ui_state.graph.bookmark_removing == Some(id);
-        let header = if removing { "Remove?" } else { node.name.as_str() };
+        let header = if removing { "移除？" } else { node.name.as_str() };
         let icon = node_icon(&node.type_name);
         let response = menu_item(ui, Some(&icon), Some(node_color(node)), header, "");
         if response.secondary_clicked() {
@@ -176,32 +176,32 @@ pub fn bookmarks_menu(ui: &mut Ui, editor: &Editor, ui_state: &UiState, commands
 
 /// `New Graph Tab` to `Snap to Items`, shared with the graph toolbar.
 pub fn graph_commands(ui: &mut Ui, editor: &Editor, ui_state: &UiState, commands: &mut Vec<Command>) {
-    if menu_item(ui, Some("square-rounded-plus-2"), Some(theme::ACCENT_BLUE), "New Graph Tab", "").clicked() {
+    if menu_item(ui, Some("square-rounded-plus-2"), Some(theme::ACCENT_BLUE), "新建图表标签页", "").clicked() {
         commands.push(Command::NewGraphTab);
     }
-    if menu_item(ui, Some("note"), Some(theme::ACCENT_STRONG_YELLOW), "Add Note", "").clicked() {
+    if menu_item(ui, Some("note"), Some(theme::ACCENT_STRONG_YELLOW), "添加注释", "").clicked() {
         commands.push(Command::AddNote);
     }
     menu_separator(ui);
-    menu_caption(ui, "Zoom");
-    if menu_item(ui, Some("zoom-scan"), None, "Extents", "Ctrl 0").clicked() {
+    menu_caption(ui, "缩放");
+    if menu_item(ui, Some("zoom-scan"), None, "全图", "Ctrl 0").clicked() {
         commands.push(Command::ZoomExtents);
     }
-    if menu_item(ui, None, None, "Reset Zoom", "Ctrl 1").clicked() {
+    if menu_item(ui, None, None, "重置缩放", "Ctrl 1").clicked() {
         commands.push(Command::ZoomReset);
     }
-    if menu_item(ui, None, None, "Selection", "Ctrl 2").clicked() {
+    if menu_item(ui, None, None, "当前选择", "Ctrl 2").clicked() {
         commands.push(Command::ZoomSelection);
     }
     menu_separator(ui);
-    menu_caption(ui, "Graph Surface");
-    if check_item(ui, ui_state.graph.show_grid, "Show Grid", "").clicked() {
+    menu_caption(ui, "图表画布");
+    if check_item(ui, ui_state.graph.show_grid, "显示网格", "").clicked() {
         commands.push(Command::ToggleGrid);
     }
-    if check_item(ui, ui_state.graph.snap_to_grid, "Snap to Grid", "").clicked() {
+    if check_item(ui, ui_state.graph.snap_to_grid, "吸附到网格", "").clicked() {
         commands.push(Command::ToggleSnapToGrid);
     }
-    if check_item(ui, editor.user.options.snap_to_items(), "Snap to Items", "").clicked() {
+    if check_item(ui, editor.user.options.snap_to_items(), "吸附到对象", "").clicked() {
         commands.push(Command::Graph(GraphCommand::ToggleSnapToItems));
     }
 }
@@ -220,7 +220,7 @@ pub fn tab_targets(ui: &mut Ui, editor: &Editor, current: usize) -> Option<TabTa
     if tabs.len() > 1 {
         menu_separator(ui);
     }
-    if menu_item(ui, None, None, "New Graph", "").clicked() {
+    if menu_item(ui, None, None, "新建图表", "").clicked() {
         chosen = Some(TabTarget::New);
     }
     chosen
@@ -264,7 +264,7 @@ fn bake_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>, reload_i
     if cfg!(target_arch = "wasm32") {
         return;
     }
-    submenu(ui, None, None, "Bake", |ui| {
+    submenu(ui, None, None, "烘焙", |ui| {
         menu_style(ui);
         let selected = editor.active_node().and_then(|id| editor.document.node(id));
         let selected_baked = selected.is_some_and(|node| StateOverride::of(node) == StateOverride::Baked);
@@ -273,26 +273,26 @@ fn bake_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>, reload_i
         let can_bake = selected.is_some() && !selected_baked;
         let bake_label = match selected {
             Some(node) if can_bake => bake_estimate(editor, node.id, definition.bake_resolution),
-            _ => "Bake Selected".to_string(),
+            _ => "烘焙所选".to_string(),
         };
         if menu_item_enabled(ui, Some("matchstick"), None, &bake_label, "", can_bake).clicked() {
             commands.push(Command::BakeSelected);
         }
-        if menu_item(ui, Some("file-shred"), None, "Bake Required Nodes", "").clicked() {
+        if menu_item(ui, Some("file-shred"), None, "烘焙所需节点", "").clicked() {
             commands.push(Command::BakeRequiredNodes);
         }
-        if menu_item_enabled(ui, None, None, "Force load baked cache", "", any_baked).clicked() {
+        if menu_item_enabled(ui, None, None, "强制加载烘焙缓存", "", any_baked).clicked() {
             commands.push(Command::ForceLoadBakedCache);
         }
         menu_separator(ui);
-        if menu_item_enabled(ui, Some("fire-extinguisher"), None, "Unbake Selected", "", selected_baked).clicked() {
+        if menu_item_enabled(ui, Some("fire-extinguisher"), None, "取消烘焙所选", "", selected_baked).clicked() {
             commands.push(Command::UnbakeSelected);
         }
-        if menu_item_enabled(ui, Some("fire-hydrant"), Some(theme::ACCENT_MUTED_RED), "Unbake All", "", any_baked).clicked() {
+        if menu_item_enabled(ui, Some("fire-hydrant"), Some(theme::ACCENT_MUTED_RED), "取消全部烘焙", "", any_baked).clicked() {
             commands.push(Command::UnbakeAll);
         }
         menu_separator(ui);
-        menu_caption(ui, "Resolution");
+        menu_caption(ui, "分辨率");
         for size in [1024, 2048, 4096, 8192, 16384] {
             if check_item(ui, size == definition.bake_resolution, &format!("{size} x {size}"), "").clicked() {
                 commands.push(Command::SetBakeResolution(size));
@@ -300,19 +300,19 @@ fn bake_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>, reload_i
         }
         menu_separator(ui);
         if reload_item {
-            if menu_item(ui, None, None, "Reload SmartCache to RAM", "").clicked() {
+            if menu_item(ui, None, None, "重新加载智能缓存到内存", "").clicked() {
                 commands.push(Command::ReloadSmartCache);
             }
             menu_separator(ui);
         }
-        menu_caption(ui, "Cache to Disk");
-        if check_item(ui, editor.persist_on_save(), "When closing file", "").clicked() {
+        menu_caption(ui, "缓存到磁盘");
+        if check_item(ui, editor.persist_on_save(), "关闭文件时", "").clicked() {
             commands.push(Command::TogglePersistOnSave);
         }
-        if check_item(ui, crate::disk_cache::freeze_when_idle(), "When Idle", "").clicked() {
+        if check_item(ui, crate::disk_cache::freeze_when_idle(), "空闲时", "").clicked() {
             commands.push(Command::ToggleFreezeWhenIdle);
         }
-        if menu_item(ui, Some("trash-x"), Some(theme::ACCENT_MUTED_RED), "Delete Cache", "").clicked() {
+        if menu_item(ui, Some("trash-x"), Some(theme::ACCENT_MUTED_RED), "删除缓存", "").clicked() {
             commands.push(Command::DeleteDiskCache);
         }
     });
@@ -340,52 +340,52 @@ pub(super) fn bake_estimate(editor: &Editor, node: i32, resolution: usize) -> St
     }
     let megabytes = bytes / 1024 / 1024;
     let size = super::data_view::stats::byte_size((megabytes << 20) as usize);
-    format!("Bake Selected ({} nodes, {size})", chain.len())
+    format!("烘焙所选（{} 个节点，{size}）", chain.len())
 }
 
 pub fn node_menu(ui: &mut Ui, editor: &Editor, current_tab: usize, commands: &mut Vec<Command>) {
     menu_style(ui);
     let has_selection = !editor.selection.is_empty();
-    if menu_item_enabled(ui, Some("rotate-360"), Some(theme::ACCENT_GREEN), "Refresh", "F5", has_selection).clicked() {
+    if menu_item_enabled(ui, Some("rotate-360"), Some(theme::ACCENT_GREEN), "刷新", "F5", has_selection).clicked() {
         commands.push(Command::Refresh);
     }
     menu_separator(ui);
-    if menu_item_enabled(ui, Some("road-sign"), None, "Bypass", "B", has_selection).clicked() {
+    if menu_item_enabled(ui, Some("road-sign"), None, "旁路", "B", has_selection).clicked() {
         commands.push(Command::Bypass);
     }
-    if menu_item_enabled(ui, None, None, "Lock Preview to Node", "F", has_selection).clicked() {
+    if menu_item_enabled(ui, None, None, "锁定预览到节点", "F", has_selection).clicked() {
         commands.push(Command::LockPreview);
     }
     // The item is checked when the node exports (`miExport.IsChecked`).
     let exporting = editor.active_node().and_then(|id| editor.document.export_settings(id)).is_some_and(|settings| settings.enabled);
     let export_accent = if exporting { Some(theme::ACCENT_PRIMARY) } else { None };
-    if menu_item_enabled(ui, Some("device-floppy"), export_accent, "Mark for Export", "F3", has_selection).clicked() {
+    if menu_item_enabled(ui, Some("device-floppy"), export_accent, "标记为导出", "F3", has_selection).clicked() {
         commands.push(Command::MarkForExport);
     }
-    if menu_item_enabled(ui, None, None, "Reset", "Ctrl R", has_selection).clicked() {
+    if menu_item_enabled(ui, None, None, "重置", "Ctrl R", has_selection).clicked() {
         commands.push(Command::ResetNode);
     }
-    if menu_item_enabled(ui, None, None, "Mutate", "", has_selection).clicked() {
+    if menu_item_enabled(ui, None, None, "变异", "", has_selection).clicked() {
         commands.push(Command::Graph(GraphCommand::Mutate));
     }
     menu_separator(ui);
-    if menu_item_enabled(ui, Some("picture-in-picture"), Some(theme::ACCENT_MUTED_BLUE), "Locked 2D Viewport", "Ctrl F6", has_selection).clicked() {
+    if menu_item_enabled(ui, Some("picture-in-picture"), Some(theme::ACCENT_MUTED_BLUE), "锁定 2D 视口", "Ctrl F6", has_selection).clicked() {
         commands.push(Command::ShowLocked2DViewport);
     }
     menu_separator(ui);
-    if menu_item(ui, Some("arrow-left-rhombus"), Some(theme::ACCENT_PURPLE), "Select Upsteam", "").clicked() {
+    if menu_item(ui, Some("arrow-left-rhombus"), Some(theme::ACCENT_PURPLE), "选择上游", "").clicked() {
         commands.push(Command::SelectUpstream);
     }
-    if menu_item(ui, Some("arrow-right-rhombus"), Some(theme::ACCENT_PURPLE), "Select Downstream", "").clicked() {
+    if menu_item(ui, Some("arrow-right-rhombus"), Some(theme::ACCENT_PURPLE), "选择下游", "").clicked() {
         commands.push(Command::SelectDownstream);
     }
     menu_separator(ui);
-    if menu_item(ui, Some("layers-linked"), None, "Group / Ungroup", "").clicked() {
+    if menu_item(ui, Some("layers-linked"), None, "成组 / 解组", "").clicked() {
         commands.push(Command::Graph(GraphCommand::GroupUngroup));
     }
-    submenu(ui, Some("arrows-join-2"), Some(theme::ACCENT_MUTED_ORANGE), "Combine nodes", |ui| {
+    submenu(ui, Some("arrows-join-2"), Some(theme::ACCENT_MUTED_ORANGE), "合并节点", |ui| {
         menu_style(ui);
-        let kinds = [("Combine as Inputs", CombineKind::Inputs), ("Mixer as Color Layers", CombineKind::Mixer), ("Layers as Normal Layers", CombineKind::Layers)];
+        let kinds = [("合并为输入", CombineKind::Inputs), ("混合器作为颜色层", CombineKind::Mixer), ("图层作为普通层", CombineKind::Layers)];
         for (item, kind) in kinds {
             if menu_item(ui, None, None, item, "").clicked() {
                 commands.push(Command::Graph(GraphCommand::Combine(kind)));
@@ -393,19 +393,19 @@ pub fn node_menu(ui: &mut Ui, editor: &Editor, current_tab: usize, commands: &mu
         }
     });
     menu_separator(ui);
-    submenu(ui, Some("keyframe"), None, "Convert port to portals", |ui| {
+    submenu(ui, Some("keyframe"), None, "将端口转换为门户", |ui| {
         convert_port_items(ui, editor, commands);
     });
     menu_separator(ui);
     // `PrepareMoveToMenu` excludes the shown tab, including when the
     // selection consists of notes or groups.
-    submenu(ui, None, None, "Move to Tab", |ui| {
+    submenu(ui, None, None, "移动到标签页", |ui| {
         if let Some(target) = tab_targets(ui, editor, current_tab) {
             commands.push(Command::Graph(GraphCommand::MoveToTab(target)));
         }
     });
     menu_separator(ui);
-    submenu(ui, None, None, "Presets", |ui| {
+    submenu(ui, None, None, "预设", |ui| {
         menu_style(ui);
         crate::ui::presets::presets_menu(ui, editor, commands);
     });
@@ -413,7 +413,7 @@ pub fn node_menu(ui: &mut Ui, editor: &Editor, current_tab: usize, commands: &mu
 
 pub fn preview_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
     menu_style(ui);
-    menu_caption(ui, "Resolution");
+    menu_caption(ui, "分辨率");
     for size in PREVIEW_RESOLUTIONS {
         let checked = editor.preview_resolution == size;
         if check_item(ui, checked, &format!("{size} x {size}"), "").clicked() {
@@ -422,50 +422,50 @@ pub fn preview_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
     }
     menu_separator(ui);
     if !cfg!(target_arch = "wasm32") {
-        menu_caption(ui, "Viewport");
+        menu_caption(ui, "视口");
         crate::ui::viewport_area::viewport_layout_items(ui, editor, commands);
         menu_separator(ui);
     }
     // `miRegions` and `sepRegion` (`RegionPreviewMenuVisibility`), once
     // the terrain has regions.
     if crate::ui::regions::menus_visible(editor) {
-        submenu(ui, None, None, "Regions", |ui| crate::ui::regions::regions_menu(ui, editor, commands, true));
+        submenu(ui, None, None, "区域", |ui| crate::ui::regions::regions_menu(ui, editor, commands, true));
         menu_separator(ui);
     }
-    let engine_text = if editor.engine_active { "Engine Active" } else { "Engine Suspended" };
+    let engine_text = if editor.engine_active { "引擎运行中" } else { "引擎已暂停" };
     if menu_item(ui, Some("engine"), Some(theme::ACCENT_GREEN), engine_text, "").clicked() {
         commands.push(Command::ToggleEngine);
     }
-    if menu_item(ui, Some("hexagon-off"), Some(theme::ACCENT_BLUE), "Clean Memory", "").clicked() {
+    if menu_item(ui, Some("hexagon-off"), Some(theme::ACCENT_BLUE), "清理内存", "").clicked() {
         commands.push(Command::CleanMemory);
     }
-    if menu_item(ui, None, None, "Clear Cache", "").clicked() {
+    if menu_item(ui, None, None, "清除缓存", "").clicked() {
         commands.push(Command::ClearCache);
     }
     menu_separator(ui);
-    if menu_item(ui, None, None, "Rebuild All", "").clicked() {
+    if menu_item(ui, None, None, "全部重建", "").clicked() {
         commands.push(Command::RefreshAll);
     }
     menu_separator(ui);
     // Screenshots and turntable frames are saved as files, which the web
     // build cannot write.
     if !cfg!(target_arch = "wasm32") {
-        menu_caption(ui, "Screenshot");
-        if menu_item(ui, Some("camera"), Some(theme::ACCENT_STRONG_GREEN), "Save Screenshot", "F9").clicked() {
+        menu_caption(ui, "截图");
+        if menu_item(ui, Some("camera"), Some(theme::ACCENT_STRONG_GREEN), "保存截图", "F9").clicked() {
             commands.push(Command::SaveScreenshot);
         }
-        submenu(ui, None, None, "Screenshot Options", |ui| {
+        submenu(ui, None, None, "截图选项", |ui| {
             menu_style(ui);
             crate::ui::viewport_area::screenshot_options(ui, editor, commands);
         });
         menu_separator(ui);
-        if menu_item(ui, Some("view-360-number"), None, "Record Turntable Animation", "").clicked() {
+        if menu_item(ui, Some("view-360-number"), None, "录制转台动画", "").clicked() {
             commands.push(Command::ShowTurntable);
         }
         menu_separator(ui);
     }
-    menu_caption(ui, "Preview Renderer");
-    let modes = [(RenderMode::Data, "Visualize Data (Render Off)"), (RenderMode::Clay, "Clay Render"), (RenderMode::Realistic, "Realistic Render")];
+    menu_caption(ui, "预览渲染器");
+    let modes = [(RenderMode::Data, "可视化数据（关闭渲染）"), (RenderMode::Clay, "白模渲染"), (RenderMode::Realistic, "写实渲染")];
     for (mode, text) in modes {
         if check_item(ui, editor.render_mode == mode, text, "").clicked() {
             commands.push(Command::SetRenderMode(mode));
@@ -478,38 +478,38 @@ pub fn project_menu(ui: &mut Ui, commands: &mut Vec<Command>) {
     // Builds are written to folders, which the web build does not have.
     let web = cfg!(target_arch = "wasm32");
     if !web {
-        if menu_item(ui, Some("atom2"), Some(theme::ACCENT_GREEN), "Build and Export...", "Ctrl Shift B").clicked() {
+        if menu_item(ui, Some("atom2"), Some(theme::ACCENT_GREEN), "构建并导出…", "Ctrl Shift B").clicked() {
             commands.push(Command::BuildAndExport);
         }
-        if menu_item(ui, None, Some(theme::ACCENT_MAGENTA), "Execute Batch Build...", "").clicked() {
+        if menu_item(ui, None, Some(theme::ACCENT_MAGENTA), "执行批量构建…", "").clicked() {
             commands.push(Command::BatchBuild);
         }
-        menu_item_enabled(ui, Some("timeline-event-plus"), Some(theme::ACCENT_MAGENTA), "Execute Network Build...", "", false);
+        menu_item_enabled(ui, Some("timeline-event-plus"), Some(theme::ACCENT_MAGENTA), "执行网络构建…", "", false);
         menu_separator(ui);
     }
-    if menu_item(ui, Some("settings"), Some(theme::ACCENT_BLUE), "Build Settings...", "Ctrl B").clicked() {
+    if menu_item(ui, Some("settings"), Some(theme::ACCENT_BLUE), "构建设置…", "Ctrl B").clicked() {
         commands.push(Command::BuildSettings);
     }
     menu_separator(ui);
     if !web {
-        menu_caption(ui, "Build Stack");
-        if menu_item(ui, None, None, "Open Build Folder", "").clicked() {
+        menu_caption(ui, "构建栈");
+        if menu_item(ui, None, None, "打开构建文件夹", "").clicked() {
             commands.push(Command::OpenBuildFolder);
         }
         menu_separator(ui);
     }
-    menu_caption(ui, "Reports");
+    menu_caption(ui, "报告");
     // `ShowStatistics`: the Data View's Build Statistics window.
-    if menu_item(ui, Some("histogram"), None, "Statistics", "").clicked() {
+    if menu_item(ui, Some("histogram"), None, "统计", "").clicked() {
         commands.push(Command::ShowBuildStatistics);
     }
 }
 
-/// `RecreateMRU`: "Recent Files", then each recent file that is still
+/// `RecreateMRU`: "最近文件", then each recent file that is still
 /// there, numbered, by name, with its path and change time as the tooltip;
 /// then Open Autosave...
 fn recent_files(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
-    menu_caption(ui, "Recent Files");
+    menu_caption(ui, "最近文件");
     let existing = editor.user.recent.files().iter().filter(|file| file.is_file());
     for (index, file) in existing.enumerate() {
         let icon = format!("number-{}-small", index + 1);
@@ -517,13 +517,13 @@ fn recent_files(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
         let response = menu_item(ui, Some(&icon), None, &name, "");
         let modified = file.metadata().and_then(|metadata| metadata.modified()).ok();
         let modified_text = modified.map(|time| chrono::DateTime::<chrono::Local>::from(time).format("%-m/%-d/%Y %-I:%M:%S %p").to_string()).unwrap_or_default();
-        let response = response.tooltip(format!("{}\nModified: {modified_text}", file.display()));
+        let response = response.tooltip(format!("{}\n修改时间：{modified_text}", file.display()));
         if response.clicked() {
             commands.push(Command::OpenRecent(file.clone()));
         }
     }
     menu_separator(ui);
-    if menu_item(ui, None, None, "Open Autosave...", "").clicked() {
+    if menu_item(ui, None, None, "打开自动保存…", "").clicked() {
         commands.push(Command::File(FileCommand::OpenAutosave));
     }
 }
@@ -535,7 +535,7 @@ const UI_SCALES: [(&str, f32); 8] = [("80%", 0.8), ("100%", 1.0), ("110%", 1.1),
 pub fn tools_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
     menu_style(ui);
     let percent = (editor.user.options.ui_scale() * 100.0).round();
-    let title = format!("Interface Scale ({percent}%)");
+    let title = format!("界面缩放（{percent}%）");
     submenu(ui, None, None, &title, |ui| {
         menu_style(ui);
         for (text, scale) in UI_SCALES {
@@ -550,64 +550,64 @@ pub fn tools_menu(ui: &mut Ui, editor: &Editor, commands: &mut Vec<Command>) {
     // keeps the Console.
     let web = cfg!(target_arch = "wasm32");
     if !web {
-        if menu_item(ui, Some("report-medical"), None, "Run Diagnostics...", "").clicked() {
+        if menu_item(ui, Some("report-medical"), None, "运行诊断…", "").clicked() {
             commands.push(Command::Tools(ToolCommand::ShowDiagnostics));
         }
-        if menu_item(ui, None, None, "Artifact Explorer...", "").clicked() {
+        if menu_item(ui, None, None, "构建产物浏览器…", "").clicked() {
             commands.push(Command::Tools(ToolCommand::ShowArtifactExplorer));
         }
         menu_separator(ui);
     }
-    if menu_item(ui, Some("terminal-2"), Some(theme::ACCENT_MUTED_GREEN), "Console", "F12").clicked() {
+    if menu_item(ui, Some("terminal-2"), Some(theme::ACCENT_MUTED_GREEN), "控制台", "F12").clicked() {
         commands.push(Command::Tools(ToolCommand::ShowConsole));
     }
     if !web {
-        if check_item(ui, crate::logging::verbose(), "Verbose Logging", "").clicked() {
+        if check_item(ui, crate::logging::verbose(), "详细日志", "").clicked() {
             commands.push(Command::Tools(ToolCommand::ToggleVerboseLogging));
         }
         let mcp_hint = match &editor.mcp.address {
-            Some(address) => format!("Listening on {address}"),
-            None => "Lets AI assistants (MCP clients such as Claude Code) edit and build the open project".to_string(),
+            Some(address) => format!("正在监听 {address}"),
+            None => "允许 AI 助手（如 Claude Code 等 MCP 客户端）编辑并构建当前项目".to_string(),
         };
-        let mcp_item = check_item(ui, editor.mcp.address.is_some(), "MCP Server", "");
+        let mcp_item = check_item(ui, editor.mcp.address.is_some(), "MCP 服务器", "");
         if mcp_item.tooltip(mcp_hint).clicked() {
             commands.push(Command::Tools(ToolCommand::ToggleMcpServer));
         }
     }
     menu_separator(ui);
-    if menu_item(ui, Some("settings-2"), Some(theme::ACCENT_MUTED_PURPLE), "Options...", "Ctrl Alt O").clicked() {
+    if menu_item(ui, Some("settings-2"), Some(theme::ACCENT_MUTED_PURPLE), "选项…", "Ctrl Alt O").clicked() {
         commands.push(Command::ShowOptions(None));
     }
 }
 
 pub fn help_menu(ui: &mut Ui, commands: &mut Vec<Command>) {
     menu_style(ui);
-    if menu_item(ui, Some("help-square-rounded"), Some(theme::ACCENT_BLUE), "User Guide", "").clicked() {
+    if menu_item(ui, Some("help-square-rounded"), Some(theme::ACCENT_BLUE), "用户指南", "").clicked() {
         commands.push(Command::Tools(ToolCommand::ShowDocs(crate::docs::HOME.to_string())));
     }
-    if menu_item(ui, Some("info-square-rounded"), None, "Node Reference", "").clicked() {
+    if menu_item(ui, Some("info-square-rounded"), None, "节点参考", "").clicked() {
         commands.push(Command::Tools(ToolCommand::ShowDocs(crate::docs::NODE_REFERENCE.to_string())));
     }
-    if menu_item(ui, Some("keyboard"), None, "Shortcut Reference", "").clicked() {
+    if menu_item(ui, Some("keyboard"), None, "快捷键参考", "").clicked() {
         commands.push(Command::Tools(ToolCommand::ShowShortcuts));
     }
     menu_separator(ui);
-    if menu_item(ui, None, None, "What's new in this version?", "").clicked() {
+    if menu_item(ui, None, None, "此版本有哪些新内容？", "").clicked() {
         commands.push(Command::Tools(ToolCommand::ShowWhatsNew));
     }
     // The web version is always the one on the page, and has no
     // diagnostics (see the Tools menu).
     if !cfg!(target_arch = "wasm32") {
-        if menu_item(ui, None, None, "Check for updates", "").clicked() {
+        if menu_item(ui, None, None, "检查更新", "").clicked() {
             commands.push(Command::Tools(ToolCommand::CheckForUpdates));
         }
         menu_separator(ui);
-        if menu_item(ui, Some("report-medical"), None, "Diagnostics...", "").clicked() {
+        if menu_item(ui, Some("report-medical"), None, "诊断…", "").clicked() {
             commands.push(Command::Tools(ToolCommand::ShowDiagnostics));
         }
     }
     menu_separator(ui);
-    if menu_item(ui, Some("versions"), None, "About Nerthus", "").clicked() {
+    if menu_item(ui, Some("versions"), None, "关于 Nerthus", "").clicked() {
         commands.push(Command::Tools(ToolCommand::ShowAbout));
     }
 }
@@ -645,11 +645,11 @@ mod tests {
     #[test]
     fn edit_actions_follow_the_selected_element_types() {
         let actions = [
-            ("Cut", Command::Graph(GraphCommand::Cut)),
-            ("Copy", Command::Graph(GraphCommand::Copy)),
-            ("Duplicate", Command::Duplicate),
-            ("Rename", Command::Rename),
-            ("Delete", Command::Delete),
+            ("剪切", Command::Graph(GraphCommand::Cut)),
+            ("复制", Command::Graph(GraphCommand::Copy)),
+            ("创建副本", Command::Duplicate),
+            ("重命名", Command::Rename),
+            ("删除", Command::Delete),
         ];
         for selection in ["none", "node", "connection", "note", "group"] {
             let mut editor = Editor::new(Document::new());
@@ -667,8 +667,8 @@ mod tests {
             }
             for (text, command) in &actions {
                 let enabled = match *text {
-                    "Rename" => matches!(selection, "node" | "note" | "group"),
-                    "Delete" => selection != "none",
+                    "重命名" => matches!(selection, "node" | "note" | "group"),
+                    "删除" => selection != "none",
                     _ => selection == "node",
                 };
                 let expected = if enabled { vec![command.clone()] } else { Vec::new() };
@@ -682,7 +682,7 @@ mod tests {
         let mut editor = Editor::new(Document::new());
         for floating in [false, true] {
             editor.user.options.set_viewport_floating(floating);
-            for (text, wanted) in [("Embedded", false), ("Floating", true)] {
+            for (text, wanted) in [("嵌入", false), ("悬浮", true)] {
                 let context = egui::Context::default();
                 theme::apply(&context);
                 let mut commands = Vec::new();

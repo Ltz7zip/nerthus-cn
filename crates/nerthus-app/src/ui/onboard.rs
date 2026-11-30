@@ -28,9 +28,9 @@ use crate::user::ToolboxStyle;
 pub const ONBOARD_FILE: &str = "onboard.dat";
 
 const TABS: [SideTab; 3] = [
-    SideTab { title: "Project Paths", brush: theme::ACCENT_PRIMARY },
-    SideTab { title: "Preferences", brush: theme::ACCENT_MUTED_TEAL },
-    SideTab { title: "GPU Compute", brush: ACCENT_ORANGE },
+    SideTab { title: "项目路径", brush: theme::ACCENT_PRIMARY },
+    SideTab { title: "偏好设置", brush: theme::ACCENT_MUTED_TEAL },
+    SideTab { title: "GPU 计算", brush: ACCENT_ORANGE },
 ];
 
 /// The window at its full size.
@@ -40,7 +40,7 @@ const HEADERS_WIDTH: f32 = 200.0;
 /// The bottom of the window, kept for the note and the button.
 const FOOTER_HEIGHT: f32 = 90.0;
 /// The note beside the button.
-const NOTE: &str = "You can change any choices in the Options dialog later.";
+const NOTE: &str = "之后可在“选项”对话框中更改这些选择。";
 
 /// A `ListBox-OptionsX` frame's margin and border, both sides together.
 const LIST_FRAME: Vec2 = Vec2::new(6.0, 4.0);
@@ -66,9 +66,9 @@ enum Folder {
 impl Folder {
     fn member(self) -> &'static str {
         match self {
-            Folder::Documents => "Documents",
-            Folder::Projects => "Projects",
-            Folder::Builds => "Builds",
+            Folder::Documents => "文档",
+            Folder::Projects => "项目",
+            Folder::Builds => "构建输出",
         }
     }
 
@@ -79,9 +79,9 @@ impl Folder {
     /// The folder dialog's description.
     fn description(self) -> &'static str {
         match self {
-            Folder::Documents => "Select a folder to store Nerthus User Files.",
-            Folder::Projects => "Select a folder to store your projects.",
-            Folder::Builds => "Select a folder to store your Build Output.",
+            Folder::Documents => "选择用于存放 Nerthus 用户文件的文件夹。",
+            Folder::Projects => "选择用于存放项目的文件夹。",
+            Folder::Builds => "选择用于存放构建输出的文件夹。",
         }
     }
 }
@@ -97,7 +97,7 @@ pub struct Onboard {
     tab: usize,
     /// `btnLetsGo`'s text.
     next_label: &'static str,
-    /// "Place PROJECTS and BUILDS in different locations."
+    /// "请将项目与构建输出放在不同位置。"
     separate_folders: bool,
     /// `lstNavStyle`: Nerthus Defaults or Industry Standard (chosen at
     /// first).
@@ -142,14 +142,14 @@ impl Onboard {
     /// `Onboard_Loaded`: the devices checked in the background.
     pub fn open(cpu_only: bool) -> Onboard {
         let gpu = if cpu_only {
-            let text = "Nerthus is in CPU-only mode. You can turn it off in Options › Compute.".to_string();
+            let text = "Nerthus 当前处于仅 CPU 模式。你可以在“选项 › 计算”中关闭。".to_string();
             GpuCheck::Done { usable: false, text }
         } else {
             start_gpu_check()
         };
         Onboard {
             tab: 0,
-            next_label: "Next: Select your Preferences",
+            next_label: "下一步：选择偏好设置",
             separate_folders: false,
             navigation: 1,
             toolbox: 1,
@@ -185,18 +185,18 @@ impl Onboard {
 }
 
 /// On a worker thread: on Windows, the NVIDIA profile when the NVIDIA
-/// driver is there; then "Evaluating devices...": the devices listed. It
+/// driver is there; then "正在评估设备…": the devices listed. It
 /// sends what they had to say about the ones they cannot use.
 fn start_gpu_check() -> GpuCheck {
     let (sender, receiver) = crossbeam_channel::bounded(1);
     let spawned = std::thread::Builder::new().name("onboard devices".to_string()).spawn(move || {
         if cfg!(windows) {
-            log::info!("Creating NVidia profiles...");
+            log::info!("正在创建 NVIDIA 配置文件…");
             if let Err(nerthus_compute::ProfileError::Failed(_)) = nerthus_compute::enforce_optimal_settings() {
-                log::error!("NV Failed.");
+                log::error!("NVIDIA 配置失败。");
             }
         }
-        log::info!("Evaluating devices...");
+        log::info!("正在评估设备…");
         let (_, problems) = nerthus_compute::available_devices();
         let _ = sender.send(problems);
     });
@@ -210,20 +210,20 @@ fn start_gpu_check() -> GpuCheck {
 /// had one is named.
 fn gpu_answer(problems: &str) -> GpuCheck {
     let Some(last) = problems.lines().rev().find(|line| !line.trim().is_empty()) else {
-        let text = "All devices enabled for Compute. You can edit them anytime in Options.".to_string();
+        let text = "计算已启用所有设备。你可随时在“选项”中修改。".to_string();
         return GpuCheck::Done { usable: true, text };
     };
     let device = last.split_once(": ").map(|(device, _)| device).unwrap_or(last).trim();
-    let text = format!("Your CPU or GPU drivers may be out of date. We recommend updating them before starting Nerthus.\n\nPossible driver issue in: {device}");
+    let text = format!("你的 CPU 或 GPU 驱动可能已过时。建议在启动 Nerthus 前更新它们。\n\n可能存在驱动问题的设备：{device}");
     GpuCheck::Done { usable: false, text }
 }
 
 /// `Tabs_OnSelectionChanged`: what the button says on each page.
 fn next_label(tab: usize) -> &'static str {
     match tab {
-        0 => "Next: Select your preferences",
-        1 => "Next: Select your GPU options",
-        _ => "Let's get started!",
+        0 => "下一步：选择偏好设置",
+        1 => "下一步：选择 GPU 选项",
+        _ => "开始使用！",
     }
 }
 
@@ -252,8 +252,8 @@ pub fn show(ctx: &egui::Context, editor: &mut Editor, onboard: &mut Onboard, dia
         let parts = parts(area);
 
         let mut welcome_ui = region(ui, "onboard-welcome", parts.welcome, Layout::top_down(Align::Min));
-        welcome_ui.label(RichText::new("Welcome to Nerthus!").font(theme::interface(32.0)).color(Color32::WHITE));
-        let subtitle = "Before you get started, you can quickly set up your preferred workspace.";
+        welcome_ui.label(RichText::new("欢迎使用 Nerthus！").font(theme::interface(32.0)).color(Color32::WHITE));
+        let subtitle = "开始前，你可以快速设置偏好的工作区。";
         welcome_ui.label(RichText::new(subtitle).font(theme::interface(14.0)).color(theme::LABEL_DEFAULT));
 
         // The headers and the page scroll where the window is too short
@@ -381,23 +381,23 @@ fn paths_page(ui: &mut Ui, editor: &mut Editor, onboard: &mut Onboard, dialogs: 
     let documents = preferences.documents_folder();
     let projects = preferences.projects_folder();
     let builds = preferences.builds_folder();
-    heading(ui, "Nerthus Storage Folder");
+    heading(ui, "Nerthus 存储文件夹");
     if folder_link(ui, &documents, theme::ACCENT_MUTED_GREEN) {
         ask_folder(dialogs, Folder::Documents, &documents);
     }
-    paragraph(ui, "This is where all Presets, Screenshots, and other Nerthus documents are stored.");
+    paragraph(ui, "这里存放所有预设、截图及其他 Nerthus 文档。");
     ui.add_space(24.0);
-    let label = RichText::new("Place PROJECTS and BUILDS in different locations.").font(theme::interface(14.0));
+    let label = RichText::new("请将项目与构建输出放在不同位置。").font(theme::interface(14.0));
     ui.checkbox(&mut onboard.separate_folders, label);
     if onboard.separate_folders {
         ui.add_space(36.0);
-        heading(ui, "Projects");
+        heading(ui, "项目");
         if folder_link(ui, &projects, theme::ACCENT_MUTED_BLUE) {
             ask_folder(dialogs, Folder::Projects, &projects);
         }
         paragraph(ui, "This is where all Nerthus project files are stored by default.");
         ui.add_space(36.0);
-        heading(ui, "Build Output");
+        heading(ui, "构建输出");
         if folder_link(ui, &builds, theme::ACCENT_GRAY) {
             ask_folder(dialogs, Folder::Builds, &builds);
         }
@@ -454,18 +454,18 @@ fn under_installation(picked: &Path) -> bool {
     picked_text.starts_with(&installation_text)
 }
 
-/// "Invalid Location".
+/// "无效位置".
 fn refusal(ctx: &egui::Context, onboard: &mut Onboard) {
     if !onboard.refused {
         return;
     }
     let modal = crate::ui::prompt::TaskDialog::new(ctx, egui::Id::new("onboard-invalid-location"), 380.0);
     let response = modal.show(ctx, |ui, task| {
-        task.body(ui, "Invalid Location", false, |ui| {
-            ui.add(egui::Label::new("You cannot place Nerthus Projects or User Files under the Nerthus Installation Folder.").wrap());
+        task.body(ui, "无效位置", false, |ui| {
+            ui.add(egui::Label::new("不能将 Nerthus 项目或用户文件放在 Nerthus 安装文件夹下。").wrap());
         });
         task.buttons(ui, |ui| {
-            if crate::ui::prompt::task_button(ui, "OK").clicked() {
+            if crate::ui::prompt::task_button(ui, "确定").clicked() {
                 onboard.refused = false;
             }
         });
@@ -503,11 +503,11 @@ fn centred_text(ui: &Ui, text: &str, font: FontId, width: f32) -> Arc<Galley> {
 
 /// Preferences: the navigation and toolbox styles.
 fn preferences_page(ui: &mut Ui, onboard: &mut Onboard) {
-    heading(ui, "Navigation Style");
+    heading(ui, "导航方式");
     ui.add_space(8.0);
     let navigation_choices = [
-        ("Nerthus Defaults", "LMB Orbit / MMB Pan / RMB Zoom"),
-        ("Industry Standard", "Alt+LMB Orbit / Alt+MMB Pan / Alt+RMB Zoom"),
+        ("Nerthus 默认", "左键环绕 / 中键平移 / 右键缩放"),
+        ("行业标准", "Alt+左键环绕 / Alt+中键平移 / Alt+右键缩放"),
     ];
     let (beside, width) = list_items(ui.available_width().min(840.0), MIN_CHOICE_WIDTH, f32::INFINITY);
     let wrap_width = (width - 16.0).max(0.0);
@@ -529,7 +529,7 @@ fn preferences_page(ui: &mut Ui, onboard: &mut Onboard) {
         }
     });
     ui.add_space(24.0);
-    heading(ui, "Toolbox Style");
+    heading(ui, "工具箱样式");
     ui.add_space(8.0);
     let (beside, width) = list_items(ui.available_width(), MIN_CARD_WIDTH, CARD_SIZE.x);
     // In a page a little too short for them the cards give up some of
@@ -541,8 +541,8 @@ fn preferences_page(ui: &mut Ui, onboard: &mut Onboard) {
     let size = Vec2::new(width, room.clamp(MIN_CARD_HEIGHT, CARD_SIZE.y));
     list_frame(ui, beside, |ui| {
         let styles = [
-            ("Docked Panel", "Recommended for Beginners", ToolboxStyle::Panel),
-            ("Compact Buttons", "For experts and reduced UI space", ToolboxStyle::Menus),
+            ("停靠面板", "推荐新手使用", ToolboxStyle::Panel),
+            ("紧凑按钮", "适合专家和较小的界面空间", ToolboxStyle::Menus),
         ];
         for (index, (title, detail, style)) in styles.into_iter().enumerate() {
             if toolbox_item(ui, size, title, detail, style, onboard.toolbox == index).clicked() {
@@ -649,11 +649,11 @@ const TOOLBOX_SKETCH: [&str; 5] = ["Primitive", "Terrain", "Simulate", "Surface"
 /// GPU Compute: what the devices said; the box is for show.
 fn gpu_page(ui: &mut Ui, onboard: &Onboard) {
     let (usable, text) = match &onboard.gpu {
-        GpuCheck::Running(_) => (false, "Determining hardware..."),
+        GpuCheck::Running(_) => (false, "正在检测硬件…"),
         GpuCheck::Done { usable, text } => (*usable, text.as_str()),
     };
     let mut checked = usable;
-    let label = RichText::new("Use GPU for compute").font(theme::interface(14.0));
+    let label = RichText::new("使用 GPU 进行计算").font(theme::interface(14.0));
     let checkbox = egui::Checkbox::new(&mut checked, label);
     ui.add_enabled(false, checkbox);
     ui.add_space(24.0);
@@ -705,8 +705,8 @@ mod tests {
 
     #[test]
     fn the_button_reads_as_the_page_needs() {
-        assert_eq!(next_label(0), "Next: Select your preferences");
-        assert_eq!(next_label(2), "Let's get started!");
+        assert_eq!(next_label(0), "下一步：选择偏好设置");
+        assert_eq!(next_label(2), "开始使用！");
     }
 
     /// The screen, in points, of 1366 × 768, 1280 × 720 (or 1920 × 1080
@@ -910,8 +910,8 @@ mod tests {
             let (shapes, _) = settle(&context, *screen, &mut editor, &mut onboard);
             let shown = shown(&shapes);
             let top = |name: &str| shown.iter().find(|(_, shape)| text(shape) == Some(name)).map(|(rect, _)| rect.top()).expect(name);
-            assert!((top("Docked Panel") - top("Compact Buttons")).abs() < 1.0);
-            assert!((top("Nerthus Defaults") - top("Industry Standard")).abs() < 1.0);
+            assert!((top("停靠面板") - top("紧凑按钮")).abs() < 1.0);
+            assert!((top("Nerthus 默认") - top("行业标准")).abs() < 1.0);
         }
     }
 

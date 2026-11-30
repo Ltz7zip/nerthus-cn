@@ -134,8 +134,8 @@ impl Updates {
         let Some(address) = token.download.clone() else {
             return;
         };
-        let Some(folder) = crate::files::data_subfolder("Updates") else {
-            log::error!("Nerthus has no data folder to download the update to.");
+        let Some(folder) = crate::files::data_subfolder("更新") else {
+            log::error!("Nerthus 没有可下载更新的数据文件夹。");
             return;
         };
         let size = token.size;
@@ -154,9 +154,9 @@ impl Updates {
     pub fn download_label(&self) -> Option<String> {
         let download = self.download.as_ref()?;
         if download.finished || download.percent >= 100.0 {
-            return Some("Downloaded".to_string());
+            return Some("已下载".to_string());
         }
-        Some(format!("Downloading {:.1}%...", download.percent))
+        Some(format!("正在下载 {:.1}%…", download.percent))
     }
 
     /// Whether the download is running.
@@ -191,7 +191,7 @@ impl Updates {
         let result = match receiver.try_recv() {
             Ok(result) => result,
             Err(TryRecvError::Empty) => return None,
-            Err(TryRecvError::Disconnected) => Err("The update check stopped.".to_string()),
+            Err(TryRecvError::Disconnected) => Err("更新检查已停止。".to_string()),
         };
         self.running = None;
         let asked = std::mem::take(&mut self.asked);
@@ -201,7 +201,7 @@ impl Updates {
                 answer_for(token)
             }
             Err(error) => {
-                log::error!("Error loading update information.");
+                log::error!("加载更新信息失败。");
                 log::error!("{error}");
                 UpdateAnswer::Failed(error)
             }
@@ -249,7 +249,7 @@ fn fetch_latest(proxy: &ProxySettings) -> Result<Option<UpdateToken>, String> {
     curl.args(["--header", "Accept: application/vnd.github+json"]);
     curl.args(["--write-out", "\n%{http_code}"]);
     curl.arg(&address);
-    let output = curl.output().map_err(|error| format!("Cannot run curl: {error}"))?;
+    let output = curl.output().map_err(|error| format!("无法运行 curl：{error}"))?;
     if !output.status.success() {
         let message = String::from_utf8_lossy(&output.stderr).trim().to_string();
         return Err(message);
@@ -294,7 +294,7 @@ fn download(address: &str, proxy: &ProxySettings, folder: &Path, size: Option<u6
         return;
     }
     if path.exists() && std::fs::remove_file(&path).is_err() {
-        let _ = events.send(DownloadEvent::Failed(format!("Cannot replace {}.", path.display())));
+        let _ = events.send(DownloadEvent::Failed(format!("无法替换 {}。", path.display())));
         return;
     }
     let mut curl = curl(proxy);
@@ -305,7 +305,7 @@ fn download(address: &str, proxy: &ProxySettings, folder: &Path, size: Option<u6
     let mut child = match curl.spawn() {
         Ok(child) => child,
         Err(error) => {
-            let _ = events.send(DownloadEvent::Failed(format!("Cannot run curl: {error}")));
+            let _ = events.send(DownloadEvent::Failed(format!("无法运行 curl：{error}")));
             return;
         }
     };

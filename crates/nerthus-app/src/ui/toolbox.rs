@@ -27,6 +27,62 @@ use crate::user::{ToolboxMode, ToolboxStyle, UserOptions};
 /// The toolbox categories, in toolbox order (`NodeCategory`).
 pub const CATEGORIES: [&str; 10] = ["Primitive", "Terrain", "Modify", "Surface", "Simulate", "Derive", "Colorize", "Output", "Utility", "Macro"];
 
+/// A category's name as the interface shows it.
+pub fn category_label(category: &str) -> &str {
+    match category {
+        "Primitive" => "基础",
+        "Terrain" => "地形",
+        "Modify" => "修改",
+        "Surface" => "表面",
+        "Simulate" => "模拟",
+        "Derive" => "派生",
+        "Colorize" => "着色",
+        "Output" => "输出",
+        "Utility" => "实用工具",
+        "Macro" => "宏",
+        other => other,
+    }
+}
+
+/// A family's name as the interface shows it.
+pub fn family_label(family: &str) -> &str {
+    match family {
+        "Adjust" => "调整",
+        "Aspect" => "方位",
+        "Assets" => "资产",
+        "Basic" => "基础",
+        "Blur" => "模糊",
+        "Cartography" => "制图",
+        "Color" => "颜色",
+        "Effect" => "效果",
+        "Erosion" => "侵蚀",
+        "Extended" => "扩展",
+        "Generative" => "生成",
+        "Gradient" => "渐变",
+        "Landscape" => "地貌",
+        "Primitive" => "原始",
+        "Profile" => "轮廓",
+        "Render" => "渲染",
+        "Rocky" => "岩石",
+        "Routing" => "路由",
+        "Scatter" => "散布",
+        "Shape" => "形状",
+        "Snow" => "积雪",
+        "Structure" => "结构",
+        "Superficial" => "表层",
+        "Surface" => "表面",
+        "Terrace" => "阶地",
+        "Texture" => "纹理",
+        "Transform" => "变换",
+        "Utilities" => "实用工具",
+        "Vegetation" => "植被",
+        "Warp" => "扭曲",
+        "Water" => "水体",
+        "Other" => "其他",
+        other => other,
+    }
+}
+
 /// Nodes that hand terrain to other programs, which Nerthus leaves out.
 const LEFT_OUT: [&str; 3] = ["HoudiniOut", "Unity", "Unreal"];
 
@@ -98,7 +154,7 @@ fn category_nodes(category: &str, options: &UserOptions, usage: &dyn Fn(&str) ->
 fn category_families(category: &str, options: &UserOptions, usage: &dyn Fn(&str) -> i32) -> BTreeMap<String, Vec<&'static NodeSpec>> {
     let mut families: BTreeMap<String, Vec<&'static NodeSpec>> = BTreeMap::new();
     for spec in category_nodes(category, options, usage) {
-        let family = spec.family.clone().unwrap_or_else(|| "Other".to_string());
+        let family = spec.family.clone().unwrap_or_else(|| "其他".to_string());
         families.entry(family).or_default().push(spec);
     }
     families
@@ -166,7 +222,7 @@ fn node_entry(ui: &mut Ui, spec: &'static NodeSpec, look: &EntryLook, origin: Or
         response = response.tooltip(description);
     }
     if !implemented {
-        response = response.disabled_tooltip("Not available in Nerthus yet");
+        response = response.disabled_tooltip("Nerthus 尚未支持此节点");
     }
     if draggable && response.drag_started_by(egui::PointerButton::Primary) {
         state.toolbox_drag = Some(spec.key().to_string());
@@ -201,7 +257,7 @@ fn category_menu(ui: &mut Ui, category: &str, look: &EntryLook, origin: Origin, 
         let family_icon = format!("family-{}", family.to_lowercase());
         let icon = if icons::exists(&family_icon) { family_icon } else { "square-rounded".to_string() };
         if nested {
-            header_submenu(ui, &icon, color, &family, |ui| {
+            header_submenu(ui, &icon, color, family_label(&family), |ui| {
                 for spec in nodes {
                     node_entry(ui, spec, look, origin, state, commands);
                 }
@@ -221,7 +277,7 @@ fn category_menu(ui: &mut Ui, category: &str, look: &EntryLook, origin: Origin, 
 /// A flat list's family header (`Tag="HEADER"`, disabled): its icon and
 /// small capitals in the category's colour.
 fn family_caption(ui: &mut Ui, icon: &str, color: Color32, family: &str) {
-    let galley = ui.painter().layout_no_wrap(family.to_uppercase(), theme::interface(11.0 * 0.8), color);
+    let galley = ui.painter().layout_no_wrap(family_label(family).to_uppercase(), theme::interface(11.0 * 0.8), color);
     let width = menu_row_width(ui, 32.0 + galley.size().x + 8.0);
     let (rect, _) = ui.allocate_exact_size(Vec2::new(width, 23.0), Sense::hover());
     let icon_rect = Rect::from_center_size(Pos2::new(rect.left() + 15.0, rect.center().y), Vec2::splat(icons::DEFAULT_SIZE));
@@ -236,7 +292,7 @@ fn macro_menu(ui: &mut Ui, origin: Origin, state: &GraphState, commands: &mut Ve
     let color = theme::toolbox_color("Macro");
     let authors = crate::files::installed_macros();
     if authors.is_empty() {
-        menu_caption(ui, "No macros installed");
+        menu_caption(ui, "未安装宏");
         return;
     }
     for (author, entries) in authors {
@@ -265,7 +321,7 @@ pub fn add_node_menus(ui: &mut Ui, editor: &Editor, state: &mut GraphState, comm
     for category in CATEGORIES {
         let color = theme::toolbox_color(category);
         let icon = format!("toolbox-{}", category.to_lowercase());
-        submenu(ui, Some(&icon), Some(color), category, |ui| category_menu(ui, category, &look, Origin::Canvas, state, commands));
+        submenu(ui, Some(&icon), Some(color), category_label(category), |ui| category_menu(ui, category, &look, Origin::Canvas, state, commands));
     }
 }
 
@@ -401,10 +457,10 @@ fn category_button(ui: &mut Ui, rect: Rect, category: &str, mode: ToolboxMode, l
     icons::paint(ui, Rect::from_center_size(icon_center, Vec2::splat(icons::DEFAULT_SIZE)), &icon, color);
     if expanded {
         let text_color = if hovered { theme::MENU_FOREGROUND_HOVER } else { theme::LABEL_DEFAULT };
-        let galley = ui.painter().layout_no_wrap(category.to_string(), theme::semibold(10.0), text_color);
+        let galley = ui.painter().layout_no_wrap(category_label(category).to_string(), theme::semibold(10.0), text_color);
         ui.painter().galley(Pos2::new(rect.left() + ICON_COLUMN, rect.center().y - galley.size().y / 2.0), galley, text_color);
     }
-    let response = response.tooltip(category);
+    let response = response.tooltip(category_label(category));
     crate::ui::widgets::context_menu(&response, |ui| settings_menu(ui, look.editor, settings));
 
     // The menu (`_SubMenuPopup`, placed right, margin 6). A flat list runs
@@ -478,7 +534,7 @@ fn expander_header(ui: &mut Ui, category: &str, open: bool, look: &EntryLook, se
     let tint = if response.hovered() { theme::ACCENT_GRAY } else { theme::EXPANDER_HEADER };
     let icon_rect = Rect::from_min_size(Pos2::new(rect.left() + 2.0, rect.center().y - 8.0), Vec2::splat(icons::DEFAULT_SIZE));
     icons::paint(ui, icon_rect, chevron, tint);
-    let galley = ui.painter().layout_no_wrap(category.to_string(), theme::semibold(11.0), theme::LABEL_DEFAULT);
+    let galley = ui.painter().layout_no_wrap(category_label(category).to_string(), theme::semibold(11.0), theme::LABEL_DEFAULT);
     ui.painter().galley(Pos2::new(rect.left() + 22.0, rect.center().y - galley.size().y / 2.0), galley, theme::LABEL_DEFAULT);
     crate::ui::widgets::context_menu(&response, |ui| settings_menu(ui, look.editor, settings));
     response.clicked()
@@ -539,7 +595,7 @@ fn panel_grid(ui: &mut Ui, categories: &[&str], columns: usize, look: &EntryLook
             None => response,
         };
         if !implemented {
-            response = response.tooltip("Not available in Nerthus yet");
+            response = response.tooltip("Nerthus 尚未支持此节点");
         }
         crate::ui::widgets::context_menu(&response, |ui| settings_menu(ui, look.editor, settings));
         if response.drag_started_by(egui::PointerButton::Primary) {
@@ -605,28 +661,28 @@ fn settings_menu(ui: &mut Ui, editor: &Editor, settings: &mut Vec<SettingsChange
     menu_style(ui);
     let options = &editor.user.options;
     let style = options.toolbox_style();
-    menu_caption(ui, "Style");
-    if checked_icon_item(ui, style == ToolboxStyle::Panel, Some("toolbox-panel"), None, "Panel", "") {
+    menu_caption(ui, "样式");
+    if checked_icon_item(ui, style == ToolboxStyle::Panel, Some("toolbox-panel"), None, "面板", "") {
         settings.push(SettingsChange::Style(ToolboxStyle::Panel));
     }
-    if checked_icon_item(ui, style == ToolboxStyle::Menus, Some("toolbox-menus"), None, "Menus", "") {
+    if checked_icon_item(ui, style == ToolboxStyle::Menus, Some("toolbox-menus"), None, "菜单", "") {
         settings.push(SettingsChange::Style(ToolboxStyle::Menus));
     }
     match style {
         ToolboxStyle::Menus => {
             menu_separator(ui);
-            menu_caption(ui, "Menu Style");
+            menu_caption(ui, "菜单样式");
             let nested = options.toolbox_nested();
-            if checked_icon_item(ui, !nested, Some("list"), None, "Flat List", "") {
+            if checked_icon_item(ui, !nested, Some("list"), None, "平铺列表", "") {
                 settings.push(SettingsChange::Nested(false));
             }
-            if checked_icon_item(ui, nested, Some("list-tree"), None, "Nested", "") {
+            if checked_icon_item(ui, nested, Some("list-tree"), None, "嵌套", "") {
                 settings.push(SettingsChange::Nested(true));
             }
             menu_separator(ui);
-            menu_caption(ui, "Toolbox Size");
+            menu_caption(ui, "工具箱尺寸");
             let mode = options.toolbox_mode();
-            let sizes = [(ToolboxMode::Single, "Long"), (ToolboxMode::Double, "Compact"), (ToolboxMode::Expanded, "Expanded")];
+            let sizes = [(ToolboxMode::Single, "长"), (ToolboxMode::Double, "紧凑"), (ToolboxMode::Expanded, "展开")];
             for (size, text) in sizes {
                 if check_item(ui, mode == size, text, "").clicked() {
                     settings.push(SettingsChange::Mode(size));
@@ -637,36 +693,36 @@ fn settings_menu(ui: &mut Ui, editor: &Editor, settings: &mut Vec<SettingsChange
             let categorized = options.toolbox_categorized();
             if categorized {
                 menu_separator(ui);
-                if menu_item(ui, None, None, "Expand All", "").clicked() {
+                if menu_item(ui, None, None, "全部展开", "").clicked() {
                     settings.push(SettingsChange::ExpandAll(true));
                 }
-                if menu_item(ui, None, None, "Collapse All", "").clicked() {
+                if menu_item(ui, None, None, "全部折叠", "").clicked() {
                     settings.push(SettingsChange::ExpandAll(false));
                 }
             }
             menu_separator(ui);
-            menu_caption(ui, "Options");
+            menu_caption(ui, "选项");
             let compact = options.toolbox_compact();
-            if check_item(ui, compact, "Compact Mode", "").clicked() {
+            if check_item(ui, compact, "紧凑模式", "").clicked() {
                 settings.push(SettingsChange::Compact(!compact));
             }
-            if check_item(ui, categorized, "Categorized", "").clicked() {
+            if check_item(ui, categorized, "按分类", "").clicked() {
                 settings.push(SettingsChange::Categorized(!categorized));
             }
             let left_aligned = options.toolbox_left_align();
-            if check_item(ui, left_aligned, "Align Left", "").clicked() {
+            if check_item(ui, left_aligned, "左对齐", "").clicked() {
                 settings.push(SettingsChange::LeftAlign(!left_aligned));
             }
         }
     }
     menu_separator(ui);
-    menu_caption(ui, "High Use Items");
+    menu_caption(ui, "常用项");
     let pinned = options.toolbox_pin_high_use();
-    if check_item(ui, pinned, "Pin To Top", "").clicked() {
+    if check_item(ui, pinned, "置顶", "").clicked() {
         settings.push(SettingsChange::Pin(!pinned));
     }
     let highlighted = options.toolbox_highlight_high_use();
-    if check_item(ui, highlighted, "Highlight", "").clicked() {
+    if check_item(ui, highlighted, "高亮", "").clicked() {
         settings.push(SettingsChange::Highlight(!highlighted));
     }
 }
@@ -935,7 +991,7 @@ mod tests {
         // The settings stay open, without egui's ID clash warning: the
         // category's menu used to share the right-click menu's id.
         let drawn = window.text();
-        for setting in ["Panel", "Menus", "Flat List", "Nested", "Long", "Compact", "Expanded", "Pin To Top", "Highlight"] {
+        for setting in ["面板", "菜单", "平铺列表", "嵌套", "长", "紧凑", "展开", "置顶", "高亮"] {
             assert!(drawn.iter().any(|text| text == setting), "{setting} missing from {drawn:?}");
         }
         assert!(!drawn.iter().any(|text| text.contains("widget ID")), "{drawn:?}");
@@ -951,8 +1007,8 @@ mod tests {
         // The flat list's first family caption, at its top.
         let families = category_families("Primitive", &window.editor.user.options, &|_| 0);
         let first = families.keys().next().expect("Primitive has families");
-        assert!(drawn.iter().any(|text| text.eq_ignore_ascii_case(first)), "{first} missing from {drawn:?}");
-        assert!(!drawn.iter().any(|text| text == "Pin To Top"), "{drawn:?}");
+        assert!(drawn.iter().any(|text| text.eq_ignore_ascii_case(family_label(first))), "{first} missing from {drawn:?}");
+        assert!(!drawn.iter().any(|text| text == "置顶"), "{drawn:?}");
         assert!(!drawn.iter().any(|text| text.contains("widget ID")), "{drawn:?}");
     }
 
