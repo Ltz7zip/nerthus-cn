@@ -257,6 +257,10 @@ pub const FONT_MONO_BOLD: &str = "mono-bold";
 /// Roboto Mono is a variable font: one file holds every weight.
 const ROBOTO_MONO: &[u8] = include_bytes!("../assets/fonts/roboto-mono.ttf");
 
+/// Noto Sans SC, the Chinese fallback, under the SIL Open Font License 1.1.
+/// It is a variable font too, so one file holds every weight.
+const NOTO_SANS_SC: &[u8] = include_bytes!("../assets/fonts/noto-sans-sc.ttf");
+
 /// How far Roboto's and Roboto Mono's glyphs are moved down, as a fraction
 /// of the font size. The layouts were tuned with Selawik and an Iosevka
 /// build, whose ascent and descent differ; these put the baseline of a
@@ -299,6 +303,13 @@ fn roboto_mono(weight: f32) -> Arc<FontData> {
     Arc::new(data)
 }
 
+/// Noto Sans SC at a `wght` from 100 to 900.
+fn noto_sans_sc(weight: f32) -> Arc<FontData> {
+    let mut data = FontData::from_static(NOTO_SANS_SC);
+    data.tweak.coords = VariationCoords::new([(b"wght", weight)]);
+    Arc::new(data)
+}
+
 /// Installs the fonts and the theme's visuals.
 pub fn apply(context: &egui::Context) {
     let mut fonts = FontDefinitions::default();
@@ -308,24 +319,28 @@ pub fn apply(context: &egui::Context) {
     fonts.font_data.insert("roboto-mono".into(), roboto_mono(400.0));
     fonts.font_data.insert("roboto-mono-semibold".into(), roboto_mono(600.0));
     fonts.font_data.insert("roboto-mono-bold".into(), roboto_mono(700.0));
+    fonts.font_data.insert("noto-sans-sc".into(), noto_sans_sc(400.0));
+    fonts.font_data.insert("noto-sans-sc-medium".into(), noto_sans_sc(500.0));
+    fonts.font_data.insert("noto-sans-sc-bold".into(), noto_sans_sc(700.0));
 
-    // egui's own fonts stay behind ours for symbols Roboto lacks (⚠), and
-    // behind Roboto Mono its monospace Hack, for the box drawing (─ │ ├)
-    // of the docs' reports and folder trees.
+    // Noto Sans SC follows Roboto so Chinese text has glyphs while Latin
+    // stays Roboto. egui's own fonts stay behind ours for symbols Roboto
+    // lacks (⚠), and behind Roboto Mono its monospace Hack, for the box
+    // drawing (─ │ ├) of the docs' reports and folder trees.
     let fallbacks = |family: FontFamily| fonts.families.get(&family).cloned().unwrap_or_default();
     let interface_fallbacks = fallbacks(FontFamily::Proportional);
     let monospace_fallbacks = fallbacks(FontFamily::Monospace);
-    let with_fallbacks = |primary: &str, fallbacks: &[String]| {
-        let mut family = vec![primary.to_string()];
+    let with_fallbacks = |primary: &str, chinese: &str, fallbacks: &[String]| {
+        let mut family = vec![primary.to_string(), chinese.to_string()];
         family.extend(fallbacks.iter().cloned());
         family
     };
-    fonts.families.insert(FontFamily::Proportional, with_fallbacks("roboto", &interface_fallbacks));
-    fonts.families.insert(FontFamily::Name(FONT_SEMIBOLD.into()), with_fallbacks("roboto-medium", &interface_fallbacks));
-    fonts.families.insert(FontFamily::Name(FONT_BOLD.into()), with_fallbacks("roboto-bold", &interface_fallbacks));
-    fonts.families.insert(FontFamily::Monospace, with_fallbacks("roboto-mono", &monospace_fallbacks));
-    fonts.families.insert(FontFamily::Name(FONT_MONO_SEMIBOLD.into()), with_fallbacks("roboto-mono-semibold", &monospace_fallbacks));
-    fonts.families.insert(FontFamily::Name(FONT_MONO_BOLD.into()), with_fallbacks("roboto-mono-bold", &monospace_fallbacks));
+    fonts.families.insert(FontFamily::Proportional, with_fallbacks("roboto", "noto-sans-sc", &interface_fallbacks));
+    fonts.families.insert(FontFamily::Name(FONT_SEMIBOLD.into()), with_fallbacks("roboto-medium", "noto-sans-sc-medium", &interface_fallbacks));
+    fonts.families.insert(FontFamily::Name(FONT_BOLD.into()), with_fallbacks("roboto-bold", "noto-sans-sc-bold", &interface_fallbacks));
+    fonts.families.insert(FontFamily::Monospace, with_fallbacks("roboto-mono", "noto-sans-sc", &monospace_fallbacks));
+    fonts.families.insert(FontFamily::Name(FONT_MONO_SEMIBOLD.into()), with_fallbacks("roboto-mono-semibold", "noto-sans-sc-medium", &monospace_fallbacks));
+    fonts.families.insert(FontFamily::Name(FONT_MONO_BOLD.into()), with_fallbacks("roboto-mono-bold", "noto-sans-sc-bold", &monospace_fallbacks));
     context.set_fonts(fonts);
 
     let mut visuals = Visuals::dark();

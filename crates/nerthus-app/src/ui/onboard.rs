@@ -402,7 +402,7 @@ fn paths_page(ui: &mut Ui, editor: &mut Editor, onboard: &mut Onboard, dialogs: 
             ask_folder(dialogs, Folder::Builds, &builds);
         }
     }
-    paragraph(ui, "Projects are usually small, lightweight files. However, Builds are very large and heavy. Keeping them separate is recommended if you frequently backup either folder.");
+    paragraph(ui, "项目文件通常很小、很轻量，但构建输出非常大且占用较高。如果你经常备份其中任一文件夹，建议将它们分开存放。");
 }
 
 fn ask_folder(dialogs: &mut FileDialogs, folder: Folder, current: &Path) {

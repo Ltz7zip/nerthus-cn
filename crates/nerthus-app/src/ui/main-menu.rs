@@ -306,7 +306,7 @@ pub(super) fn graph_menu(editor: &Editor, ui_state: &UiState) -> MainMenu {
     entries.push(MenuEntry::Separator);
     let bookmark_entries = bookmark_entries(editor, ui_state);
     entries.push(submenu_entry("书签", bookmark_entries));
-    MainMenu::new("Graph", entries)
+    MainMenu::new("图表", entries)
 }
 
 pub(super) fn graph_command_entries(editor: &Editor, ui_state: &UiState) -> Vec<MenuEntry> {
@@ -454,7 +454,7 @@ pub(super) fn node_menu(editor: &Editor, current_tab: usize) -> MainMenu {
         MenuEntry::Separator,
         submenu_entry("预设", preset_entries),
     ];
-    MainMenu::new("Node", entries)
+    MainMenu::new("节点", entries)
 }
 
 pub(super) fn portal_entries(editor: &Editor) -> Vec<MenuEntry> {
@@ -568,7 +568,7 @@ pub(super) fn preview_menu(editor: &Editor) -> MainMenu {
     for (mode, label) in modes {
         entries.push(checked_action(label, "", Command::SetRenderMode(mode), editor.render_mode == mode));
     }
-    MainMenu::new("Preview", entries)
+    MainMenu::new("预览", entries)
 }
 
 pub(super) fn viewport_entries(editor: &Editor) -> Vec<MenuEntry> {
@@ -653,7 +653,7 @@ pub(super) fn project_menu() -> MainMenu {
     }
     entries.push(caption("报告"));
     entries.push(styled_action("histogram", None, "统计", "", Command::ShowBuildStatistics));
-    MainMenu::new("Project", entries)
+    MainMenu::new("项目", entries)
 }
 
 const UI_SCALES: [(&str, f32); 8] = [
@@ -717,7 +717,7 @@ pub(super) fn tools_menu(editor: &Editor) -> MainMenu {
         "Ctrl Alt O",
         Command::ShowOptions(None),
     ));
-    MainMenu::new("Tools", entries)
+    MainMenu::new("工具", entries)
 }
 
 pub(super) fn help_menu() -> MainMenu {
@@ -737,7 +737,7 @@ pub(super) fn help_menu() -> MainMenu {
     }
     entries.push(MenuEntry::Separator);
     entries.push(styled_action("versions", None, "关于 Nerthus", "", Command::Tools(ToolCommand::ShowAbout)));
-    MainMenu::new("Help", entries)
+    MainMenu::new("帮助", entries)
 }
 
 #[cfg(test)]
